@@ -18,10 +18,18 @@ WikiText-2 uses 2,048 next-token targets. LAMBADA uses exact last-word predictio
 | Anchor-only, pass 4 | 18.00 | 43.51% | 22 | -0.71% | -0.89% | -1.09% | 9.22 |
 | Direct, rank 32 | 41.23 | 34.23% | 25 | +0.88% | +0.90% | +0.56% | 9.23 |
 | Cached offset, rank 32 | 28.29 | 38.04% | 17 | +3.73% | +3.56% | +3.95% | 9.23 |
-| Explicit delta, rank 32 | 28.32 | 38.09% | 17 | +2.56% | +2.11% | +2.24% | 9.23 |
-| Input-only fit, cached offset, rank 32 | 30.81 | 38.04% | 24 | +3.70% | +3.61% | +3.98% | 9.23 |
+| Direct, rank 64 | 44.41 | 32.62% | 25 | +0.90% | +0.83% | +0.55% | 9.25 |
+| Cached offset, rank 64 | 30.07 | 37.30% | 19 | +3.40% | +3.43% | +3.39% | 9.26 |
+| Direct, rank 128 | 45.12 | 34.81% | 22 | +0.93% | +0.74% | +0.79% | 9.29 |
+| Cached offset, rank 128 | 31.87 | 36.43% | 19 | +3.44% | +3.65% | +3.75% | 9.29 |
+| Direct, rank 256 | 48.13 | 33.79% | 24 | +0.65% | +0.51% | +0.30% | 9.38 |
+| Cached offset, rank 256 | 35.05 | 35.11% | 21 | +3.38% | +3.52% | +3.63% | 9.38 |
+| Direct, rank 512 | 38.99 | 35.40% | 26 | +0.75% | +0.53% | +0.52% | 9.54 |
+| Cached offset, rank 512 | 35.11 | 35.79% | 21 | +3.10% | +3.22% | +3.38% | 9.54 |
 | Direct, rank 1024 | 20.69 | 41.99% | 32 | +0.80% | +0.77% | +0.48% | 9.82 |
 | Cached offset, rank 1024 | 21.45 | 41.60% | 32 | +3.29% | +3.45% | +3.71% | 9.82 |
+| Explicit delta, rank 32 | 28.32 | 38.09% | 17 | +2.56% | +2.11% | +2.24% | 9.23 |
+| Input-only fit, cached offset, rank 32 | 30.81 | 38.04% | 24 | +3.70% | +3.61% | +3.98% | 9.23 |
 | Explicit delta, rank 1024 | 21.46 | 41.65% | 32 | +2.31% | +2.02% | +1.98% | 9.82 |
 | Input-only fit, cached offset, rank 1024 | 19.11 | 42.87% | 39 | +3.50% | +3.27% | +3.57% | 9.82 |
 | Cached, passes 2–4, rank 32 | 1755.53 | 7.28% | 0 | +7.88% | +7.59% | +8.20% | 9.27 |
@@ -49,6 +57,8 @@ Dense baseline latency in the three workloads was 50.10, 50.39, 50.48 ms/step, r
 Dense baseline latency in the three workloads was 48.03, 48.37, 47.86 ms/step, respectively.
 
 [Quality and logit divergence](int4-quality.csv) · [Timings, 95% intervals and peak memory](int4-timing.csv) · [Individual task outcomes](int4-lambada.csv)
+
+Intermediate BF16 ranks (64, 128, 256, 512) were interleaved with their own original-Ouro baseline in a second session. [Intermediate-rank confidence intervals and baseline times](bf16-extra-timing.csv) · [Intermediate-rank scores](bf16-extra-quality.csv)
 
 **Speed and quality together.** No BF16 variant had lower median latency in any measured workload while meeting both original Ouro’s WikiText-2 perplexity and its next-token accuracy.
 
@@ -98,6 +108,8 @@ A site qualifies at the smallest tested rank reaching a common projection error 
 | 2 | 0 | 10 | 3 | 11 | 0 |
 | 3 | 0 | 3 | 4 | 17 | 0 |
 | 4 | 1 | 2 | 3 | 18 | 0 |
+
+The validation-selected rollout approximated 16 of the 72 layer/pass sites and used the full projections at the other 56.
 
 Across the measured orthogonal-projector sites and splits, the largest per-token ratio of actual output error to the operator-norm bound was 0.373. The bound uses the dense weight spectral norm times the omitted input norm. The next singular value describes optimal training spectral error for an unrestricted approximation. [Ranks at 10%, 25% and 50% RMS tolerance](useful-rank.csv)
 

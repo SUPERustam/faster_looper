@@ -297,6 +297,11 @@ def note_report(folder):
             counts[0 if a and d else 1 if a else 2 if d else 3] += 1
             counts[4] += int(bool(a and d and a<d))
         lines.append(f"| {p} | " + " | ".join(map(str,counts)) + " |")
+    chosen = [r for r in useful if r["solver"]=="output_power4" and r["method"]=="anchored"
+              and r["split"]=="validation" and float(r["tolerance"])==.25]
+    used = sum(bool(r["rank"]) for r in chosen)
+    lines.extend(["", f"The validation-selected rollout approximated {used} of the {len(chosen)} "
+                  f"layer/pass sites and used the full projections at the other {len(chosen)-used}."])
     ratios = [float(r["max_error_to_bound"]) for r in rows if r["max_error_to_bound"]]
     lines.extend(["", f"Across the measured orthogonal-projector sites and splits, the largest per-token "
                   f"ratio of actual output error to the operator-norm bound was {max(ratios):.3f}. "
