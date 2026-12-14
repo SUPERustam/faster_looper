@@ -1,0 +1,7 @@
+{
+  "run": "06747493-3231-4a9a-99ce-50eb7a5e0c94",
+  "status": "failed",
+  "method": "odds",
+  "reason": "RuntimeError: shape '[-1, 8, 64, 2048]' is invalid for input of size 524288",
+  "usable_score": false
+}

@@ -1,0 +1,103 @@
+{
+  "subsets": {
+    "train": {
+      "dense4": {
+        "ppl": 8.795277316582123,
+        "accuracy": 0.52587890625,
+        "agreement": 1.0
+      },
+      "dense3": {
+        "ppl": 9.264724920603397,
+        "accuracy": 0.52197265625,
+        "agreement": 0.92578125
+      },
+      "static_fused": {
+        "ppl": 8.795277316582123,
+        "accuracy": 0.52587890625,
+        "agreement": 1.0
+      },
+      "dynamic": {
+        "ppl": 8.795277316582123,
+        "accuracy": 0.52587890625,
+        "agreement": 1.0
+      }
+    }
+  },
+  "sources": {
+    "train": 32
+  },
+  "scores": {
+    "dense4": {
+      "ppl": 8.795277316582123,
+      "accuracy": 0.52587890625,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": null,
+      "max_abs_kv": null,
+      "max_abs_hidden": null
+    },
+    "dense3": {
+      "ppl": 9.264724920603397,
+      "accuracy": 0.52197265625,
+      "agreement": 0.92578125,
+      "gap_nll": 0.05199926027380464,
+      "ci_nll": [
+        0.03166813351739424,
+        0.07370830081463103
+      ],
+      "ci_accuracy": [
+        -0.01025390625,
+        0.00244140625
+      ],
+      "max_abs_logits": null,
+      "max_abs_kv": null,
+      "max_abs_hidden": null
+    },
+    "static_fused": {
+      "ppl": 8.795277316582123,
+      "accuracy": 0.52587890625,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0,
+      "max_abs_hidden": 0.0
+    },
+    "dynamic": {
+      "ppl": 8.795277316582123,
+      "accuracy": 0.52587890625,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0,
+      "max_abs_hidden": 0.0
+    }
+  },
+  "metrics": {
+    "ppl": 8.795277316582123,
+    "agreement": 1.0
+  }
+}

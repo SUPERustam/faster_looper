@@ -1,0 +1,72 @@
+{
+  "validation": {
+    "dense4": {
+      "ppl": 8.4447755952057,
+      "accuracy": 0.5380859375,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": null,
+      "max_abs_kv": null
+    },
+    "dense3": {
+      "ppl": 8.953451324208663,
+      "accuracy": 0.53857421875,
+      "agreement": 0.92431640625,
+      "gap_nll": 0.058491103367062536,
+      "ci_nll": [
+        0.04132211149498723,
+        0.07608045881587037
+      ],
+      "ci_accuracy": [
+        -0.005859375,
+        0.0068359375
+      ],
+      "max_abs_logits": null,
+      "max_abs_kv": null
+    },
+    "static_signed": {
+      "ppl": 8.4447755952057,
+      "accuracy": 0.5380859375,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0
+    },
+    "static_quadratic": {
+      "ppl": 8.4447755952057,
+      "accuracy": 0.5380859375,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0
+    }
+  },
+  "metrics": {
+    "ppl": 8.4447755952057,
+    "agreement": 1.0
+  }
+}

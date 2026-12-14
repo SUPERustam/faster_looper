@@ -1,0 +1,71 @@
+{
+  "reductions": [
+    {
+      "pass_number": 1,
+      "method": "tree",
+      "differing_elements": 115,
+      "vectors": 7,
+      "total": 16384,
+      "max_drift": 0.00390625
+    },
+    {
+      "pass_number": 1,
+      "method": "native_sum",
+      "differing_elements": 0,
+      "vectors": 0,
+      "total": 16384,
+      "max_drift": 0.0
+    },
+    {
+      "pass_number": 2,
+      "method": "tree",
+      "differing_elements": 106,
+      "vectors": 5,
+      "total": 16384,
+      "max_drift": 0.0078125
+    },
+    {
+      "pass_number": 2,
+      "method": "native_sum",
+      "differing_elements": 0,
+      "vectors": 0,
+      "total": 16384,
+      "max_drift": 0.0
+    },
+    {
+      "pass_number": 3,
+      "method": "tree",
+      "differing_elements": 30,
+      "vectors": 2,
+      "total": 16384,
+      "max_drift": 0.015625
+    },
+    {
+      "pass_number": 3,
+      "method": "native_sum",
+      "differing_elements": 0,
+      "vectors": 0,
+      "total": 16384,
+      "max_drift": 0.0
+    },
+    {
+      "pass_number": 4,
+      "method": "tree",
+      "differing_elements": 82,
+      "vectors": 6,
+      "total": 16384,
+      "max_drift": 0.0078125
+    },
+    {
+      "pass_number": 4,
+      "method": "native_sum",
+      "differing_elements": 0,
+      "vectors": 0,
+      "total": 16384,
+      "max_drift": 0.0
+    }
+  ],
+  "metrics": {
+    "agreement": 0.99969482421875
+  }
+}

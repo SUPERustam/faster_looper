@@ -1,0 +1,136 @@
+{
+  "standalone": [
+    {
+      "batch": 1,
+      "context": 512,
+      "base_mib": 2736.38818359375,
+      "methods": {
+        "dense4": {
+          "peak": 3195.67578125,
+          "warm_peak": 3195.67578125,
+          "warm_request": 1441.516764640808,
+          "cold_request": 1445.848629951477,
+          "cold_ms_per_token": 45.18276968598366,
+          "steady_saving": 0.0,
+          "cold_saving": 0.0,
+          "break_even_requests": null,
+          "mismatches": 0,
+          "generated": 224
+        },
+        "dense3": {
+          "peak": 3088.33154296875,
+          "warm_peak": 3088.33154296875,
+          "warm_request": 1082.5848078727722,
+          "cold_request": 1080.14053440094,
+          "cold_ms_per_token": 33.75439170002937,
+          "steady_saving": 24.899603360317023,
+          "cold_saving": 25.293664078985245,
+          "break_even_requests": 1,
+          "mismatches": 100,
+          "generated": 224
+        },
+        "portable": {
+          "peak": 3311.37451171875,
+          "warm_peak": 3311.37451171875,
+          "warm_request": 256.83476543426514,
+          "cold_request": 1078.3435726165771,
+          "cold_ms_per_token": 33.698236644268036,
+          "steady_saving": 82.18301918269661,
+          "cold_saving": 25.417948305365368,
+          "break_even_requests": 1,
+          "mismatches": 0,
+          "generated": 224
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "base_mib": 2800.57177734375,
+      "methods": {
+        "dense4": {
+          "peak": 9436.68115234375,
+          "warm_peak": 9436.68115234375,
+          "warm_request": 1793.166277885437,
+          "cold_request": 1796.7645959854126,
+          "cold_ms_per_token": 56.148893624544144,
+          "steady_saving": 0.0,
+          "cold_saving": 0.0,
+          "break_even_requests": null,
+          "mismatches": 0,
+          "generated": 224
+        },
+        "dense3": {
+          "peak": 7868.66552734375,
+          "warm_peak": 7868.66552734375,
+          "warm_request": 1341.4520077705383,
+          "cold_request": 1335.065670967102,
+          "cold_ms_per_token": 41.72080221772194,
+          "steady_saving": 25.190874693872534,
+          "cold_saving": 25.696127698080428,
+          "break_even_requests": 1,
+          "mismatches": 86,
+          "generated": 224
+        },
+        "portable": {
+          "peak": 9564.78564453125,
+          "warm_peak": 9564.78564453125,
+          "warm_request": 610.0544362068176,
+          "cold_request": 873.121166229248,
+          "cold_ms_per_token": 27.285036444664,
+          "steady_saving": 65.9789254498911,
+          "cold_saving": 51.40592328120781,
+          "break_even_requests": 1,
+          "mismatches": 0,
+          "generated": 224
+        }
+      }
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "base_mib": 2832.52490234375,
+      "methods": {
+        "dense4": {
+          "peak": 4490.79052734375,
+          "warm_peak": 4490.79052734375,
+          "warm_request": 1481.2616415023804,
+          "cold_request": 1495.650996208191,
+          "cold_ms_per_token": 46.739093631505966,
+          "steady_saving": 0.0,
+          "cold_saving": 0.0,
+          "break_even_requests": null,
+          "mismatches": 0,
+          "generated": 896
+        },
+        "dense3": {
+          "peak": 4098.78662109375,
+          "warm_peak": 4098.78662109375,
+          "warm_request": 1125.796202659607,
+          "cold_request": 1134.609670639038,
+          "cold_ms_per_token": 35.45655220746994,
+          "steady_saving": 23.9974781553271,
+          "cold_saving": 24.13940996158015,
+          "break_even_requests": 1,
+          "mismatches": 452,
+          "generated": 896
+        },
+        "portable": {
+          "peak": 4907.19677734375,
+          "warm_peak": 4907.19677734375,
+          "warm_request": 345.2836275100708,
+          "cold_request": 409.11588287353516,
+          "cold_ms_per_token": 12.784871339797974,
+          "steady_saving": 76.68989611046267,
+          "cold_saving": 72.64630024579697,
+          "break_even_requests": 1,
+          "mismatches": 0,
+          "generated": 896
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "saving": 25.417948305365368
+  }
+}

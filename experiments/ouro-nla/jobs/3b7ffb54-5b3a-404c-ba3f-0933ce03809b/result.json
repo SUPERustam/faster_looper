@@ -1,0 +1,90 @@
+{
+  "ablation": [
+    {
+      "batch": 1,
+      "context": 512,
+      "shared": 16.847496807575226,
+      "candidate": 16.80234533548355,
+      "vs_cycle_pct": -0.08148687944171673,
+      "ci": [
+        -0.570106716104779,
+        0.4886848452175352
+      ],
+      "mismatch": 0,
+      "tokens": 80
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "shared": 24.861656308174133,
+      "candidate": 24.868941605091095,
+      "vs_cycle_pct": -0.017561122067166757,
+      "ci": [
+        -0.03920692367014311,
+        0.008373427556551682
+      ],
+      "mismatch": 0,
+      "tokens": 80
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "shared": 20.010671257972717,
+      "candidate": 19.965722739696503,
+      "vs_cycle_pct": 0.06312831064384516,
+      "ci": [
+        0.001662960052273288,
+        0.4009247863497878
+      ],
+      "mismatch": 0,
+      "tokens": 320
+    }
+  ],
+  "setup": [
+    {
+      "batch": 1,
+      "context": 512,
+      "mode": "cycle",
+      "ms": 48.36018657684326,
+      "allocated_mib": 32.302734375
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "mode": "expanded96",
+      "ms": 123.36132144927979,
+      "allocated_mib": 33.1337890625
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "mode": "expanded96",
+      "ms": 0.01565074920654297,
+      "allocated_mib": 0.0
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "mode": "cycle",
+      "ms": 0.015824317932128906,
+      "allocated_mib": 0.0
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "mode": "expanded96",
+      "ms": 140.5984697341919,
+      "allocated_mib": 36.5322265625
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "mode": "cycle",
+      "ms": 34.884127616882324,
+      "allocated_mib": 33.2041015625
+    }
+  ],
+  "metrics": {
+    "saving": -0.08148687944171673
+  }
+}

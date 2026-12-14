@@ -1,0 +1,157 @@
+{
+  "stress": [
+    {
+      "batch": 1,
+      "context": 512,
+      "groups": [
+        {
+          "family": "normal",
+          "raw_pass": 2304,
+          "guard_pass": 2304,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 2304
+        },
+        {
+          "family": "near",
+          "raw_pass": 2296,
+          "guard_pass": 2296,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 2304
+        },
+        {
+          "family": "cancellation",
+          "raw_pass": 577,
+          "guard_pass": 483,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 2304
+        },
+        {
+          "family": "zero",
+          "raw_pass": 0,
+          "guard_pass": 0,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 2304,
+          "lower_bound_violations": 0,
+          "tested": 2304
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "groups": [
+        {
+          "family": "normal",
+          "raw_pass": 2304,
+          "guard_pass": 2304,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 2304
+        },
+        {
+          "family": "near",
+          "raw_pass": 2302,
+          "guard_pass": 2302,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 2304
+        },
+        {
+          "family": "cancellation",
+          "raw_pass": 582,
+          "guard_pass": 475,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 2304
+        },
+        {
+          "family": "zero",
+          "raw_pass": 0,
+          "guard_pass": 0,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 2304,
+          "lower_bound_violations": 0,
+          "tested": 2304
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "groups": [
+        {
+          "family": "normal",
+          "raw_pass": 9216,
+          "guard_pass": 9216,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 9216
+        },
+        {
+          "family": "near",
+          "raw_pass": 9188,
+          "guard_pass": 9188,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 9216
+        },
+        {
+          "family": "cancellation",
+          "raw_pass": 2266,
+          "guard_pass": 1907,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 0,
+          "lower_bound_violations": 0,
+          "tested": 9216
+        },
+        {
+          "family": "zero",
+          "raw_pass": 0,
+          "guard_pass": 0,
+          "raw_invalid": 0,
+          "guard_invalid": 0,
+          "guard_drift": 0,
+          "drift": 9216,
+          "lower_bound_violations": 0,
+          "tested": 9216
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "agreement": 1.0
+  }
+}

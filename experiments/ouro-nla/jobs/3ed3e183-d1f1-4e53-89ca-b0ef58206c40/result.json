@@ -1,0 +1,31 @@
+{
+  "order_test": [
+    {
+      "batch": 1,
+      "different_means": 0,
+      "vectors": 0,
+      "worst": 0.0,
+      "count": 65536,
+      "max_mean_error": 0.0
+    },
+    {
+      "batch": 4,
+      "different_means": 0,
+      "vectors": 0,
+      "worst": 0.0,
+      "count": 65536,
+      "max_mean_error": 0.0
+    },
+    {
+      "batch": 8,
+      "different_means": 0,
+      "vectors": 0,
+      "worst": 0.0,
+      "count": 65536,
+      "max_mean_error": 0.0
+    }
+  ],
+  "metrics": {
+    "agreement": 1.0
+  }
+}

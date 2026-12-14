@@ -1,0 +1,189 @@
+{
+  "scores": {
+    "dense4": {
+      "ppl": 9.618103001364144,
+      "accuracy": 0.5205078125,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "ci_agreement": [
+        1.0,
+        1.0
+      ],
+      "vs3_nll": -0.06862869308015984,
+      "ci_vs3_nll": [
+        -0.09449891242902306,
+        -0.04478278207972699
+      ],
+      "ci_ppl": [
+        0.0,
+        0.0
+      ],
+      "max_abs_article_sums": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "articles_matching_csv": 32,
+      "ppl_reference": 9.618103001364144
+    },
+    "dense3": {
+      "ppl": 10.301358143211614,
+      "accuracy": 0.5087890625,
+      "agreement": 0.9111328125,
+      "gap_nll": 0.06862869308015984,
+      "ci_nll": [
+        0.04478278207972699,
+        0.09449891242902304
+      ],
+      "ci_accuracy": [
+        -0.01953125,
+        -0.00390625
+      ],
+      "ci_agreement": [
+        0.896484375,
+        0.92529296875
+      ],
+      "vs3_nll": 0.0,
+      "ci_vs3_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_ppl": [
+        0.40607159055588066,
+        1.0229095314007794
+      ],
+      "max_abs_article_sums": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "articles_matching_csv": 32,
+      "ppl_reference": 10.301358143211614
+    },
+    "portable": {
+      "ppl": 9.618103001364144,
+      "accuracy": 0.5205078125,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "ci_agreement": [
+        1.0,
+        1.0
+      ],
+      "vs3_nll": -0.06862869308015984,
+      "ci_vs3_nll": [
+        -0.09449891242902306,
+        -0.04478278207972699
+      ],
+      "ci_ppl": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0,
+      "guard_rejections": 0,
+      "max_abs_article_sums": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "articles_matching_csv": 32,
+      "ppl_reference": 9.618103001364144
+    },
+    "adaptive": {
+      "ppl": 9.618103001364144,
+      "accuracy": 0.5205078125,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "ci_agreement": [
+        1.0,
+        1.0
+      ],
+      "vs3_nll": -0.06862869308015984,
+      "ci_vs3_nll": [
+        -0.09449891242902306,
+        -0.04478278207972699
+      ],
+      "ci_ppl": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0,
+      "guard_rejections": 0,
+      "max_abs_article_sums": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "articles_matching_csv": 32,
+      "ppl_reference": 9.618103001364144
+    },
+    "individual": {
+      "ppl": 9.618103001364144,
+      "accuracy": 0.5205078125,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "ci_agreement": [
+        1.0,
+        1.0
+      ],
+      "vs3_nll": -0.06862869308015984,
+      "ci_vs3_nll": [
+        -0.09449891242902306,
+        -0.04478278207972699
+      ],
+      "ci_ppl": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0,
+      "guard_rejections": 0,
+      "max_abs_article_sums": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "articles_matching_csv": 32,
+      "ppl_reference": 9.618103001364144
+    }
+  },
+  "articles": 32,
+  "tokens": 2048,
+  "metrics": {
+    "agreement": 1.0,
+    "ppl": 9.618103001364144
+  }
+}

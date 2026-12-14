@@ -1,0 +1,36 @@
+{
+  "bounds": {
+    "head_sigma": 117.85071421988349,
+    "row_max": 3.8608858585357666,
+    "h4_envelope": 169.7056274847714,
+    "median_margin": 1.1875,
+    "median_radius": 0.3202383816242218,
+    "median_residual": 7.55089807510376,
+    "oracle_row_coverage": 0.0,
+    "oracle_spectral_coverage": 0.0,
+    "uniform_screen": 0,
+    "certified": 0,
+    "median_bound_margin_ratio": 23.787281036376953
+  },
+  "heuristics": {
+    "empirical_residual_q95": {
+      "count": 0,
+      "errors": 0.0,
+      "optimistic_pct": 0.0
+    },
+    "top_margin_q50": {
+      "count": 1001,
+      "errors": 4.0,
+      "optimistic_pct": 12.21923828125
+    },
+    "top_margin_q75": {
+      "count": 514,
+      "errors": 0.0,
+      "optimistic_pct": 6.2744140625
+    }
+  },
+  "cache": "Maintaining exact KV requires fourth-pass attention inputs at all layers. No savings credited.",
+  "metrics": {
+    "coverage": 0.0
+  }
+}

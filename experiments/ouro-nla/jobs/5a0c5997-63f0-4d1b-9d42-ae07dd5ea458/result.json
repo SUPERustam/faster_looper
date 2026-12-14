@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "batch": 1,
+      "context": 512,
+      "tokens": 144,
+      "mismatches": 18,
+      "saving_pct": 7.164718093149575,
+      "saving_ci": [
+        1.710296255713456,
+        17.222029184985523
+      ],
+      "drafted": 91,
+      "accepted": 16,
+      "all_rows_hit": 33,
+      "blocks": 128,
+      "peak_mib": {
+        "dense4": 3183.14501953125,
+        "lookup": 3183.14501953125
+      }
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "tokens": 144,
+      "mismatches": 0,
+      "saving_pct": -24.824843316953938,
+      "saving_ci": [
+        -33.779267843580286,
+        -4.215967182588399
+      ],
+      "drafted": 209,
+      "accepted": 22,
+      "all_rows_hit": 72,
+      "blocks": 122,
+      "peak_mib": {
+        "dense4": 9404.55615234375,
+        "lookup": 9404.55615234375
+      }
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "tokens": 576,
+      "mismatches": 0,
+      "saving_pct": -1.5114252877321266,
+      "saving_ci": [
+        -3.994868077070124,
+        -0.8131093080026353
+      ],
+      "drafted": 20,
+      "accepted": 0,
+      "all_rows_hit": 7,
+      "blocks": 144,
+      "peak_mib": {
+        "dense4": 4426.66552734375,
+        "lookup": 4426.66552734375
+      }
+    }
+  ],
+  "article_quality": {
+    "articles": 32,
+    "perplexity": [
+      8.458739954839665,
+      8.464393154129406
+    ],
+    "paired_ppl_delta_ci": [
+      -0.00849739721247893,
+      0.021596163607146664
+    ],
+    "worst_article_nll_delta": 0.011926492676138878,
+    "mismatches": 24,
+    "max_logit_delta": 7.546875
+  },
+  "metrics": {
+    "saving": -24.824843316953938,
+    "ppl": 8.464393154129406,
+    "agreement": 0.9791666666666666,
+    "generation_mismatches": 18,
+    "article_mismatches": 24
+  }
+}

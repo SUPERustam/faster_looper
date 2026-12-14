@@ -1,0 +1,90 @@
+{
+  "ablation": [
+    {
+      "batch": 1,
+      "context": 512,
+      "shared": 16.366005754470827,
+      "candidate": 16.40190968513489,
+      "vs_bank_pct": 0.020998549282547074,
+      "ci": [
+        -0.4940915504707988,
+        0.28324826236721945
+      ],
+      "mismatch": 0,
+      "tokens": 100
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "shared": 19.83427987098694,
+      "candidate": 20.001543235778808,
+      "vs_bank_pct": -0.9756499604355984,
+      "ci": [
+        -8.77914758495615,
+        -0.8433044500725018
+      ],
+      "mismatch": 0,
+      "tokens": 100
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "shared": 18.32544298171997,
+      "candidate": 18.33218002319336,
+      "vs_bank_pct": 0.024100828450046574,
+      "ci": [
+        -0.19225679066121604,
+        0.24768788635096683
+      ],
+      "mismatch": 0,
+      "tokens": 400
+    }
+  ],
+  "setup": [
+    {
+      "batch": 1,
+      "context": 512,
+      "mode": "bank",
+      "ms": 66.83474826812744,
+      "allocated_mib": 128.30322265625
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "mode": "interleave4",
+      "ms": 38.12255001068115,
+      "allocated_mib": 128.30224609375
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "mode": "interleave4",
+      "ms": 46.88945770263672,
+      "allocated_mib": 128.30224609375
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "mode": "bank",
+      "ms": 45.20181083679199,
+      "allocated_mib": 128.30224609375
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "mode": "interleave4",
+      "ms": 54.730048179626465,
+      "allocated_mib": 417.20458984375
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "mode": "bank",
+      "ms": 37.83607292175293,
+      "allocated_mib": 417.20458984375
+    }
+  ],
+  "metrics": {
+    "saving": 0.020998549282547074
+  }
+}

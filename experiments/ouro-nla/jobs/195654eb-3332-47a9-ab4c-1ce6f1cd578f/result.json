@@ -1,0 +1,118 @@
+{
+  "order_test": [
+    {
+      "rows": 512,
+      "width": 32,
+      "different_means": 0,
+      "vectors": 0,
+      "worst": 0.0,
+      "count": 65536,
+      "max_mean_error": 0.0
+    },
+    {
+      "rows": 512,
+      "width": 64,
+      "different_means": 12911,
+      "vectors": 11,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    },
+    {
+      "rows": 512,
+      "width": 128,
+      "different_means": 13002,
+      "vectors": 12,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    },
+    {
+      "rows": 512,
+      "width": 512,
+      "different_means": 13194,
+      "vectors": 10,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    },
+    {
+      "rows": 2048,
+      "width": 32,
+      "different_means": 0,
+      "vectors": 0,
+      "worst": 0.0,
+      "count": 65536,
+      "max_mean_error": 0.0
+    },
+    {
+      "rows": 2048,
+      "width": 64,
+      "different_means": 12911,
+      "vectors": 11,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    },
+    {
+      "rows": 2048,
+      "width": 128,
+      "different_means": 13002,
+      "vectors": 12,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    },
+    {
+      "rows": 2048,
+      "width": 512,
+      "different_means": 13194,
+      "vectors": 10,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    },
+    {
+      "rows": 8192,
+      "width": 32,
+      "different_means": 0,
+      "vectors": 0,
+      "worst": 0.0,
+      "count": 65536,
+      "max_mean_error": 0.0
+    },
+    {
+      "rows": 8192,
+      "width": 64,
+      "different_means": 12911,
+      "vectors": 11,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    },
+    {
+      "rows": 8192,
+      "width": 128,
+      "different_means": 13002,
+      "vectors": 12,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    },
+    {
+      "rows": 8192,
+      "width": 512,
+      "different_means": 13194,
+      "vectors": 10,
+      "worst": 0.015625,
+      "count": 65536,
+      "max_mean_error": 2.384185791015625e-07
+    }
+  ],
+  "exact_widths": [
+    32
+  ],
+  "metrics": {
+    "agreement": 1.0
+  }
+}

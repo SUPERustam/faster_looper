@@ -1,0 +1,23 @@
+[
+  {
+    "group": 0,
+    "first": 2,
+    "last": 513,
+    "n": 512,
+    "wall_ms": 46471.794719696045,
+    "checks": {
+      "portable": {
+        "max_abs_kv": 0.0,
+        "rejected_tiles": 0,
+        "max_abs_logits": 0.0,
+        "id_drift": 0
+      },
+      "adaptive": {
+        "max_abs_kv": 0.0,
+        "rejected_tiles": 0,
+        "max_abs_logits": 0.0,
+        "id_drift": 0
+      }
+    }
+  }
+]

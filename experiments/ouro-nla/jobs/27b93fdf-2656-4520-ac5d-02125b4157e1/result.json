@@ -1,0 +1,96 @@
+{
+  "ablation": [
+    {
+      "batch": 1,
+      "context": 512,
+      "shared": 15.371843298276266,
+      "candidate": 11.533348083496094,
+      "vs_compact_pct": 24.940681558038047,
+      "ci": [
+        24.854762470440296,
+        25.08748997342468
+      ],
+      "mismatch_vs4": 66,
+      "mismatch": 0,
+      "parity_target": "dense3",
+      "tokens": 120
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "shared": 19.506628115971882,
+      "candidate": 15.504025141398111,
+      "vs_compact_pct": 20.89106348659765,
+      "ci": [
+        17.346838830046106,
+        24.185911867780653
+      ],
+      "mismatch_vs4": 19,
+      "mismatch": 0,
+      "parity_target": "dense3",
+      "tokens": 120
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "shared": 19.16474735736847,
+      "candidate": 14.609561840693155,
+      "vs_compact_pct": 23.717351202643243,
+      "ci": [
+        22.84087953757914,
+        24.39023820813986
+      ],
+      "mismatch_vs4": 241,
+      "mismatch": 0,
+      "parity_target": "dense3",
+      "tokens": 480
+    }
+  ],
+  "setup": [
+    {
+      "batch": 1,
+      "context": 512,
+      "mode": "compact",
+      "ms": 97.6050615310669,
+      "allocated_mib": 128.49951171875
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "mode": "compact3",
+      "ms": 37.1124210357666,
+      "allocated_mib": 104.49853515625
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "mode": "compact3",
+      "ms": 41.734134674072266,
+      "allocated_mib": -256.0
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "mode": "compact",
+      "ms": 43.918203353881836,
+      "allocated_mib": -352.0
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "mode": "compact3",
+      "ms": 66.03795623779297,
+      "allocated_mib": -4359.29296875
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "mode": "compact",
+      "ms": 49.833956718444824,
+      "allocated_mib": -5823.29296875
+    }
+  ],
+  "metrics": {
+    "saving": 24.940681558038047
+  }
+}

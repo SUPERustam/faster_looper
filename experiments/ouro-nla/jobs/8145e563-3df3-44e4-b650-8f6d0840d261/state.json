@@ -1,0 +1,7 @@
+{
+  "run": "8145e563-3df3-44e4-b650-8f6d0840d261",
+  "status": "failed",
+  "method": "shape_parity",
+  "reason": "SyntaxError: invalid syntax",
+  "usable_score": false
+}

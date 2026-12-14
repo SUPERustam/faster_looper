@@ -1,0 +1,61 @@
+{
+  "pilot": "6e2516e0-2cc7-480c-8975-9ed7ab6ba603",
+  "panels": {
+    "A": {
+      "timing": "dd3584fb-ec06-4aa8-8a33-a3f2589f3e0b",
+      "quality": "42cf2dd3-dd78-4963-86aa-8f218fff1f04",
+      "gpu": 1,
+      "repeats": 10,
+      "order_seed": 607,
+      "single_process_checks": 36
+    },
+    "B": {
+      "timing": "59275fda-22c4-4664-ae7c-2cb7ee405730",
+      "quality": "214d44aa-227a-4f19-86b9-ba0700646fb9",
+      "gpu": 3,
+      "repeats": 10,
+      "order_seed": 1871,
+      "single_process_checks": 36
+    },
+    "C": {
+      "timing": "804c257f-8e79-47d4-9f68-c889a1afcc51",
+      "quality": "be3f6e8b-0e4f-435b-9b31-13d9ece59bdb",
+      "gpu": 0,
+      "repeats": 10,
+      "order_seed": 3119,
+      "single_process_checks": 36
+    },
+    "D": {
+      "timing": "3f701974-96ff-478f-a76b-298f0f6ffe69",
+      "quality": "19ccea5f-7a8e-428b-b4dc-9fafecda0366",
+      "gpu": 0,
+      "repeats": 12,
+      "order_seed": 90173,
+      "single_process_checks": 42
+    },
+    "E": {
+      "timing": "3c8c4cc7-14f1-42e4-9725-7d84448e8ef9",
+      "quality": "7b147824-f0f1-41c6-9eb0-71b15d89f5d5",
+      "gpu": 2,
+      "repeats": 12,
+      "order_seed": 101123,
+      "single_process_checks": 42
+    },
+    "F": {
+      "timing": "aac5d09c-208e-489e-bcd0-1f5936046263",
+      "quality": "715d1080-ea71-48c9-b6fc-bde9b7b284ca",
+      "gpu": 1,
+      "repeats": 12,
+      "order_seed": 210457,
+      "single_process_checks": 42
+    },
+    "G": {
+      "timing": "404dac3d-4caf-43e5-a60b-e427954e5096",
+      "quality": "37c6df43-5c3f-4c77-acff-52a160996850",
+      "gpu": 3,
+      "repeats": 12,
+      "order_seed": 690867,
+      "single_process_checks": 42
+    }
+  }
+}

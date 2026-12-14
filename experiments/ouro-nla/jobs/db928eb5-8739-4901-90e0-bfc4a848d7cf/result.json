@@ -1,0 +1,43 @@
+{
+  "graph_checks": [
+    {
+      "batch": 1,
+      "context": 512,
+      "steps": 32,
+      "generated": 32,
+      "mismatches": 29,
+      "max_abs_logits": 32.0,
+      "max_abs_kv": 12.875,
+      "min_gap": 2790838016.0,
+      "fallbacks": 0,
+      "capture_setup_ms": 1020.275390625
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "steps": 32,
+      "generated": 32,
+      "mismatches": 0,
+      "max_abs_logits": 0.4375,
+      "max_abs_kv": 0.5,
+      "min_gap": 3489565184.0,
+      "fallbacks": 0,
+      "capture_setup_ms": 194.3810863494873
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "steps": 32,
+      "generated": 128,
+      "mismatches": 20,
+      "max_abs_logits": 32.5,
+      "max_abs_kv": 12.6875,
+      "min_gap": 3190082048.0,
+      "fallbacks": 0,
+      "capture_setup_ms": 98.05616760253906
+    }
+  ],
+  "metrics": {
+    "agreement": 0.7447916666666667
+  }
+}

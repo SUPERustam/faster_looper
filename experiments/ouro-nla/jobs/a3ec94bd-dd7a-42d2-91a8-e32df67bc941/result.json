@@ -1,0 +1,208 @@
+{
+  "graph_checks": [
+    {
+      "batch": 1,
+      "context": 512,
+      "repeat": 0,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0,
+      "forced_recovery": true
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "repeat": 1,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "repeat": 2,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "repeat": 3,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "repeat": 4,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "repeat": 5,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "repeat": 0,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0,
+      "forced_recovery": true
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "repeat": 1,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "repeat": 2,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "repeat": 3,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "repeat": 4,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "repeat": 5,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 128,
+      "fallbacks": 0
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "repeat": 0,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 512,
+      "fallbacks": 0,
+      "forced_recovery": true
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "repeat": 1,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 512,
+      "fallbacks": 0
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "repeat": 2,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 512,
+      "fallbacks": 0
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "repeat": 3,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 512,
+      "fallbacks": 0
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "repeat": 4,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 512,
+      "fallbacks": 0
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "repeat": 5,
+      "initial_kv": 0.0,
+      "kv": 0.0,
+      "final_logits": 0.0,
+      "mismatches": 0,
+      "tokens": 512,
+      "fallbacks": 0
+    }
+  ],
+  "metrics": {
+    "agreement": 1.0
+  }
+}

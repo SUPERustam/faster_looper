@@ -1,0 +1,79 @@
+{
+  "stress": [
+    {
+      "batch": 1,
+      "context": 16384,
+      "groups": [
+        {
+          "tile": 64,
+          "total": 2048,
+          "guarded": 2048,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "origins_with_errors": [],
+          "first": []
+        },
+        {
+          "tile": 128,
+          "total": 5120,
+          "guarded": 5120,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "origins_with_errors": [],
+          "first": []
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "context": 8192,
+      "groups": [
+        {
+          "tile": 64,
+          "total": 1024,
+          "guarded": 1024,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "origins_with_errors": [],
+          "first": []
+        },
+        {
+          "tile": 128,
+          "total": 2560,
+          "guarded": 2560,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "origins_with_errors": [],
+          "first": []
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "context": 4096,
+      "groups": [
+        {
+          "tile": 64,
+          "total": 512,
+          "guarded": 512,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "origins_with_errors": [],
+          "first": []
+        },
+        {
+          "tile": 128,
+          "total": 1280,
+          "guarded": 1280,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "origins_with_errors": [],
+          "first": []
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "agreement": 1.0
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "ablation": [
+    {
+      "batch": 1,
+      "context": 512,
+      "shared": 17.76618019739787,
+      "candidate": 16.885274092356365,
+      "vs_shared_pct": 4.747086856615934,
+      "ci": [
+        4.712100376810035,
+        5.036579868863688
+      ],
+      "mismatch": 0,
+      "tokens": 120
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "shared": 25.55346429347992,
+      "candidate": 24.66918961207072,
+      "vs_shared_pct": 3.4592426192936787,
+      "ci": [
+        -2.3233616821170866,
+        3.4995746801271377
+      ],
+      "mismatch": 0,
+      "tokens": 120
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "shared": 20.882711450258892,
+      "candidate": 22.139557202657063,
+      "vs_shared_pct": -5.955554930240492,
+      "ci": [
+        -6.119158277060355,
+        -5.908405818179596
+      ],
+      "mismatch": 0,
+      "tokens": 480
+    }
+  ],
+  "setup": [
+    {
+      "batch": 1,
+      "context": 512,
+      "mode": "shared",
+      "ms": 57.110514640808105,
+      "allocated_mib": 32.5869140625
+    },
+    {
+      "batch": 1,
+      "context": 512,
+      "mode": "packed_graph",
+      "ms": 55.54317760467529,
+      "allocated_mib": 1664.7734375
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "mode": "packed_graph",
+      "ms": 0.35860157012939453,
+      "allocated_mib": 0.0
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "mode": "shared",
+      "ms": 0.3452014923095703,
+      "allocated_mib": 0.0
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "mode": "packed_graph",
+      "ms": 69.04168701171875,
+      "allocated_mib": 1667.0234375
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "mode": "shared",
+      "ms": 44.84316539764404,
+      "allocated_mib": 34.2734375
+    }
+  ],
+  "metrics": {
+    "saving": 4.747086856615934
+  }
+}

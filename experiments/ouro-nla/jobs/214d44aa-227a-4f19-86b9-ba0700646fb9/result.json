@@ -1,0 +1,120 @@
+{
+  "subsets": {
+    "train": {
+      "dense4": {
+        "ppl": 9.27918923317433,
+        "accuracy": 0.52490234375,
+        "agreement": 1.0
+      },
+      "dense3": {
+        "ppl": 9.810867068049271,
+        "accuracy": 0.52197265625,
+        "agreement": 0.91552734375
+      },
+      "bank": {
+        "ppl": 9.27918923317433,
+        "accuracy": 0.52490234375,
+        "agreement": 1.0
+      },
+      "cycle": {
+        "ppl": 9.27918923317433,
+        "accuracy": 0.52490234375,
+        "agreement": 1.0
+      },
+      "compact": {
+        "ppl": 9.27918923317433,
+        "accuracy": 0.52490234375,
+        "agreement": 1.0
+      }
+    }
+  },
+  "sources": {
+    "train": 32
+  },
+  "scores": {
+    "dense4": {
+      "ppl": 9.27918923317433,
+      "accuracy": 0.52490234375,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": null,
+      "max_abs_kv": null
+    },
+    "dense3": {
+      "ppl": 9.810867068049271,
+      "accuracy": 0.52197265625,
+      "agreement": 0.91552734375,
+      "gap_nll": 0.05571647994651929,
+      "ci_nll": [
+        0.035306670393386974,
+        0.07717359942605771
+      ],
+      "ci_accuracy": [
+        -0.01123046875,
+        0.0048828125
+      ],
+      "max_abs_logits": null,
+      "max_abs_kv": null
+    },
+    "bank": {
+      "ppl": 9.27918923317433,
+      "accuracy": 0.52490234375,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0
+    },
+    "cycle": {
+      "ppl": 9.27918923317433,
+      "accuracy": 0.52490234375,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0
+    },
+    "compact": {
+      "ppl": 9.27918923317433,
+      "accuracy": 0.52490234375,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0
+    }
+  },
+  "metrics": {
+    "ppl": 9.27918923317433,
+    "agreement": 1.0
+  }
+}

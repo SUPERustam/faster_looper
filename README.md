@@ -1,5 +1,13 @@
 # Ouro anchored low-rank projection pilot
 
+## Ouro-1.4B decoding results
+
+The [ten leading four-pass implementations](experiments/ouro-nla/README.md) preserved native scores on their matched WikiText-2 panels. The reusable decoder also reproduced all 32 original pilot articles. It reduced warm decode latency by **77.57–84.91%** against native four-pass Ouro across three workloads on two H100s. Including prompt processing and 32 generated steps, the reduction was **65.78–82.87%**. The report separates these measurements from first-use costs.
+
+[Ranked results](experiments/ouro-nla/top10.csv) · [Article scores](experiments/ouro-nla/quality.csv) · [All 129 attempts](experiments/ouro-nla/EXPERIMENTS.md) · [Offline verification](experiments/ouro-nla/verify.py)
+
+## Original projection pilot
+
 The experiment compares dense gate/up projections, anchor-only reuse, direct low rank, and anchored low rank. Every projection arm executes all four Ouro passes and uses fourth-pass logits. The first pass is dense. Prefill uses native dense projections. During cached decoding, each anchor is local to one forward call and one physical layer, with batch rows preserved across passes. Native attention, the KV cache, SwiGLU, and the down projection still run on the resulting hidden states.
 
 The default fit minimizes squared gate/up projection error with the same objective for direct inputs and first-pass-relative deltas. It uses uncentered FP32 moments and a shared basis per physical layer across passes 2–4. A PCA fit is available as a diagnostic. The fit reports the effective rank when the calibration support is smaller than the requested rank. Projection metrics replay held-out dense states in FP32, while rollout metrics measure error propagation through separately updated caches using the deployment dtype.

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "batch": 1,
+      "context": 512,
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0,
+      "id_agreement": 1.0,
+      "nll_gap": 0.0,
+      "kv_slots": 192,
+      "slot_lengths": [
+        576
+      ],
+      "peak_mib": 3719.1689453125
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0,
+      "id_agreement": 1.0,
+      "nll_gap": 0.0,
+      "kv_slots": 192,
+      "slot_lengths": [
+        8256
+      ],
+      "peak_mib": 15321.7275390625
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "max_abs_logits": 0.0,
+      "max_abs_kv": 0.0,
+      "id_agreement": 1.0,
+      "nll_gap": 0.0,
+      "kv_slots": 192,
+      "slot_lengths": [
+        576
+      ],
+      "peak_mib": 6526.07666015625
+    }
+  ],
+  "exact": true,
+  "metrics": {
+    "max_abs_logits": 0.0,
+    "max_abs_kv": 0.0,
+    "agreement": 1.0
+  }
+}

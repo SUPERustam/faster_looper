@@ -1,0 +1,7 @@
+{
+  "run": "b991f941-821d-4d4e-bf8b-42fffe88e299",
+  "status": "failed",
+  "method": "pass4_mlp_only",
+  "reason": "RuntimeError: cannot reshape tensor of 0 elements into shape [1, 0, -1, 128] because the unspecified dimension size -1 can be any value and is ambiguous",
+  "usable_score": false
+}

@@ -1,0 +1,56 @@
+{
+  "validation": {
+    "dense4": {
+      "ppl": 8.4447755952057,
+      "accuracy": 0.5380859375,
+      "agreement": 1.0,
+      "gap_nll": 0.0,
+      "ci_nll": [
+        0.0,
+        0.0
+      ],
+      "ci_accuracy": [
+        0.0,
+        0.0
+      ],
+      "max_abs_logits": null,
+      "max_abs_kv": null
+    },
+    "dense3": {
+      "ppl": 8.953451324208663,
+      "accuracy": 0.53857421875,
+      "agreement": 0.92431640625,
+      "gap_nll": 0.058491103367062536,
+      "ci_nll": [
+        0.04132211149498723,
+        0.07608045881587037
+      ],
+      "ci_accuracy": [
+        -0.005859375,
+        0.0068359375
+      ],
+      "max_abs_logits": null,
+      "max_abs_kv": null
+    },
+    "static_mask": {
+      "ppl": 8.4643931611748,
+      "accuracy": 0.53955078125,
+      "agreement": 0.98828125,
+      "gap_nll": 0.002320347623648189,
+      "ci_nll": [
+        0.0004438587874219024,
+        0.004268720331864717
+      ],
+      "ci_accuracy": [
+        -0.00244140625,
+        0.00537109375
+      ],
+      "max_abs_logits": 7.140625,
+      "max_abs_kv": 5.28125
+    }
+  },
+  "metrics": {
+    "ppl": 8.4643931611748,
+    "agreement": 0.98828125
+  }
+}

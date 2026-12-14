@@ -1,0 +1,73 @@
+{
+  "stress": [
+    {
+      "batch": 1,
+      "context": 512,
+      "groups": [
+        {
+          "same_tile": true,
+          "total": 72,
+          "guarded": 24,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "rejected_drifts": 48
+        },
+        {
+          "same_tile": false,
+          "total": 108,
+          "guarded": 36,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "rejected_drifts": 72
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "groups": [
+        {
+          "same_tile": true,
+          "total": 72,
+          "guarded": 24,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "rejected_drifts": 48
+        },
+        {
+          "same_tile": false,
+          "total": 108,
+          "guarded": 36,
+          "guarded_drifts": 15,
+          "worst": 0.00390625,
+          "rejected_drifts": 72
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "groups": [
+        {
+          "same_tile": true,
+          "total": 72,
+          "guarded": 24,
+          "guarded_drifts": 0,
+          "worst": 0.0,
+          "rejected_drifts": 48
+        },
+        {
+          "same_tile": false,
+          "total": 108,
+          "guarded": 36,
+          "guarded_drifts": 15,
+          "worst": 0.0078125,
+          "rejected_drifts": 72
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "agreement": 1.0
+  }
+}
