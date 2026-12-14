@@ -1,0 +1,13 @@
+{
+  "objective": "weighted",
+  "rcond": 1e-06,
+  "fit_passes": [
+    2,
+    3,
+    4
+  ],
+  "ranks": [
+    512
+  ],
+  "rows_per_pass": 16384
+}

@@ -6,9 +6,7 @@ The default fit minimizes squared gate/up projection error with the same objecti
 
 ## Pass-four decoding results
 
-In the original pilot, dense Ouro scored **9.62** perplexity, anchor-only reuse **18.00**, direct low rank **99.68**, and the anchored low-rank correction **31.76**. Both low-rank results use rank 32. Lower is better.
-
-On one H100, the rank-32 correction on pass four was **1.24–1.93% slower** than dense Ouro across three workloads. Held-out perplexity was **9.62** for dense Ouro and **31.75** for the correction. [Benchmark report, timing plot, and raw measurements](experiments/ouro-pilot/forward/summary.md)
+On 2,048 held-out WikiText-2 predictions, original Ouro scored **9.62** perplexity and anchor-only reuse scored **18.00**. Rank 1024 was the first tested rank where both low-rank variants beat reuse. Direct low rank scored **15.60** and anchored correction scored **16.19**. The report lists both methods at ranks 32, 64, 128, 256, 512, and 1024, plus paired H100 latency for the anchored correction at ranks 32, 512, and 1024. [Full rank sweep, timing plots, and raw measurements](experiments/ouro-pilot/forward/summary.md)
 
 ## Run the experiment
 
@@ -26,6 +24,20 @@ PY=python3
 "$PY" pilot.py fit --run runs/pilot --ranks 32 --fit-name weighted-forward
 "$PY" forward_benchmark.py --data /tmp/ouro-anchored-low-rank/data --run runs/pilot --fit-name weighted-forward --out results/forward
 "$PY" plot_forward.py results/forward
+```
+
+To reproduce the higher-rank runs, use the same calibration traces and set the rank and fit directory together. Run this for each desired rank.
+
+```bash
+rank=1024
+fit="weighted-forward-r$rank"
+"$PY" pilot.py fit --run runs/pilot --ranks "$rank" --fit-name "$fit"
+"$PY" pilot.py rollout --run runs/pilot --fit-name "$fit" --ranks "$rank" --passes 4 --split test --batch-size 8 --label "test-pass4-r$rank"
+"$PY" forward_benchmark.py --data /tmp/ouro-anchored-low-rank/data --run runs/pilot --fit-name "$fit" --rank "$rank" --out "results/forward-r$rank"
+cp "runs/pilot/test-pass4-r$rank.csv" "results/forward-r$rank/rollout.csv"
+cp "runs/pilot/test-pass4-r$rank.json" "results/forward-r$rank/rollout.json"
+cp "runs/pilot/$fit/fit.json" "results/forward-r$rank/fit.json"
+"$PY" plot_forward.py "results/forward-r$rank"
 ```
 
 The checkpoint and WikiText-2 live under `/tmp`. Traces, prompt IDs and factors live under `runs/<run>/`. The replication driver also writes metrics and plots to the persistent results folder. Use a fresh run directory for each trace collection.

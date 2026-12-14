@@ -1,17 +1,33 @@
 # Ouro pass-four decoding results
 
-## Prediction quality of all three methods
+## Prediction quality at every tested rank
 
-The original pilot scored 2,048 held-out WikiText-2 predictions. Each method changed the gate and up projections on pass four. Lower perplexity means better predictions.
+All methods scored the same 2,048 held-out WikiText-2 predictions. Dense Ouro scored **9.62** perplexity. Reusing the first-pass projections without updating them scored **18.00**. Lower is better.
 
-| Method | Pass-four computation | Rank | Perplexity |
-|---|---|---:|---:|
-| Dense Ouro (baseline) | Compute both projections in full | — | 9.62 |
-| Anchor-only reuse | Reuse both first-pass projections | — | 18.00 |
-| Direct low rank | Approximate both projections from the current input | 32 | 99.68 |
-| Anchored low-rank correction | Add a low-rank update to both first-pass projections | 32 | 31.76 |
+Direct low rank approximates the gate and up projections from the current input. Anchored correction adds a low-rank update to the exact first-pass projections. Both methods change only pass four in all 24 layers.
 
-Anchor-only reuse had the lowest perplexity among the shortcuts across all tested ranks (32, 64, 128 and 256). Dense Ouro had the lowest perplexity overall. [Pilot scores at every rank](pilot-test-pass4.csv)
+| Rank | Direct low rank | Anchored correction |
+|---:|---:|---:|
+| 32 | 99.68 | 31.76 |
+| 64 | 82.92 | 34.50 |
+| 128 | 88.90 | 33.30 |
+| 256 | 74.67 | 32.17 |
+| 512 | 41.11 | 27.02 |
+| 1024 | 15.60 | 16.19 |
+
+Rank 1024 was the first tested rank where both low-rank methods achieved lower perplexity than anchor-only reuse.
+
+[Original pilot scores](pilot-test-pass4.csv) · [Rank 512 scores](../forward-r512/rollout.csv) · [Rank 1024 scores](../forward-r1024/rollout.csv)
+
+## Anchored decode latency
+
+Each value is the median paired change against dense Ouro in the same H100 session. Positive values mean slower decoding. The linked reports contain the intervals and raw timings.
+
+| Rank | Batch 1, 512 tokens | Batch 1, 8,192 tokens | Batch 4, 512 tokens |
+|---:|---:|---:|---:|
+| 32 | +1.93% | +1.24% | +1.82% |
+| [512](../forward-r512/summary.md) | +1.67% | +1.50% | +1.99% |
+| [1024](../forward-r1024/summary.md) | +1.53% | +1.61% | +1.92% |
 
 ## Follow-up benchmark of the rank-32 anchored correction
 

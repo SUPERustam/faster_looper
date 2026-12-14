@@ -1,4 +1,4 @@
-"""Compare dense Ouro decoding with a rank-32 correction on pass four."""
+"""Compare dense Ouro decoding with an anchored low-rank correction on pass four."""
 import argparse
 import csv
 import json
@@ -17,8 +17,8 @@ MODES = ("dense", "anchored")
 CASES = ((1, 512), (1, 8192), (4, 512))
 
 
-def arm(model, mode, factors):
-    return DecodeIntervention(model, range(len(model.model.layers)), mode, (4,), 32, factors)
+def arm(model, mode, factors, rank):
+    return DecodeIntervention(model, range(len(model.model.layers)), mode, (4,), rank, factors)
 
 
 def write_csv(path, rows):
@@ -28,7 +28,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def parity(model, factors, run, device):
+def parity(model, factors, run, device, rank):
     articles_test = json.loads((run / "prompts.json").read_text())["test"]
     meta = json.loads((run / "traces.json").read_text())
     context, steps = meta["context"], meta["steps"]
@@ -39,7 +39,7 @@ def parity(model, factors, run, device):
         target = ids[:, context+1:context+steps+1]
         reference = logits_replay(model, ids, context, steps)
         for mode in MODES:
-            with arm(model, mode, factors) as patch:
+            with arm(model, mode, factors, rank) as patch:
                 logits = logits_replay(model, ids, context, steps, patch)
             if mode == "dense":
                 diff = (logits - reference).abs().max().item()
@@ -81,8 +81,11 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--fit-name", default="weighted-forward")
+    parser.add_argument("--rank", type=int, default=32)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    if args.rank < 1:
+        parser.error("--rank must be positive")
     args.out.mkdir(parents=True, exist_ok=False)
     torch.set_float32_matmul_precision("highest")
     model, tokenizer = load_model(args.model, "cuda:0", torch.bfloat16)
@@ -90,9 +93,11 @@ def main():
     for layer in range(24):
         saved = torch.load(args.run / args.fit_name / f"{layer:02}.pt", map_location="cpu", weights_only=True)
         left, right = saved["anchored"]
-        factors[layer] = (left[:, :32].to("cuda", torch.bfloat16).contiguous(),
-                          right[:32].to("cuda", torch.bfloat16).contiguous())
-    checked = parity(model, factors, args.run, "cuda")
+        if min(left.shape[1], right.shape[0]) < args.rank:
+            raise ValueError(f"Layer {layer} has fewer than {args.rank} fitted directions")
+        factors[layer] = (left[:, :args.rank].to("cuda", torch.bfloat16).contiguous(),
+                          right[:args.rank].to("cuda", torch.bfloat16).contiguous())
+    checked = parity(model, factors, args.run, "cuda", args.rank)
     (args.out / "parity.json").write_text(json.dumps(checked, indent=2))
     print("Dense logits matched native Ouro on all held-out tokens", flush=True)
 
@@ -116,7 +121,7 @@ def main():
         repeats.extend(balanced)
         for repeat, ordering in enumerate(repeats, start=-1):
             for position, mode in enumerate(ordering):
-                with arm(model, mode, factors) as patch:
+                with arm(model, mode, factors, args.rank) as patch:
                     _, times, _ = timed_replay(model, ids, context, steps, 4, patch, "cuda")
                 if repeat >= 0:
                     records.append(dict(batch=batch, context=context, repeat=repeat, position=position,
@@ -125,7 +130,7 @@ def main():
                 print(f"batch={batch} context={context} completed repeat {repeat+1}/10", flush=True)
     (args.out / "timing-raw.json").write_text(json.dumps(dict(
         gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), dtype="bf16", attention="sdpa",
-        passes=4, corrected_pass=4, rank=32, layers=24, measures=records), indent=2))
+        passes=4, corrected_pass=4, rank=args.rank, layers=24, measures=records), indent=2))
     write_csv(args.out / "timing.csv", summarize(records))
 
 

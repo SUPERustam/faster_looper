@@ -1,0 +1,13 @@
+{
+  "dense": {
+    "tokens": 2048,
+    "nll_sum": 4635.949162551477,
+    "max_abs_vs_native": 0.0,
+    "perplexity": 9.618103001364144
+  },
+  "anchored": {
+    "tokens": 2048,
+    "nll_sum": 5702.660054848646,
+    "perplexity": 16.19175205058851
+  }
+}
