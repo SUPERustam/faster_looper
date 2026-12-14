@@ -23,6 +23,14 @@ def main():
 
     md = ["# Ouro pass-four decoding results"]
     pilot = folder / "pilot-test-pass4.csv"
+    sweep = folder.parent / "speed-quality"
+    note = folder.parent / "nla-dec13"
+    if pilot.exists() and (sweep / "timing.csv").exists():
+        from report_experiments import speed_section
+        if (note / "summary.md").exists():
+            md.extend(["", "[December 13 cached-offset experiment, INT4 and fewer-pass controls](../nla-dec13/summary.md)"])
+        md.extend(["", *speed_section(sweep, "../speed-quality/"), "",
+                   "![Decode latency for every method and rank](../speed-quality/latency.png)"])
     if pilot.exists():
         followups = sorted(folder.parent.glob("forward-r*/rollout.csv"),
                            key=lambda path: int(path.parent.name.removeprefix("forward-r")))
@@ -41,7 +49,7 @@ def main():
             raise ValueError("The rank sweep must score the same number of tokens")
         md.extend([
             "",
-            "## Prediction quality at every tested rank",
+            "## Earlier prediction-quality runs",
             "",
             f"All methods scored the same {tokens:,} held-out WikiText-2 predictions. "
             f"Dense Ouro scored **{quality['dense', 0][0]:.2f}** perplexity. Reusing the first-pass "
@@ -69,7 +77,7 @@ def main():
         md.extend(["", " · ".join(links)])
         if len(quality_files) > 1:
             md.extend([
-                "", "## Anchored decode latency", "",
+                "", "## Earlier anchored decode latency", "",
                 "Each value is the median paired change against dense Ouro in the same H100 session. "
                 "Positive values mean slower decoding. The linked reports contain the intervals and raw timings.",
                 "",

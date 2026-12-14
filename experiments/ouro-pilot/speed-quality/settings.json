@@ -1,0 +1,22 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.10.0+cu128",
+  "dtype": "bf16",
+  "attention": "sdpa",
+  "passes": 4,
+  "corrected_pass": 4,
+  "layers": 24,
+  "ranks": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "fit": "weighted-forward-r1024",
+  "timing_steps": 32,
+  "measured_repeats": 10,
+  "timing_order_seed": 7
+}

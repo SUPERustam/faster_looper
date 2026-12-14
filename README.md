@@ -6,7 +6,7 @@ The default fit minimizes squared gate/up projection error with the same objecti
 
 ## Pass-four decoding results
 
-On 2,048 held-out WikiText-2 predictions, original Ouro scored **9.62** perplexity and anchor-only reuse scored **18.00**. Rank 1024 was the first tested rank where both low-rank variants beat reuse. Direct low rank scored **15.60** and anchored correction scored **16.19**. The report lists both methods at ranks 32, 64, 128, 256, 512, and 1024, plus paired H100 latency for the anchored correction at ranks 32, 512, and 1024. [Full rank sweep, timing plots, and raw measurements](experiments/ouro-pilot/forward/summary.md)
+On 2,048 held-out WikiText-2 predictions, original Ouro scored **9.62** perplexity and anchor-only reuse scored **18.00**. Rank 1024 was the first tested rank where both low-rank variants beat reuse. Direct low rank scored **15.60** and anchored correction scored **16.19**. Direct rank 1024 was **0.84–1.18% slower** than native Ouro; anchor-only reuse was **0.14–0.57% faster** by median paired latency and reduced accuracy from **52.05% to 43.51%**. The report lists both methods at ranks 32, 64, 128, 256, 512, and 1024, and measures H100 decode latency against original Ouro for every method and rank. [Full rank sweep, timing plots, and raw measurements](experiments/ouro-pilot/forward/summary.md)
 
 ## Run the experiment
 
@@ -38,6 +38,19 @@ cp "runs/pilot/test-pass4-r$rank.csv" "results/forward-r$rank/rollout.csv"
 cp "runs/pilot/test-pass4-r$rank.json" "results/forward-r$rank/rollout.json"
 cp "runs/pilot/$fit/fit.json" "results/forward-r$rank/fit.json"
 "$PY" plot_forward.py "results/forward-r$rank"
+```
+
+For the combined speed and quality sweep, fit rank 1024 once and use its ordered factor prefixes at all six ranks. For the December 13 run, use the same persistent trace directory and a separate directory for the new per-pass bases.
+
+```bash
+data=/tmp/ouro-anchored-low-rank/data
+run=runs/pilot
+"$PY" speed_quality.py --data "$data" --run "$run" --fit-name weighted-forward-r1024 --out results/speed-quality
+"$PY" report_experiments.py results/speed-quality
+"$PY" nla_fit.py --run "$run" --out results/nla-dec13 --bases "$run/nla-dec13-bases"
+# Supply the pinned English LAMBADA file (SHA-256 is checked by the evaluator).
+"$PY" nla_evaluate.py --run "$run" --out results/nla-dec13 --bases "$run/nla-dec13-bases" --data "$data" --lambada "$LAMBADA_JSONL"
+"$PY" report_experiments.py results/nla-dec13
 ```
 
 The checkpoint and WikiText-2 live under `/tmp`. Traces, prompt IDs and factors live under `runs/<run>/`. The replication driver also writes metrics and plots to the persistent results folder. Use a fresh run directory for each trace collection.
