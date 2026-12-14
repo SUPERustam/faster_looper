@@ -28,7 +28,18 @@ def main():
     if pilot.exists() and (sweep / "timing.csv").exists():
         from report_experiments import speed_section
         if (note / "summary.md").exists():
-            md.extend(["", "[December 13 cached-offset experiment, INT4 and fewer-pass controls](../nla-dec13/summary.md)"])
+            with (note / "bf16-quality.csv").open() as handle:
+                scores_by_name = {r["name"]: float(r["perplexity"]) for r in csv.DictReader(handle)}
+            with (note / "bf16-timing.csv").open() as handle:
+                cached_changes = [float(r["vs_dense_pct"]) for r in csv.DictReader(handle)
+                                  if r["name"] == "cached_r1024"]
+            md.extend(["", "## December 13 cached-offset run", "",
+                       f"The new output-aware cached method scored **{scores_by_name['cached_r1024']:.2f}** "
+                       f"perplexity at rank 1024 against **{scores_by_name['native']:.2f}** for dense Ouro. "
+                       f"Its paired BF16 latency changes ranged from **{min(cached_changes):+.2f}%** to "
+                       f"**{max(cached_changes):+.2f}%** across the three workloads. "
+                       "[Fitting comparisons, task accuracy, INT4, fewer-pass controls and profiler results]"
+                       "(../nla-dec13/summary.md)"])
         md.extend(["", *speed_section(sweep, "../speed-quality/"), "",
                    "![Decode latency for every method and rank](../speed-quality/latency.png)"])
     if pilot.exists():

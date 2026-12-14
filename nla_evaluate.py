@@ -44,7 +44,11 @@ def useful_ranks(out):
             for layer in range(24) for p in (2, 3, 4)}
 
 
-def variants(adaptive, int4):
+def variants(adaptive, int4, extra_ranks=False):
+    if extra_ranks:
+        return [("native", "native", "", (), 0)] + [
+            (f"{method}_r{rank}", method, "output_power4", (4,), rank)
+            for rank in (64, 128, 256, 512) for method in ("direct", "cached")]
     configs = [("native", "native", "", (), 0)]
     if not int4:
         configs += [(f"dense_depth{d}", "depth", "", (), d) for d in (2, 3)]
@@ -93,8 +97,7 @@ class ProfileDecode(DecodeIntervention):
         if pass_number == 4:
             start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
             start.record()
-            with torch.profiler.record_function("eligible_gate_up"):
-                gate, up = mlp.gate_proj(x), mlp.up_proj(x)
+            gate, up = mlp.gate_proj(x), mlp.up_proj(x)
             end.record()
             self.spans.append((start, end))
             return self.down(mlp, gate, up)
@@ -108,25 +111,18 @@ def ceiling(model, ids, context):
     with ProfileDecode(model, range(24), "profile", (4,)) as decoder:
         decoder.spans = []
         cache = prefill(model, ids[:, :context])
-        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,
-                                                torch.profiler.ProfilerActivity.CUDA]) as prof:
-            for t in range(context, context + steps):
-                decoder.decode(ids[:, t:t+1], cache)
-            torch.cuda.synchronize()
-        events = [e for e in prof.events() if e.name == "eligible_gate_up"]
-        if len(events) != steps * 24:
+        for t in range(context, context + steps):
+            decoder.decode(ids[:, t:t+1], cache)
+        torch.cuda.synchronize()
+        if len(decoder.spans) != steps * 24:
             raise RuntimeError("Incorrect eligible-site count")
-        kernel_ms = sum(e.device_time_total for e in events) / (1000 * steps)
         span_ms = sum(s.elapsed_time(e) for s, e in decoder.spans) / steps
     total = sum(wall) / len(wall)
-    return dict(native_ms=total, tagged_cuda_ms=kernel_ms, event_span_ms=span_ms,
-                kernel_share_pct=100*kernel_ms/total if kernel_ms else None,
-                half_cost_saving_pct=50*kernel_ms/total if kernel_ms else None)
+    return dict(native_ms=total, event_span_ms=span_ms,
+                span_share_pct=100*span_ms/total, half_span_saving_pct=50*span_ms/total)
 
 
-def evaluate(model, tokenizer, args, engine, weights, adaptive, corpus, items):
-    configs = variants(adaptive, engine == "int4")
-    bank, parity = make_factors(model, args.bases, configs, weights)
+def score_variants(model, args, engine, configs, bank, items):
     meta = open_run(args.run)
     prompts = json.loads((args.run / "prompts.json").read_text())["test"]
     context, steps = meta["context"], meta["steps"]
@@ -166,10 +162,16 @@ def evaluate(model, tokenizer, args, engine, weights, adaptive, corpus, items):
                             lambada_exact=sum(r["exact"] for r in task if r["name"] == name)/len(items),
                             lambada_items=len(items)))
         print(engine, name, quality[-1]["perplexity"], flush=True)
-    save_csv(args.out / f"{engine}-quality.csv", quality)
     save_csv(args.out / f"{engine}-articles.csv", per_article)
     save_csv(args.out / f"{engine}-lambada.csv", task)
-    del refs, ref, logits, logp
+    save_csv(args.out / f"{engine}-quality.csv", quality)
+
+
+def evaluate(model, tokenizer, args, engine, weights, adaptive, corpus, items):
+    configs = variants(adaptive, engine == "int4", args.extra_ranks)
+    bank, parity = make_factors(model, args.bases, configs, weights)
+    if not (args.out / f"{engine}-quality.csv").is_file():
+        score_variants(model, args, engine, configs, bank, items)
     raw, timings, profiles = [], [], []
     rng = random.Random(13)
     for batch, ctx in CASES:
@@ -216,7 +218,7 @@ def run(args):
         corpus.append(tokenizer.eos_token_id)
         if len(corpus) >= max(batch*(ctx+16) for batch,ctx in CASES):
             break
-    for engine in ("bf16","int4"):
+    for engine in (("bf16-extra",) if args.extra_ranks else ("bf16","int4")):
         if (args.out/f"{engine}-parity.json").exists():
             continue
         weights = None
@@ -231,9 +233,11 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path, default=Path("/tmp/Ouro-1.4B"))
     for name in ("run","out","bases","data","lambada"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--extra-ranks", action="store_true",
+                        help="Measure the intermediate BF16 ranks against their own native baseline")
     opts = parser.parse_args()
     torch.manual_seed(13)
     torch.set_float32_matmul_precision("highest")
     run(opts)
-    if not (opts.out/"jacobian.csv").exists():
+    if not opts.extra_ranks and not (opts.out/"jacobian.csv").exists():
         local_analysis(opts.run,opts.out)

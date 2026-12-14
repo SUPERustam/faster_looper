@@ -8,6 +8,8 @@ The default fit minimizes squared gate/up projection error with the same objecti
 
 On 2,048 held-out WikiText-2 predictions, original Ouro scored **9.62** perplexity and anchor-only reuse scored **18.00**. Rank 1024 was the first tested rank where both low-rank variants beat reuse. Direct low rank scored **15.60** and anchored correction scored **16.19**. Direct rank 1024 was **0.84–1.18% slower** than native Ouro; anchor-only reuse was **0.14–0.57% faster** by median paired latency and reduced accuracy from **52.05% to 43.51%**. The report lists both methods at ranks 32, 64, 128, 256, 512, and 1024, and measures H100 decode latency against original Ouro for every method and rank. [Full rank sweep, timing plots, and raw measurements](experiments/ouro-pilot/forward/summary.md)
 
+The December 13 per-pass fit and cached offset scored **21.45** perplexity at rank 1024 and took **3.29–3.71% longer** than native BF16 Ouro. Running three dense passes took **24.60–24.98% less time** and scored **10.30**. The report includes the paired speed and quality controls, small LAMBADA task, packed INT4 results, memory, projection spectra and measured latency ceiling. [December 13 method results](experiments/ouro-pilot/nla-dec13/summary.md)
+
 ## Run the experiment
 
 ```bash
@@ -50,6 +52,7 @@ run=runs/pilot
 "$PY" nla_fit.py --run "$run" --out results/nla-dec13 --bases "$run/nla-dec13-bases"
 # Supply the pinned English LAMBADA file (SHA-256 is checked by the evaluator).
 "$PY" nla_evaluate.py --run "$run" --out results/nla-dec13 --bases "$run/nla-dec13-bases" --data "$data" --lambada "$LAMBADA_JSONL"
+"$PY" nla_evaluate.py --extra-ranks --run "$run" --out results/nla-dec13 --bases "$run/nla-dec13-bases" --data "$data" --lambada "$LAMBADA_JSONL"
 "$PY" report_experiments.py results/nla-dec13
 ```
 

@@ -1,8 +1,14 @@
 # Ouro pass-four decoding results
 
+## December 13 cached-offset run
+
+The new output-aware cached method scored **21.45** perplexity at rank 1024 against **9.62** for dense Ouro. Its paired BF16 latency changes ranged from **+3.29%** to **+3.71%** across the three workloads. [Fitting comparisons, task accuracy, INT4, fewer-pass controls and profiler results](../nla-dec13/summary.md)
+
 ## Decode speed and quality at every rank
 
 All variants use the same checkpoint, four passes and BF16 SDPA on one H100. Each low-rank variant uses contiguous factors from the same rank-1024 fit. Quality and latency were remeasured with those exact factors. Perplexity and next-token accuracy use 2,048 held-out WikiText-2 predictions. Lower perplexity and higher accuracy are better.
+
+Original Ouro uses the checkpoint’s native decoder and is the timing baseline. Matched dense uses the experiment’s layer forward with full projections. Its logits matched native Ouro exactly.
 
 The last three columns give paired changes in milliseconds per decode step relative to original Ouro, expressed as percentages. Negative means faster. Each workload used ten repeats of 32 steps after warm-up, with identical teacher-forced tokens in every variant.
 
