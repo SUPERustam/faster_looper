@@ -1,4 +1,19 @@
-# Dense Ouro vs. anchored low-rank decoding
+# Ouro pass-four decoding results
+
+## Prediction quality of all three methods
+
+The original pilot scored 2,048 held-out WikiText-2 predictions. Each method changed the gate and up projections on pass four. Lower perplexity means better predictions.
+
+| Method | Pass-four computation | Rank | Perplexity |
+|---|---|---:|---:|
+| Dense Ouro (baseline) | Compute both projections in full | — | 9.62 |
+| Anchor-only reuse | Reuse both first-pass projections | — | 18.00 |
+| Direct low rank | Approximate both projections from the current input | 32 | 99.68 |
+| Anchored low-rank correction | Add a low-rank update to both first-pass projections | 32 | 31.76 |
+
+Anchor-only reuse had the lowest perplexity among the shortcuts across all tested ranks (32, 64, 128 and 256). Dense Ouro had the lowest perplexity overall. [Pilot scores at every rank](pilot-test-pass4.csv)
+
+## Follow-up benchmark of the rank-32 anchored correction
 
 Both versions of Ouro-1.4B ran all four passes in eager PyTorch BF16 with SDPA on one H100. They used the same checkpoint, tokens and cache settings. The correction replaced the gate and up projections in all 24 layers on pass four. Each layer reused its first-pass projections and applied a rank-32 update for the current token.
 

@@ -4,7 +4,9 @@ The experiment compares dense gate/up projections, anchor-only reuse, direct low
 
 The default fit minimizes squared gate/up projection error with the same objective for direct inputs and first-pass-relative deltas. It uses uncentered FP32 moments and a shared basis per physical layer across passes 2–4. A PCA fit is available as a diagnostic. The fit reports the effective rank when the calibration support is smaller than the requested rank. Projection metrics replay held-out dense states in FP32, while rollout metrics measure error propagation through separately updated caches using the deployment dtype.
 
-## Dense Ouro vs. anchored low-rank decoding
+## Pass-four decoding results
+
+In the original pilot, dense Ouro scored **9.62** perplexity, anchor-only reuse **18.00**, direct low rank **99.68**, and the anchored low-rank correction **31.76**. Both low-rank results use rank 32. Lower is better.
 
 On one H100, the rank-32 correction on pass four was **1.24–1.93% slower** than dense Ouro across three workloads. Held-out perplexity was **9.62** for dense Ouro and **31.75** for the correction. [Benchmark report, timing plot, and raw measurements](experiments/ouro-pilot/forward/summary.md)
 

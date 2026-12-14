@@ -19,8 +19,37 @@ def main():
     dense = {(row["batch"], row["context"]): row for row in rows if row["mode"] == "dense"}
     anchored = [row for row in rows if row["mode"] == "anchored"]
 
-    md = [
-        "# Dense Ouro vs. anchored low-rank decoding",
+    md = ["# Ouro pass-four decoding results"]
+    pilot = folder / "pilot-test-pass4.csv"
+    if pilot.exists():
+        with pilot.open() as handle:
+            quality = {(r["arm"], int(r["rank"])): float(r["perplexity"]) for r in csv.DictReader(handle)}
+        md.extend([
+            "",
+            "## Prediction quality of all three methods",
+            "",
+            "The original pilot scored 2,048 held-out WikiText-2 predictions. Each method changed the gate "
+            "and up projections on pass four. Lower perplexity means better predictions.",
+            "",
+            "| Method | Pass-four computation | Rank | Perplexity |",
+            "|---|---|---:|---:|",
+        ])
+        for name, description, arm, rank in [
+            ("Dense Ouro (baseline)", "Compute both projections in full", "dense", 0),
+            ("Anchor-only reuse", "Reuse both first-pass projections", "anchor", 0),
+            ("Direct low rank", "Approximate both projections from the current input", "direct", 32),
+            ("Anchored low-rank correction", "Add a low-rank update to both first-pass projections", "anchored", 32),
+        ]:
+            md.append(f"| {name} | {description} | {rank or '—'} | {quality[arm, rank]:.2f} |")
+        md.extend([
+            "",
+            "Anchor-only reuse had the lowest perplexity among the shortcuts across all tested ranks "
+            "(32, 64, 128 and 256). Dense Ouro had the lowest perplexity overall. "
+            "[Pilot scores at every rank](pilot-test-pass4.csv)",
+        ])
+    md.extend([
+        "",
+        "## Follow-up benchmark of the rank-32 anchored correction",
         "",
         "Both versions of Ouro-1.4B ran all four passes in eager PyTorch BF16 with SDPA on one H100. "
         "They used the same checkpoint, tokens and cache settings. The correction replaced the gate and up "
@@ -35,7 +64,7 @@ def main():
         "",
         "| Batch | Context tokens | Dense (ms/step) | Anchored (ms/step) | Paired latency change (95% interval) |",
         "|---:|---:|---:|---:|---:|",
-    ]
+    ])
     fig, ax = plt.subplots(figsize=(7, 3), layout="constrained")
     labels = []
     for i, row in enumerate(anchored):
