@@ -22,6 +22,8 @@ def main():
     anchored = [row for row in rows if row["mode"] == "anchored"]
 
     md = ["# Ouro pass-four decoding results"]
+    if folder.name == "forward" and (folder.parent / "loop-oracle" / "summary.md").exists():
+        md.extend(["", "See the [fourth-pass extrapolation experiment](../loop-oracle/summary.md) for hidden-state recovery, next-token scores and latency with a three-pass cache."])
     pilot = folder / "pilot-test-pass4.csv"
     sweep = folder.parent / "speed-quality"
     note = folder.parent / "nla-dec13"

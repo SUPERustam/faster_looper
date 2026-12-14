@@ -1,5 +1,7 @@
 # Ouro pass-four decoding results
 
+See the [fourth-pass extrapolation experiment](../loop-oracle/summary.md) for hidden-state recovery, next-token scores and latency with a three-pass cache.
+
 ## December 13 cached-offset run
 
 The new output-aware cached method scored **21.45** perplexity at rank 1024 against **9.62** for dense Ouro. Its paired BF16 latency changes ranged from **+3.29%** to **+3.71%** across the three workloads. [Fitting comparisons, task accuracy, INT4, fewer-pass controls and profiler results](../nla-dec13/summary.md)

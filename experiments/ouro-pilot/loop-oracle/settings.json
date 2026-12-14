@@ -1,0 +1,14 @@
+{
+  "calibration_articles": 32,
+  "validation_articles": 32,
+  "test_articles": 32,
+  "steps": 64,
+  "context": 128,
+  "frozen2": [
+    -0.03510243775456809,
+    0.08282942531395389
+  ],
+  "frozen1": 0.07870530546907363,
+  "validation_choice": "frozen1",
+  "validation_improved": true
+}

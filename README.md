@@ -1,6 +1,6 @@
 # Ouro anchored low-rank projection pilot
 
-The experiment compares dense gate/up projections, anchor-only reuse, direct low rank, and anchored low rank. Every quality arm executes all four Ouro passes and uses fourth-pass logits. The first pass is dense. Prefill uses native dense projections. During cached decoding, each anchor is local to one forward call and one physical layer, with batch rows preserved across passes. Native attention, the KV cache, SwiGLU, and the down projection still run on the resulting hidden states.
+The experiment compares dense gate/up projections, anchor-only reuse, direct low rank, and anchored low rank. Every projection arm executes all four Ouro passes and uses fourth-pass logits. The first pass is dense. Prefill uses native dense projections. During cached decoding, each anchor is local to one forward call and one physical layer, with batch rows preserved across passes. Native attention, the KV cache, SwiGLU, and the down projection still run on the resulting hidden states.
 
 The default fit minimizes squared gate/up projection error with the same objective for direct inputs and first-pass-relative deltas. It uses uncentered FP32 moments and a shared basis per physical layer across passes 2–4. A PCA fit is available as a diagnostic. The fit reports the effective rank when the calibration support is smaller than the requested rank. Projection metrics replay held-out dense states in FP32, while rollout metrics measure error propagation through separately updated caches using the deployment dtype.
 
@@ -9,6 +9,12 @@ The default fit minimizes squared gate/up projection error with the same objecti
 On 2,048 held-out WikiText-2 predictions, original Ouro scored **9.62** perplexity and anchor-only reuse scored **18.00**. Rank 1024 was the first tested rank where both low-rank variants beat reuse. Direct low rank scored **15.60** and anchored correction scored **16.19**. Direct rank 1024 was **0.84–1.18% slower** than native Ouro; anchor-only reuse was **0.14–0.57% faster** by median paired latency and reduced accuracy from **52.05% to 43.51%**. The report lists both methods at ranks 32, 64, 128, 256, 512, and 1024, and measures H100 decode latency against original Ouro for every method and rank. [Full rank sweep, timing plots, and raw measurements](experiments/ouro-pilot/forward/summary.md)
 
 The December 13 per-pass fit and cached offset scored **21.45** perplexity at rank 1024 and took **3.29–3.71% longer** than native BF16 Ouro. Running three dense passes took **24.60–24.98% less time** and scored **10.30**. The report includes the paired speed and quality controls, small LAMBADA task, packed INT4 results, memory, projection spectra and measured latency ceiling. [December 13 method results](experiments/ouro-pilot/nla-dec13/summary.md)
+
+## Predicting the fourth pass
+
+The fourth-pass oracle recovered 11.8% of the fourth hidden-state update’s energy from the two previous updates. A fixed extrapolation ran with 24.9–25.1% lower H100 decode latency than four passes and scored 10.285 test perplexity. Ordinary three-pass Ouro scored 10.301 and four-pass Ouro scored 9.618. [Fourth-pass oracle, test scores and latency](experiments/ouro-pilot/loop-oracle/summary.md)
+
+`python3 loop_oracle.py --run "$run" --data "$data" --states "$run/loop-oracle-states" --out "$out"` reads the saved pilot prompts and writes pass-boundary states and metrics to fresh directories. Set `run` to an existing pilot run, `data` to its WikiText-2 data directory and `out` to a new persistent results directory. Generate the report with `python3 report_oracle.py "$out"` after timing completes.
 
 ## Run the experiment
 
