@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local model data and generated experiment runs
+.cache/
+data/
+runs/
+results/
+.venv/
+.DS_Store
