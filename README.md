@@ -4,9 +4,9 @@ The experiment compares dense gate/up projections, anchor-only reuse, direct low
 
 The default fit minimizes squared gate/up projection error with the same objective for direct inputs and first-pass-relative deltas. It uses uncentered FP32 moments and a shared basis per physical layer across passes 2–4. A PCA fit is available as a diagnostic. The fit reports the effective rank when the calibration support is smaller than the requested rank. Projection metrics replay held-out dense states in FP32, while rollout metrics measure error propagation through separately updated caches using the deployment dtype.
 
-## Matched in-forward benchmark
+## Dense Ouro vs. anchored low-rank decoding
 
-On one H100, the rank-32 correction on pass four was **1.1–1.9% slower** than dense Ouro in the same PyTorch forward path across three workloads. Held-out perplexity was **9.62** for dense Ouro and **31.75** for the correction. [Benchmark report, timing plot, and raw measurements](experiments/ouro-pilot/forward/summary.md)
+On one H100, the rank-32 correction on pass four was **1.24–1.93% slower** than dense Ouro across three workloads. Held-out perplexity was **9.62** for dense Ouro and **31.75** for the correction. [Benchmark report, timing plot, and raw measurements](experiments/ouro-pilot/forward/summary.md)
 
 ## Run the experiment
 
@@ -30,4 +30,4 @@ The checkpoint and WikiText-2 live under `/tmp`. Traces, prompt IDs and factors 
 
 The reference environment used PyTorch 2.10, Transformers 4.57.1 and PyArrow 21. The model loader checks the local weights, code and tokenizer against the files in the proposal's pinned revision. The data downloader uses the public Hugging Face Hub and verifies each split by SHA-256. The three WikiText-2 parquet files total about 7.7 MB. Each prompt and continuation is drawn from one article in the corresponding official split. The default trace writes about 15 GiB of file-backed FP32 arrays. CUDA memory depends on dtype, context length, layer schedule, and batch size.
 
-The timing script checks logit parity on 2,048 held-out positions before measuring decode latency. The hook-based control measures the overhead of the earlier implementation within the same benchmark.
+The benchmark checks the dense logits against the original checkpoint, scores both versions on the same tokens, and measures their paired decode latency.

@@ -1,5 +1,6 @@
 """Scoped instrumentation for the pinned Ouro decoder."""
 import hashlib
+from types import MethodType
 from contextlib import ExitStack, contextmanager
 
 import torch
@@ -79,89 +80,82 @@ class DecodeIntervention:
         self.rank = rank
         self.factors = factors
         self.trace_enabled = trace
-        self.active = False
-        self.anchors = {}
-        self.inputs = {}
-        self.current_pass = {}
-        self.hooks = ExitStack()
+        self.restore = ExitStack()
 
     def __enter__(self):
         try:
             for index in self.layers:
                 layer = self.model.model.layers[index]
-
-                def capture_pass(_layer, _args, kwargs, index=index):
-                    if self.active:
-                        self.current_pass[index] = kwargs["current_ut"] + 1
-
-                hook = layer.register_forward_pre_hook(capture_pass, with_kwargs=True)
-                self.hooks.callback(hook.remove)
-                mlp = layer.mlp
-                native = mlp.forward
-                had_instance_method = "forward" in vars(mlp)
-
-                def restore(mlp=mlp, native=native, had_instance_method=had_instance_method):
-                    if had_instance_method:
-                        mlp.forward = native
-                    else:
-                        del mlp.forward
-
-                self.hooks.callback(restore)
-
-                def apply(x, index=index, mlp=mlp, native=native):
-                    if not self.active:
-                        return native(x)
-                    return self.mlp_forward(index, mlp, native, x)
-
-                mlp.forward = apply
+                if "forward" in vars(layer):
+                    self.restore.callback(setattr, layer, "forward", layer.forward)
+                else:
+                    self.restore.callback(delattr, layer, "forward")
+                layer.forward = MethodType(self.layer_forward(index), layer)
         except BaseException:
-            self.hooks.close()
+            self.restore.close()
             raise
         return self
 
     def __exit__(self, *exc):
-        self.hooks.close()
+        self.restore.close()
+
+    def layer_forward(self, index):
+        def forward_layer(layer, hidden_states, attention_mask=None, position_ids=None,
+                          past_key_value=None, use_cache=False, cache_position=None,
+                          position_embeddings=None, current_ut=0, loop_anchors=None,
+                          loop_inputs=None, **kwargs):
+            attention, _ = layer.self_attn(
+                hidden_states=layer.input_layernorm(hidden_states),
+                attention_mask=attention_mask, position_ids=position_ids,
+                past_key_value=past_key_value, use_cache=use_cache, cache_position=cache_position,
+                position_embeddings=position_embeddings, current_ut=current_ut, **kwargs,
+            )
+            residual = hidden_states + layer.input_layernorm_2(attention)
+            x = layer.post_attention_layernorm(residual)
+            pass_number = current_ut + 1
+            if loop_inputs is not None:
+                loop_inputs[index, pass_number] = x.detach()
+            if loop_anchors is None or self.arm == "dense":
+                y = layer.mlp(x)
+            else:
+                y = self.mlp_forward(index, layer.mlp, x, pass_number, loop_anchors)
+            return residual + layer.post_attention_layernorm_2(y)
+        return forward_layer
 
     @staticmethod
     def down(mlp, gate, up):
         return mlp.down_proj(mlp.act_fn(gate) * up)
 
-    def mlp_forward(self, layer, mlp, native, x):
-        pass_number = self.current_pass[layer]
-        if self.trace_enabled:
-            self.inputs[layer, pass_number] = x.detach()
+    def mlp_forward(self, layer, mlp, x, pass_number, anchors):
         if pass_number == 1 and self.arm in ("anchor", "anchored"):
             gate, up = mlp.gate_proj(x), mlp.up_proj(x)
-            self.anchors[layer] = (x, gate, up)
+            anchors[layer] = (x, gate, up)
             return self.down(mlp, gate, up)
-        if self.arm == "dense" or pass_number not in self.passes:
-            return native(x)
+        if pass_number not in self.passes:
+            return mlp(x)
         if self.arm == "direct":
             gate, up = project(x, self.factors[layer], self.rank).chunk(2, dim=-1)
         else:
-            anchor, gate, up = self.anchors[layer]
+            anchor, gate, up = anchors[layer]
             if self.arm == "anchored" and self.rank > 0:
                 delta_gate, delta_up = project(x - anchor, self.factors[layer], self.rank).chunk(2, dim=-1)
                 gate, up = gate + delta_gate, up + delta_up
             if pass_number == self.passes[-1]:
-                del self.anchors[layer]
+                del anchors[layer]
         return self.down(mlp, gate, up)
 
     def decode(self, ids, cache):
         if ids.ndim != 2 or ids.shape[1] != 1 or cache is None:
             raise ValueError("Instrumentation requires exactly one new token per cached batch row")
-        self.active = True
-        try:
-            result = forward(self.model, ids, cache)
-            if self.trace_enabled:
-                trace = torch.stack([
-                    torch.stack([self.inputs[layer, p][:, 0] for p in range(1, 5)], dim=1)
-                    for layer in self.layers
-                ])
-                return result, trace
+        inputs = {} if self.trace_enabled else None
+        result = self.model(
+            input_ids=ids, past_key_values=cache, use_cache=True, logits_to_keep=1,
+            exit_at_step=3, use_weighted_exit=False, loop_anchors={}, loop_inputs=inputs,
+        )
+        if inputs is None:
             return result
-        finally:
-            self.active = False
-            self.anchors.clear()
-            self.inputs.clear()
-            self.current_pass.clear()
+        trace = torch.stack([
+            torch.stack([inputs[layer, p][:, 0] for p in range(1, 5)], dim=1)
+            for layer in self.layers
+        ])
+        return result, trace

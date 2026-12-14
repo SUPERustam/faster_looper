@@ -1,4 +1,4 @@
-"""Plot the paired timing contrasts from forward_benchmark.py and summarize its parity check."""
+"""Generate the dense vs. anchored decode report from the saved measurements."""
 import argparse
 import csv
 import json
@@ -13,45 +13,58 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     folder = parser.parse_args().directory
-    with (folder / "timing.csv").open() as f:
-        rows = list(csv.DictReader(f))
-    parity = json.loads((folder / "parity.json").read_text())
-    cases = [(r["batch"], r["context"]) for r in rows if r["mode"] == "native"]
-    table = {(r["batch"], r["context"], r["mode"]): r for r in rows}
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharex=True, sharey=True, layout="constrained")
-    contrasts = [("hook_anchored", "native", "Original hook comparison"),
-                 ("inline_anchored", "inline_dense", "Correction inside forward"),
-                 ("inline_anchored", "hook_anchored", "Effect of removing hooks")]
-    for ax, (mode, base, title) in zip(axes, contrasts):
-        for i, (batch, ctx) in enumerate(cases):
-            r = table[batch, ctx, mode]
-            delta, lo, hi = [float(r[f"vs_{base}_{field}"]) for field in ("pct", "ci_low", "ci_high")]
-            ax.errorbar(delta, -i, xerr=[[delta-lo], [hi-delta]], fmt="o", capsize=4, color="#1e596d")
-        ax.axvline(0, color="0.45", linestyle="--", linewidth=1)
-        ax.grid(axis="x", alpha=.2)
-        ax.set_title(title, fontsize=11)
-        ax.set_xlabel("Paired latency change (%)")
-        ax.set_ylim(-len(cases)+.5,.5)
-    axes[0].set_yticks([-i for i in range(len(cases))], [f"Batch {b}, {int(c):,} tokens" for b,c in cases])
-    fig.suptitle("H100 decode latency at rank 32 on pass four")
-    fig.savefig(folder/"paired-latency.png", dpi=180)
+    with (folder / "timing.csv").open() as handle:
+        rows = list(csv.DictReader(handle))
+    scores = json.loads((folder / "parity.json").read_text())
+    dense = {(row["batch"], row["context"]): row for row in rows if row["mode"] == "dense"}
+    anchored = [row for row in rows if row["mode"] == "anchored"]
+
+    md = [
+        "# Dense Ouro vs. anchored low-rank decoding",
+        "",
+        "Both versions of Ouro-1.4B ran all four passes in eager PyTorch BF16 with SDPA on one H100. "
+        "They used the same checkpoint, tokens and cache settings. The correction replaced the gate and up "
+        "projections in all 24 layers on pass four. Each layer reused its first-pass projections and "
+        "applied a rank-32 update for the current token.",
+        "",
+        f"On {scores['dense']['tokens']:,} held-out WikiText-2 positions, dense logits matched the original "
+        f"checkpoint exactly. Perplexity was **{scores['dense']['perplexity']:.3f}** for dense Ouro and "
+        f"**{scores['anchored']['perplexity']:.3f}** with the correction. Lower perplexity is better.",
+        "",
+        "![Change in decode latency compared with dense Ouro](paired-latency.png)",
+        "",
+        "| Batch | Context tokens | Dense (ms/step) | Anchored (ms/step) | Paired latency change (95% interval) |",
+        "|---:|---:|---:|---:|---:|",
+    ]
+    fig, ax = plt.subplots(figsize=(7, 3), layout="constrained")
+    labels = []
+    for i, row in enumerate(anchored):
+        batch, context = row["batch"], row["context"]
+        base_ms = float(dense[batch, context]["median_ms"])
+        corrected_ms = float(row["median_ms"])
+        change, low, high = (float(row[f"vs_dense_{key}"]) for key in ("pct", "ci_low", "ci_high"))
+        labels.append(f"Batch {batch}, {int(context):,} tokens")
+        ax.errorbar(change, i, xerr=[[change - low], [high - change]], fmt="o", capsize=4, color="#1e596d")
+        md.append(f"| {batch} | {int(context):,} | {base_ms:.2f} | {corrected_ms:.2f} | "
+                  f"{change:+.2f}% [{low:+.2f}, {high:+.2f}] |")
+    ax.axvline(0, color="0.45", linestyle="--", linewidth=1)
+    ax.set_yticks(range(len(labels)), labels)
+    ax.set_ylim(len(labels) - 0.5, -0.5)
+    ax.set_xlabel("Change in latency vs. dense Ouro (%)")
+    ax.set_title("Rank-32 correction on pass four")
+    ax.grid(axis="x", alpha=0.2)
+    fig.savefig(folder / "paired-latency.png", dpi=180)
     plt.close(fig)
-    md = ["# Matched in-forward PyTorch benchmark", "",
-          "Ouro-1.4B ran in eager BF16 with SDPA on one H100. All 24 layers used the same rank-32 factors on pass four. The reference checkpoint, token sequences, attention, cache policy, and dense first pass were common to the five modes.",
-          "", f"Across {parity['native']['tokens']:,} held-out WikiText-2 positions, the in-forward dense logits exactly matched native Ouro. The in-forward correction exactly matched the hook-based correction. Perplexity was {parity['native']['perplexity']:.3f} for dense and {parity['inline_anchored']['perplexity']:.3f} for the correction.",
-          "", "The hook-based and in-forward paths used the same rank-32 factors fitted from the saved calibration traces.",
-          "", "![Paired changes in median decode latency](paired-latency.png)", "",
-          "| Batch | Context | Native dense (ms) | Dense in forward (ms) | Hook correction (ms) | In-forward correction (ms) | In-forward correction vs. dense in forward, paired % (95% interval) |",
-          "|---:|---:|---:|---:|---:|---:|---:|"]
-    for batch, ctx in cases:
-        r = table[batch, ctx, "inline_anchored"]
-        cells=[f'{float(table[batch,ctx,mode]["median_ms"]):.2f}' for mode in ("native","inline_dense","hook_anchored","inline_anchored")]
-        delta,lo,hi=[float(r[f"vs_inline_dense_{field}"]) for field in ("pct","ci_low","ci_high")]
-        md.append(f"| {batch} | {int(ctx):,} | "+" | ".join(cells)+f" | {delta:+.2f}% [{lo:+.2f}, {hi:+.2f}] |")
-    md+=["", "Times are milliseconds per decode step. Each case used a warm-up and ten position-balanced paired repeats of 32 steps each. Percentage changes are medians of within-repeat ratios. Intervals bootstrap the ten repeats and describe variation within this machine session.",
-         "", "[Aggregated timings](timing.csv) · [Raw step times and order](timing-raw.json) · [Logit checks](parity.json)"]
-    (folder/"summary.md").write_text("\n".join(md)+"\n")
+    md.extend([
+        "",
+        "Times are median milliseconds per decode step. Each workload used ten paired repeats of 32 steps "
+        "after warm-up. Each version ran first five times. The percentage is the median change within pairs. "
+        "Positive values mean the correction took longer. Intervals bootstrap the ten pairs from this session.",
+        "",
+        "[Aggregated timings](timing.csv) · [Raw step times and order](timing-raw.json) · [Quality metrics](parity.json)",
+    ])
+    (folder / "summary.md").write_text("\n".join(md) + "\n")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

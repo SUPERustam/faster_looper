@@ -1,19 +1,17 @@
-# Matched in-forward PyTorch benchmark
+# Dense Ouro vs. anchored low-rank decoding
 
-Ouro-1.4B ran in eager BF16 with SDPA on one H100. All 24 layers used the same rank-32 factors on pass four. The reference checkpoint, token sequences, attention, cache policy, and dense first pass were common to the five modes.
+Both versions of Ouro-1.4B ran all four passes in eager PyTorch BF16 with SDPA on one H100. They used the same checkpoint, tokens and cache settings. The correction replaced the gate and up projections in all 24 layers on pass four. Each layer reused its first-pass projections and applied a rank-32 update for the current token.
 
-Across 2,048 held-out WikiText-2 positions, the in-forward dense logits exactly matched native Ouro. The in-forward correction exactly matched the hook-based correction. Perplexity was 9.618 for dense and 31.751 for the correction.
+On 2,048 held-out WikiText-2 positions, dense logits matched the original checkpoint exactly. Perplexity was **9.618** for dense Ouro and **31.751** with the correction. Lower perplexity is better.
 
-The hook-based and in-forward paths used the same rank-32 factors fitted from the saved calibration traces.
+![Change in decode latency compared with dense Ouro](paired-latency.png)
 
-![Paired changes in median decode latency](paired-latency.png)
+| Batch | Context tokens | Dense (ms/step) | Anchored (ms/step) | Paired latency change (95% interval) |
+|---:|---:|---:|---:|---:|
+| 1 | 512 | 51.25 | 52.23 | +1.93% [+1.33, +2.09] |
+| 1 | 8,192 | 51.60 | 52.18 | +1.24% [+0.60, +1.36] |
+| 4 | 512 | 51.08 | 52.05 | +1.82% [+1.63, +1.93] |
 
-| Batch | Context | Native dense (ms) | Dense in forward (ms) | Hook correction (ms) | In-forward correction (ms) | In-forward correction vs. dense in forward, paired % (95% interval) |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 512 | 51.95 | 52.06 | 54.08 | 53.01 | +1.91% [+1.66, +2.05] |
-| 1 | 8,192 | 52.34 | 52.48 | 54.08 | 53.07 | +1.13% [+0.96, +1.26] |
-| 4 | 512 | 52.10 | 52.14 | 53.95 | 53.02 | +1.62% [+1.51, +1.87] |
+Times are median milliseconds per decode step. Each workload used ten paired repeats of 32 steps after warm-up. Each version ran first five times. The percentage is the median change within pairs. Positive values mean the correction took longer. Intervals bootstrap the ten pairs from this session.
 
-Times are milliseconds per decode step. Each case used a warm-up and ten position-balanced paired repeats of 32 steps each. Percentage changes are medians of within-repeat ratios. Intervals bootstrap the ten repeats and describe variation within this machine session.
-
-[Aggregated timings](timing.csv) · [Raw step times and order](timing-raw.json) · [Logit checks](parity.json)
+[Aggregated timings](timing.csv) · [Raw step times and order](timing-raw.json) · [Quality metrics](parity.json)

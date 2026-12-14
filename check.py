@@ -33,13 +33,12 @@ def check_projection():
     anchor_x, current_x = z[:3], z[3:6]
     for rank in (0, 8):
         patch = DecodeIntervention(None, (0,), "anchored", (4,), rank, factors)
-        patch.current_pass[0] = 1
-        patch.mlp_forward(0, mlp, native, anchor_x)
-        patch.current_pass[0] = 4
-        actual = patch.mlp_forward(0, mlp, native, current_x)
+        anchors = {}
+        patch.mlp_forward(0, mlp, anchor_x, 1, anchors)
+        actual = patch.mlp_forward(0, mlp, current_x, 4, anchors)
         torch.testing.assert_close(actual, native(current_x if rank else anchor_x),
                                    atol=1e-6 if rank else 0, rtol=1e-5 if rank else 0)
-        assert not patch.anchors
+        assert not anchors
     print("Verified weighted optimum, FP32 full-rank recovery and exact rank-zero reuse.", flush=True)
 
 
@@ -60,7 +59,6 @@ def check_model(path, device):
         for pos in range(context, context + steps):
             output, trace = patch.decode(ids[:, pos:pos + 1], cache)
             assert trace.shape == (2, 2, 4, 2048)
-            assert not patch.anchors and not patch.inputs
             outputs.append(output.logits[:, -1].float())
         torch.testing.assert_close(torch.stack(outputs, dim=1), dense, atol=0, rtol=0)
         del cache
@@ -68,7 +66,6 @@ def check_model(path, device):
     with DecodeIntervention(model, (0, 23), "anchor", (2, 4)) as patch:
         batch = logits_replay(model, ids, context, steps, patch)
         alone = torch.cat([logits_replay(model, row[None], context, steps, patch) for row in ids])
-        assert not patch.anchors
         # BF16 kernels can round differently as the batch dimension changes.
         relative = ((batch - alone).norm(dim=-1) / alone.norm(dim=-1)).max().item()
         if relative > 0.06:
