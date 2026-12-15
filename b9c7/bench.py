@@ -46,7 +46,15 @@ def initialize(m,x,names):
         record('setup',**row)
         del a
     housekeeping()
-    paths={name:build_one(m,b,n,name) for name in names}
+    paths={}
+    # Co-resident timing variants share only immutable weight copies.
+    # Measure each variant's setup and peak with all alternatives absent above.
+    try:
+        for name in names:
+            paths[name]=build_one(m,b,n,name)
+            if name!='native' and not hasattr(m,'_shared_ws'):m._shared_ws=paths[name].ws
+    finally:
+        if hasattr(m,'_shared_ws'):del m._shared_ws
     for path in paths.values():path(x)
     sync()
     return paths
@@ -58,7 +66,7 @@ def verify_one(m,paths,x,labels,key,times,do_force=False,inspect=False):
         obs=torch.tensor(times[name]['ids'])
         checks=dict(mode=name,greedy_bad=int((obs!=ids).sum()),first_bad=[int(row.nonzero()[0])+1 if row.any() else 0 for row in obs!=ids],**key)
         if name!='native':
-            exact=name.startswith(('crew','rep','control','reduce','layout','thin','redo')) or name in ['siblings','duplicate','solo','wide','wide_dup','off','serial','separate','dense','packed','padded','delta_gate','projection_gate']
+            exact=name.startswith(('crew','rep','control','reduce','layout','thin','redo','group2','tuned2','retuned2')) or name in ['siblings','duplicate','solo','wide','wide_dup','off','serial','separate','dense','packed','padded','delta_gate','projection_gate']
             if exact or name=='auto':
                 checks['audit']=a.audit(*ref)
                 if do_force and name!='serial':
@@ -77,9 +85,9 @@ def verify_one(m,paths,x,labels,key,times,do_force=False,inspect=False):
         sc=score(y,z,labels)
         record('quality',mode=name,**key,**sc)
     sync()
-def bench(m,d,b,n,names,starts,warm,seed=771,verify=True,inspect=True):
-    assert len(starts)%len(names)==0
-    x,_=select(d,warm,n)
+def bench(m,d,b,n,names,starts,warm,seed=771,verify=True,inspect=True,warm_d=None,trial=False):
+    assert trial or len(starts)%len(names)==0
+    x,_=select(warm_d if warm_d is not None else d,warm,n)
     paths=initialize(m,x,names)
     status(f'b{b}n{n}_ready')
     for j,st in enumerate(starts):
@@ -95,8 +103,8 @@ def bench(m,d,b,n,names,starts,warm,seed=771,verify=True,inspect=True):
             record('timing',order=i,mode=name,**key,**q)
         print('times',b,n,j,[(k,round(v['ms'],1)) for k,v in rows.items()])
         if verify:verify_one(m,paths,x,y,key,rows,do_force=(j in [0,len(starts)-1]),inspect=inspect)
-        if j%4==0:status(f'b{b}n{n}_{j}')
-        report(step=j+1,of=len(starts),m={'request_ms':rows.get('solo',rows.get('off',rows['native']))['ms']})
+        status(f'b{b}n{n}_{j}')
+        report(step=j+1,of=len(starts),m={'request_ms':rows.get('thin4',rows.get('tuned2',rows.get('local_pair_bound',rows.get('off',rows['native']))))['ms']})
     status(f'b{b}n{n}_done')
     del paths
     housekeeping()

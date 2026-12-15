@@ -21,10 +21,12 @@ class Wave:
         self.prepared=torch.cuda.Event(enable_timing=True)
         self.sp=splits(b,n+1)
         assert all(self.sp==splits(b,n+i) for i in range(1,32))
-        self.ws=[]
-        for l in m.model.layers:
-            a=l.self_attn;u=l.mlp
-            self.ws.append((torch.cat([a.q_proj.weight,a.k_proj.weight,a.v_proj.weight]),torch.cat([u.gate_proj.weight,u.up_proj.weight])))
+        if hasattr(m,'_shared_ws'):self.ws=m._shared_ws
+        else:
+            self.ws=[]
+            for l in m.model.layers:
+                a=l.self_attn;u=l.mlp
+                self.ws.append((torch.cat([a.q_proj.weight,a.k_proj.weight,a.v_proj.weight]),torch.cat([u.gate_proj.weight,u.up_proj.weight])))
         self.used=getattr(self,"used",n)
         self.kv=torch.zeros((2,24,4,b,self.used+32,16,128),dtype=m.dtype,device='cuda')
         def alloc(*shape,dtype=torch.long):return torch.zeros(*shape,dtype=dtype,device='cuda')

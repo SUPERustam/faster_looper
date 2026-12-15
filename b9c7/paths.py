@@ -36,7 +36,19 @@ class Serial(Fast):
         self.ticks=31
         return self.ids[:,:32].cpu(),self.kv,self.log[:,:32]
 def build(m,b,n,mode):
-    if mode.startswith(('thin','redo')):
+    if mode in ('group2','tuned2','retuned2'):
+        from columns import Lt,Grouped,clib
+        assert b==4 and n==512
+        plan=idx=None
+        if mode!='group2':
+            assert clib.ltversion()==120804
+            plan=Lt(32)
+            wanted=dict(id=66,tile=16,split=4,scheme=2,swizzle=0,option=1,stages=35,shape=-1,cluster=-1)
+            candidates=[i for i in range(plan.n) if all(plan.attrs(i)[k]==v for k,v in wanted.items())]
+            idx=151 if 151 in candidates else candidates[0]
+            record('policy',b=b,n=n,mode=mode,algorithm=plan.attrs(idx),idx=idx,version=clib.ltversion())
+        a=Grouped(m,b,n,2,mode!='retuned2',plan,idx)
+    elif mode.startswith(('thin','redo')):
         from ordered import Ordered
         a=Ordered(m,b,n,int(mode[-1]),mode.startswith('thin'),-1)
     elif mode.startswith(('control','reduce','repeat','layout')):
