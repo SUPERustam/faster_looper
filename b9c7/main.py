@@ -1,55 +1,74 @@
-from factor import *
-worker=int(sys.argv[1])
-sl=slice(worker*12,(worker+1)*12)
-def read(label):
-    v=torch.load(base/'traces'/(label+'.pt'),mmap=True,weights_only=True)
-    return {k:v[k][sl].cuda().float() for k in ['q','y','k','v']}|dict(slots=v['slots'],n=v['prompt'].size(1))
-def metrics(t,k,v):
-    q=t['q'];y=t['y'];n=t['n']
-    mk=torch.arange(n+31,device='cuda')[None,:]<=torch.arange(n,n+31,device='cuda')[:,None]
-    p=(q@k.mT/128**.5).masked_fill(~mk,-torch.inf).softmax(-1)
-    pred=p@v
-    err=(pred-y).square().sum((-1,-2))
-    den=y.square().sum((-1,-2))
-    return err,den
+from panel import *
+def repair(t,zs,keep,score):
+    # shared exception mask for post-RoPE K and V. All other rows are retained as common factors
+    if not keep:return zs
+    nc=score.shape[-1]
+    ix=score.topk(round(keep*nc),dim=-1).indices
+    mask=torch.zeros_like(score,dtype=torch.bool).scatter_(-1,ix,True)
+    return [torch.where(mask[:,None,:,None],t[name][:,:,8:-87],z) for name,z in zip('kv',zs)]
 @torch.inference_mode()
 def run():
-    t0=clock()
+    fs=torch.load(base/'factors'/f'factors{worker}.pt',map_location='cuda',weights_only=True)
     tr=[read('train'+str(j)+'_0') for j in range(4)]
-    slots=torch.cat([t['slots'] for t in tr])
-    sync();start=clock()
-    fs=[fit(torch.cat([t[name][:,:,8:-87] for t in tr],2)) for name in ['k','v']]
-    sync();print(worker,'load+fit',start-t0,clock()-start)
-    torch.save(fs,out/f'factors{worker}.pt')
-    del tr
-    for n in [8192,512]:
-        T=n-64
-        conf=list(configs(slots,T))
-        params=[(args,[factor(f,*args[:3]) for f in fs]) for args in conf]
-        print(worker,'factors',n,len(params))
-        for j in range(4):
-            for ix in ([0] if n==8192 else [1,2]):
-                label=f'validation{j}_{ix}';t=read(label)
-                e,d=metrics(t,t['k'],t['v'])
-                rows=[]
-                def save(mode,s,p,r,e):
-                    row=dict(label=label,n=n,mode=mode,s=s,p=p,r=r,**prices(t['slots'],T,mode,s,p,r))
-                    row.update(err=float(e.sum()),den=float(d.sum()),rel=float((e.sum()/d.sum()).sqrt()),per_pass=(e.sum(0)/d.sum(0)).sqrt().tolist())
-                    rows.append(row)
-                    record('errors'+str(worker),**row)
-                save('ind',0,128,128,e)
-                # Full reference plus BF16 differences, no basis or compression
-                def delta(x):return x[:,3:]+bf(x-x[:,3:])
-                e0,_=metrics(t,delta(t['k']),delta(t['v']))
-                record('raw'+str(worker),label=label,err=float(e0.sum()),den=float(d.sum()),fp32=float(e.sum()))
-                for (mode,s,p,r),ab in params:
-                    def approx(name,f,fac):
-                        x=t[name]
-                        z=decode(x[:,:,8:-87],f,mode,s,p,r,fac)
-                        return torch.cat([x[:,:,:8],z,x[:,:,-87:]],2)
-                    k,v=[approx(name,f,fac) for name,f,fac in zip(['k','v'],fs,ab)]
-                    a,_=metrics(t,k,v)
-                    save(mode,s,p,r,a)
-                print(worker,label,'rank64',[(x['mode'],x['s'],x['p'],round(x['bytes']/x['full'],3),round(x['rel'],4)) for x in rows if x['r']==64])
-                if not worker:report(step=(j+1 if n==8192 else 4+2*j+ix),m={'relative_error':rows[-1]['rel']})
+    cal=[torch.cat([t[name][:,:,8:-87] for t in tr],2) for name in 'kv']
+    # Channel scaling for a diagonal approximation of the query-induced metric
+    qvar=torch.cat([t['q'] for t in tr],2).square().mean(2,keepdim=True)/128
+    coeff={}
+    for off in [0,1,2]:
+        for j,x in enumerate(cal):
+            a=x[:,off:].flatten(-2)
+            coeff[off,j]=eig(a@a.mT)[1][:,:,:1,None]
+    torch.save(dict(coeff=coeff,qvar=qvar),out/f'scales{worker}.pt')
+    del cal,tr
+    for j in range(4):
+        for ix in [0,1,2]:
+            label=f'validation{j}_{ix}';t=read(label);n=t['n'];T=n-64
+            a=t['slots']>=0;A=int(a.sum());U=len(a)
+            x=[t[name][:,:,8:-87] for name in 'kv']
+            def report_result(mode,zs,cost,off=0,keep=0):
+                k,v=[torch.cat([t[name][:,:,:8],z,t[name][:,:,-87:]],2) for name,z in zip('kv',zs)]
+                e,d=metrics(t,k,v)
+                side=int((t['slots'][a]+65).sum())
+                bo=(cost+side)/(T*A+side)
+                record('exc'+str(worker),label=label,n=n,mode=mode,off=off,keep=keep,ratio=bo,err=float(e.sum()),den=float(d.sum()),per=e.sum(0).tolist(),perden=d.sum(0).tolist())
+                return round(float((e.sum()/d.sum()).sqrt()),4)
+            brief={}
+            for scope in ['cal','prompt']:
+                mus=[f['mu'] for f in fs] if scope=='cal' else [u.mean(-2,keepdim=True) for u in x]
+                us=[f['ui'] for f in fs] if scope=='cal' else [eig(gram(u-mu))[1] for u,mu in zip(x,mus)]
+                for r in [48,64,80,96,112,120]:
+                    zs=[mu+proj(u-mu,bf(b[...,:r])) for u,mu,b in zip(x,mus,us)]
+                    cost=A*(r*(T+128)/128+1)
+                    e=report_result(scope+str(r),zs,cost)
+                    if r==64:
+                        brief[scope]=e
+                        for axis in [0,1]:
+                            ab=x.copy();ab[axis]=zs[axis]
+                            brief[scope+'kv'[axis]]=report_result(scope+'kv'[axis],ab,(cost+A*T)/2)
+                        score=((x[0]-zs[0]).square()*qvar).sum(-1).amax(1)
+                        for keep in [.01,.1]:
+                            brief[scope+str(keep)]=report_result(scope+'fix',repair(t,zs,keep,score),cost+A*keep*(T-r*T/128),keep=keep)
+            for off in [0,1,2]:
+                L=int(a[:,off:].sum());V=int(a[:,off:].any(1).sum())
+                for mt in ['mean','last','rank1']:
+                    zs=[]
+                    for axis,u in enumerate(x):
+                        v=u[:,off:]
+                        if mt=='mean':z=bf(v.mean(1,keepdim=True)).expand_as(v)
+                        if mt=='last':z=v[:,-1:].expand_as(v)
+                        if mt=='rank1':
+                            w=coeff[off,axis];z=bf((v*w).sum(1,keepdim=True))*w
+                        zs.append(torch.cat([u[:,:off],z],1))
+                    basecost=T*(A-L+V)
+                    e=report_result(mt,zs,basecost,off)
+                    if mt=='last':continue
+                    brief[mt+str(off)]=e
+                    dk,dv=[(u-z).square() for u,z in zip(x,zs)]
+                    score=((dk*qvar).sum(-1)+dv.mean(-1)/.01).amax(1)
+                    for keep in [.01,.0625,.125,.25,.5]:
+                        f=repair(t,zs,keep,score)
+                        e=report_result(mt+'fix',f,basecost+keep*T*(L-V),off,keep)
+                        if keep==.125:brief[mt+str(off)+'fix']=e
+            if ix==0:print(worker,label,brief)
+        if not worker:report(step=j+1,of=4,m={'relative_error':e})
 run()
