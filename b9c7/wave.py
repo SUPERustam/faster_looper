@@ -12,6 +12,7 @@ def splits(b,n):
     return next(i for i,e in eff.items() if e>=.85*max(eff.values()))
 class Wave:
     sparse=False
+    late=False
     def norm(self,module,x):
         return torch.stack([module(a) for a in x])
 
@@ -28,6 +29,7 @@ class Wave:
         self.kv=torch.zeros((2,24,4,b,self.used+32,16,128),dtype=m.dtype,device='cuda')
         def alloc(*shape,dtype=torch.long):return torch.zeros(*shape,dtype=dtype,device='cuda')
         self.p=alloc(4,b);self.tokens=alloc(4,b);self.h=alloc(3,b,2048,dtype=m.dtype)
+        self.teach=alloc(b,33).fill_(-1)
         self.ids=alloc(b,33);self.log=alloc(b,33,49152,dtype=m.dtype)
         self.recover=alloc(1,dtype=torch.bool);self.done=alloc(b)
         self.r=torch.arange(b,device='cuda');self.col=torch.arange(n+32,device='cuda')
@@ -40,6 +42,7 @@ class Wave:
         self.p.fill_(-1);self.p[0].zero_();self.done.zero_()
         self.tokens.zero_();self.h.zero_()
         self.ids[:,0]=self.tokens[0]=z.logits[:,-1].argmax(-1)
+        self.tokens[0].copy_(torch.where(self.teach[:,0]>=0,self.teach[:,0],self.tokens[0]))
         self.log[:,0]=z.logits[:,-1]
         self.recover.fill_(force)
     def linear(self,x,w):
@@ -57,6 +60,10 @@ class Wave:
         good=p>=0;loc=torch.where(good,p,31)
         lens=(loc+n+1).flatten().int()
         if self.sparse:lens=torch.where(good.flatten(),lens,1)
+        if self.late:
+            self.pos0=loc[0]+self.n
+            self.l0=torch.where(good[0],self.pos0+1,1).int()
+            lens[:b].fill_(1)
         c=self.cos[loc][:,:,None,:];s=self.sin[loc][:,:,None,:]
 
         def rot(v):return v*c+torch.cat([-v[...,64:],v[...,:64]],-1)*s
@@ -65,7 +72,11 @@ class Wave:
             q,k,v=self.linear(self.norm(l.input_layernorm,x),qkv).view(4,b,3,16,128).unbind(2)
             q=rot(q).reshape(4*b,1,16,128)
             K,V=self.kv[:,j].unbind(0)
-            K[self.depth,self.r,n+loc]=rot(k)
+            rk=rot(k)
+            if self.late:
+                self.first[0,j,self.r,self.pos0]=rk[0]
+                self.first[1,j,self.r,self.pos0]=v[0]
+            K[self.depth,self.r,n+loc]=rk
             V[self.depth,self.r,n+loc]=v
             y=self.attention(j,q,K,V,lens)
             x=x+self.norm(l.input_layernorm_2,self.linear(y,l.self_attn.o_proj.weight))
@@ -78,6 +89,8 @@ class Wave:
         dest=loc[3]+1
         self.ids[self.r,dest]=draft[3];self.log[self.r,dest]=logits[3]
         self.done.add_(good[3])
+        forced=self.teach[self.r,loc+1]
+        draft=torch.where(forced>=0,forced,draft)
         # Each valid child is exactly one token younger. Replace the first wrong
         # edge, leaving its ancestor in the pipeline for the next depth.
         match=(((p[:,None,:]+1)==p[None,:,:]) & (draft[:,None,:]==tok[None,:,:])).any(1)

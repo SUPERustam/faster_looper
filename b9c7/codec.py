@@ -2,7 +2,7 @@ from fast import *
 import triton
 import triton.language as tl
 @triton.jit
-def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr):
+def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr,OFF:tl.constexpr):
     bh=tl.program_id(0)
     h=bh%16
     t=tl.program_id(1)*B+tl.arange(0,B)
@@ -18,7 +18,7 @@ def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr):
     k=k.to(tl.bfloat16).to(tl.float32)
     v=v.to(tl.bfloat16).to(tl.float32)
     score=tl.full((B,),0.,tl.float32)
-    for i in tl.static_range(4):
+    for i in tl.static_range(OFF,4):
         dk=tl.load(ks[i]+idx).to(tl.float32)-k*tl.load(W+h*4+i)
         dv=tl.load(vs[i]+idx).to(tl.float32)-v*tl.load(W+64+h*4+i)
         rv=tl.load(Q+(h*4+i)*128+d)
@@ -63,6 +63,15 @@ class Panel(Fast):
         super().__init__(m,b,n)
         t=torch.load(base/'fit/basis.pt',map_location='cuda',weights_only=True)
         self.w=t['w'].transpose(0,1).contiguous()
+        self.late=kind.startswith('late')
+        if self.late:
+            # Work in the three-pass subspace while leaving the first intact
+            w=torch.linalg.eigh(t['g'][:,:, :,1:,1:].cpu())[1][...,-1].float()
+            w=(w*w.sum(-1,keepdim=True).sign())
+            self.w.zero_()
+            self.w[...,1:]=w.transpose(0,1).cuda()
+            if kind=='late_mean':self.w[...,1:]=3**(-.5)
+            self.first=torch.zeros(2,24,b,n+32,16,128,device='cuda',dtype=m.dtype)
         if kind=='mean':self.w.fill_(.5)
         self.q2=t['q2'].contiguous()
         self.c=torch.zeros(2,24,b,n-self.used,16,128,device='cuda',dtype=m.dtype)
@@ -74,9 +83,10 @@ class Panel(Fast):
         for j in range(24):
             k=cache.key_cache[j::24];v=cache.value_cache[j::24]
             assert all(x.stride(1)==128 and x.stride(2)==2048 for x in k+v)
-            _score[(b*16,n//8)](*k,*v,self.w[j],self.q2[j],score,n,8)
+            _score[(b*16,n//8)](*k,*v,self.w[j],self.q2[j],score,n,8,int(self.late))
             ix=torch.argsort(score,dim=-1,descending=True)
             for i,arr in enumerate([k,v]):
+                if self.late:self.first[i,j,:,:n].copy_(arr[0].transpose(1,2))
                 _pack[(b*16,n//16)](*arr,self.w[j,i],ix,self.c[i,j],self.kv[i,j],n,R,b,16)
     def attention(self,j,q,K,V,lens):
         b=self.b
@@ -85,4 +95,7 @@ class Panel(Fast):
         z,m=flash_attn_with_kvcache(qs,self.c[0,j],self.c[1,j],return_softmax_lse=True)
         o=torch.empty_like(y)
         _merge[(b*64,)](y,l,z,m,self.w[j,1],o,b)
+        if self.late:
+            first=self.first[:,j]
+            o[:b].copy_(flash_attn_with_kvcache(q[:b],first[0],first[1],cache_seqlens=self.l0,num_splits=self.sp))
         return o.view(4,b,2048)
