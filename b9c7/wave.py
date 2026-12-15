@@ -11,6 +11,8 @@ def splits(b,n):
         eff[i]=waves/math.ceil(waves)
     return next(i for i,e in eff.items() if e>=.85*max(eff.values()))
 class Wave:
+    commit_stage=3
+    guard_idle_shared=False
     sparse=False
     late=False
     def norm(self,module,x):
@@ -45,6 +47,7 @@ class Wave:
         self.tokens[0].copy_(torch.where(self.teach[:,0]>=0,self.teach[:,0],self.tokens[0]))
         self.log[:,0]=z.logits[:,-1]
         self.recover.fill_(force)
+        return z
     def linear(self,x,w):
         if self.split:return torch.stack([F.linear(v,w) for v in x])
         return F.linear(x,w)
@@ -57,13 +60,16 @@ class Wave:
         b=self.b;m=self.m;n=self.used
         p=self.p;tok=self.tokens
         x=torch.cat([m.model.embed_tokens(tok[:1]),self.h])
-        good=p>=0;loc=torch.where(good,p,31)
+        good=(p>=0)&(self.depth<=self.commit_stage);loc=torch.where(good,p,31)
         lens=(loc+n+1).flatten().int()
         if self.sparse:lens=torch.where(good.flatten(),lens,1)
         if self.late:
             self.pos0=loc[0]+self.n
             self.l0=torch.where(good[0],self.pos0+1,1).int()
             lens[:b].fill_(1)
+        if self.guard_idle_shared:
+            live_common=(lens.view(4,b)[1:3]>1).any(dim=0)
+            self.shared_lens=live_common.to(torch.int32).mul_(self.n-self.used-1).add_(1)
         c=self.cos[loc][:,:,None,:];s=self.sin[loc][:,:,None,:]
 
         def rot(v):return v*c+torch.cat([-v[...,64:],v[...,:64]],-1)*s
@@ -86,9 +92,10 @@ class Wave:
         logits=self.linear(h,m.lm_head.weight)
         draft=logits.argmax(-1)
         draft[0].add_(self.recover.long()).remainder_(49152);self.recover.zero_()
-        dest=loc[3]+1
-        self.ids[self.r,dest]=draft[3];self.log[self.r,dest]=logits[3]
-        self.done.add_(good[3])
+        stage=self.commit_stage
+        dest=loc[stage]+1
+        self.ids[self.r,dest]=draft[stage];self.log[self.r,dest]=logits[stage]
+        self.done.add_(good[stage])
         forced=self.teach[self.r,loc+1]
         draft=torch.where(forced>=0,forced,draft)
         # Each valid child is exactly one token younger. Replace the first wrong
@@ -101,6 +108,7 @@ class Wave:
         tok[1:].copy_(tok[:3].clone());tok[0].copy_(draft[sel,self.r])
         p[1:].copy_(torch.where(self.depth[:3]>=pick,p[:3],-1))
         p[0].copy_(torch.where((pick>=0)&(nxt<31),nxt,-1))
+        if self.commit_stage<3:p[self.commit_stage+1:].fill_(-1)
         return self.done.min()
     def capture(self):
         self.graph=torch.cuda.CUDAGraph()
