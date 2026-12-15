@@ -83,7 +83,9 @@ class Wave:
             g,u=self.linear(self.norm(l.post_attention_layernorm,x),gu).chunk(2,-1)
             x=x+self.norm(l.post_attention_layernorm_2,self.linear(F.silu(g)*u,l.mlp.down_proj.weight))
         h=self.norm(m.model.norm,x)
-        logits=self.linear(h,m.lm_head.weight)
+        return self.advance(h,p,tok,loc,good)
+    def advance(self,h,p,tok,loc,good):
+        logits=self.linear(h,self.m.lm_head.weight)
         draft=logits.argmax(-1)
         wrong=torch.where(self.override>=0,self.override,(draft[0]+1)%49152)
         draft[0].copy_(torch.where(self.recover,wrong,draft[0]));self.recover.zero_()

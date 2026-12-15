@@ -9,15 +9,16 @@ def run():
         xx,starts=prompts(d,b,n,210072+it*7395)
         x=xx[:,:n].cuda();y=xx[:,n:].cuda()
         ref=native(m,x,keep=True)
-        for name in ['off','siblings','duplicate']:
-            a=Fast(m,b,n) if name=='off' else Branch(m,b,n,share=name=='siblings')
-            a.capture();sync()
+        for name in ['solo','siblings','duplicate']+(['wide','wide_dup'] if b==4 else []):
+            a=build(m,b,n,name)
+
             a(x)
             times=[timed(a,x) for _ in range(3)]
             audit=a.audit(*ref)
             forced=force_audit(a,x,ref)
-            print(name,b,n,[(round(q['ms'],3),round(q['decode_ms'],4)) for q in times],audit,forced)
-            record('verify',b=b,n=n,mode=name,starts=starts,timing=times,audit=audit,forced=forced)
+            exchange=force_exchange(a,x,ref) if hasattr(a,'swaps') else None
+            print(name,b,n,"backup",exchange,"times",[(round(q['ms'],3),round(q['decode_ms'],4)) for q in times],audit,forced)
+            record('verify',b=b,n=n,mode=name,starts=starts,timing=times,audit=audit,forced=forced,exchange=exchange)
             del a
             gc.collect()
         del ref

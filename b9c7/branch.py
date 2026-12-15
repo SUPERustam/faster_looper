@@ -8,7 +8,7 @@ def _round(z):
 def _rot(x,r,c,s):
     return _round(_round(x*c).to(tl.float32)+_round(r*s).to(tl.float32))
 @triton.jit
-def _put(QKV,POS,COS,SIN,Q,K,V):
+def _put(QKV,POS,COS,SIN,Q,K,V,W:tl.constexpr=2,N:tl.constexpr=0):
     bh=tl.program_id(0)
     d=tl.arange(0,128)
     flip=(d+64)%128
@@ -17,15 +17,18 @@ def _put(QKV,POS,COS,SIN,Q,K,V):
     j=tl.load(POS+p)
     c=tl.load(COS+j*128+d).to(tl.float32)
     s=tl.load(SIN+j*128+d).to(tl.float32)*tl.where(d<64,-1.,1.)
-    for a in tl.static_range(2):
-        t=(p*2+a)*6144+h*128
+    for a in tl.static_range(W):
+        t=(p*W+a)*6144+h*128
         q=tl.load(QKV+t+d).to(tl.float32)
         qr=tl.load(QKV+t+flip).to(tl.float32)
         k=tl.load(QKV+t+2048+d).to(tl.float32)
         kr=tl.load(QKV+t+2048+flip).to(tl.float32)
         v=tl.load(QKV+t+4096+d)
-        tl.store(Q+(bh*2+a)*128+d,_rot(q,qr,c,s))
-        dest=((bh*2+a)*32+j)*128+d
+        tl.store(Q+(bh*W+a)*128+d,_rot(q,qr,c,s))
+        if N==0:
+            dest=((bh*W+a)*32+j)*128+d
+        else:
+            dest=((p*(N+32)+N+j)*16+h)*128+d
         tl.store(K+dest,_rot(k,kr,c,s))
         tl.store(V+dest,v)
 @triton.jit
@@ -70,13 +73,15 @@ class Branch(Fast):
         self.alt=torch.zeros_like(self.tokens)
         self.h=alloc(3,b,2,2048)
         self.swaps=torch.zeros_like(self.done)
+        self.force_second=torch.full_like(self.done,-1)
+        self.first_swap=torch.zeros_like(self.done)
         self.p.fill_(-1);self.p[0].zero_()
     def pack(self,c):
         for i,arr in enumerate([c.key_cache,c.value_cache]):
             for k,t in enumerate(arr):self.kv[i,k%24,k//24].copy_(t)
     def reset(self,x,force):
         super().reset(x,force)
-        self.swaps.zero_()
+        self.swaps.zero_();self.first_swap.zero_()
         self.alt.copy_(self.tokens)
     def linear(self,x,w):
         if self.b==1:return F.linear(x,w)
@@ -107,10 +112,13 @@ class Branch(Fast):
         second=logits.scatter_(-1,draft.unsqueeze(-1),-torch.inf).argmax(-1)
         wrong=torch.where(self.override>=0,self.override,(draft[0,:,0]+1)%49152)
         draft[0,:,0].copy_(torch.where(self.recover,wrong,draft[0,:,0]))
-        second[0,:,0].copy_(torch.where(self.recover,(wrong+1)%49152,second[0,:,0]))
+        second[0,:,0].copy_(torch.where(self.recover,torch.where(self.force_second>=0,self.force_second,(wrong+1)%49152),second[0,:,0]))
         self.recover.zero_()
         forced=self.teach[self.r,loc+1]
         draft=torch.where(forced[...,None]>=0,forced[...,None],draft)
+        # Fault injection is disabled in timed runs. A forced revision on the
+        # second pass guarantees an actual sibling exchange in the test.
+        draft[1,:,0].copy_(torch.where((p[1]==0)&(self.force_second>=0),self.force_second,draft[1,:,0]))
         # Oldest incorrect edge determines the replacement. If an already
         # evaluated sibling agrees, retain that whole position, then re-root.
         same=((p[:,None]+1==p[None])&(draft[:,None,:,0]==tok[None])).any(1)
@@ -122,6 +130,7 @@ class Branch(Fast):
         promote=match.any(0)&(pick>=0)
         level=torch.where(promote,match.long().argmax(0),sel)
         self.swaps.add_(promote)
+        self.first_swap.add_(promote&(j==1))
         _exchange[(2*24*4*b,)](self.hist,j,level,promote,b,24,num_warps=4)
         switch=promote&(self.depth[:3]==level)
         self.h.copy_(torch.where(switch[...,None,None],h[:3].flip(2),h[:3]))
@@ -142,5 +151,30 @@ class Branch(Fast):
                 new=self.hist[i,k%24,k//24,:,:,0,:31]
                 mism.append((pref.view(torch.int16)!=t[:,:,:self.n].view(torch.int16)).sum()+(new.view(torch.int16)!=t[:,:,self.n:].view(torch.int16)).sum())
         dif=torch.stack(mism);ref=torch.stack(logs,1)
-        return dict(ticks=self.ticks,promotions=self.swaps.tolist(),ids_bad=int((self.ids[:,:32].cpu()!=ids).sum()),logit_bad=int((self.log[:,:32].view(torch.int16)!=ref.view(torch.int16)).sum()),
+        return dict(ticks=self.ticks,promotions=self.swaps.tolist(),first_promotions=self.first_swap.tolist(),ids_bad=int((self.ids[:,:32].cpu()!=ids).sum()),logit_bad=int((self.log[:,:32].view(torch.int16)!=ref.view(torch.int16)).sum()),
                     maxerr=float((self.log[:,:32].float()-ref.float()).abs().max()),kv_bad=int(dif.sum()),first_kv=dif.nonzero().flatten().tolist()[:6])
+
+class Wide(Branch):
+    # Test if all 32 rows at b=4 retain native GEMM arithmetic.
+    def linear(self,x,w):
+        return F.linear(x,w)
+
+class Solo(Fast):
+    # Identical greedy pipeline with one branch, fused RoPE and KV append.
+    def tick(self):
+        p=self.p;b=self.b;tok=self.tokens;m=self.m
+        good=p>=0;loc=torch.where(good,p,31)
+        lens=torch.where(good,loc+self.n+1,1).flatten().int()
+        x=torch.cat([m.model.embed_tokens(tok[:1]),self.h])
+        q=torch.empty((4*b,1,16,128),device='cuda',dtype=m.dtype)
+        for j,l in enumerate(m.model.layers):
+            qkv,gu=self.ws[j]
+            u=self.linear(self.norm(l.input_layernorm,x),qkv)
+            k,v=self.kv[:,j].unbind(0)
+            _put[(4*b*16,)](u,loc,self.cos,self.sin,q,k,v,1,self.n,num_warps=1)
+            y=self.attention(j,q,k,v,lens)
+            x=x+self.norm(l.input_layernorm_2,self.linear(y,l.self_attn.o_proj.weight))
+            g,u=self.linear(self.norm(l.post_attention_layernorm,x),gu).chunk(2,-1)
+            x=x+self.norm(l.post_attention_layernorm_2,self.linear(F.silu(g)*u,l.mlp.down_proj.weight))
+        h=self.norm(m.model.norm,x)
+        return self.advance(h,p,tok,loc,good)

@@ -36,7 +36,11 @@ class Serial(Fast):
         self.ticks=31
         return self.ids[:,:32].cpu(),self.kv,self.log[:,:32]
 def build(m,b,n,mode):
-    if mode=='serial':a=Serial(m,b,n)
+    if mode in ['siblings','duplicate','wide','wide_dup','solo']:
+        from branch import Branch,Wide,Solo
+        if mode=='solo':a=Solo(m,b,n)
+        else:a=(Wide if mode.startswith('wide') else Branch)(m,b,n,share=mode in ['siblings','wide'])
+    elif mode=='serial':a=Serial(m,b,n)
     elif mode in ['pair','mean','anchor','last','rank']:a=Diagonal(m,b,n,mode,0 if mode=='last' else .125)
     elif mode.startswith('local'):
         _,kind,rule=mode.split('_')
@@ -61,3 +65,10 @@ def activity(a,x):
     hist=torch.stack(slots)
     assert (hist[:,3]>=0).sum()==31*a.b
     return hist.cpu()
+
+def force_exchange(a,x,ref):
+    a.force_second.copy_(ref[0][:,1].cuda())
+    result=force_audit(a,x,ref)
+    a.force_second.fill_(-1)
+    assert min(result['first_promotions'])>=1
+    return result

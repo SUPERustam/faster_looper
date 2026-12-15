@@ -26,6 +26,7 @@ def build_one(m,b,n,mode):
 def measure(fn,x,mode):
     q=timed(fn,x)
     if mode!='native':
+        if hasattr(fn,"swaps"):q.update(swaps=fn.swaps.tolist())
         q.update(ticks=fn.ticks,pack_ms=fn.prepared.elapsed_time(pref),splits=fn.sp)
     return q
 def initialize(m,x,names):
@@ -57,11 +58,12 @@ def verify_one(m,paths,x,labels,key,times,do_force=False,inspect=False):
         obs=torch.tensor(times[name]['ids'])
         checks=dict(mode=name,greedy_bad=int((obs!=ids).sum()),first_bad=[int(row.nonzero()[0])+1 if row.any() else 0 for row in obs!=ids],**key)
         if name!='native':
-            exact=name in ['off','serial','separate','dense','packed','padded','delta_gate','projection_gate']
+            exact=name in ['siblings','duplicate','solo','wide','wide_dup','off','serial','separate','dense','packed','padded','delta_gate','projection_gate']
             if exact or name=='auto':
                 checks['audit']=a.audit(*ref)
                 if do_force and name!='serial':
                     checks['forced']=force_audit(a,x,ref)
+                    if hasattr(a,'swaps'):checks['exchange']=force_exchange(a,x,ref)
             if inspect and name!='serial':
                 trace=activity(a,x)
                 checks['slots']=trace.tolist()
