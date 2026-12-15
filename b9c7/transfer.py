@@ -112,9 +112,9 @@ def inspect(net,x,y,greedy,key):
         G=u.flatten(1)@u.flatten(1).T
         ev=torch.linalg.eigvalsh(G.double()).clamp_min(0).flip(0)
         record('alignment',**key,axis=kind,adjacent=align,shifted=neg,spectrum=(ev/ev.sum()).tolist())
-    out=dict(**key,common_words=sum(v[:,:,:-1].numel() for row in t for v in row[1:3]),common_kv_mismatch=kv_bad,single_query_mismatch=check,attn_words=total,
+    stats=dict(**key,common_words=sum(v[:,:,:-1].numel() for row in t for v in row[1:3]),common_kv_mismatch=kv_bad,single_query_mismatch=check,attn_words=total,
              first_logits=eq(full[:,n-1],y[:,0]),extended_bad=eq(full[:,n-1:],y),extended_ids=int((full[:,n-1:].argmax(-1)!=greedy.cuda()).sum()))
-    print('prefix',out);record('diagnostic',**out)
+    print('prefix',stats);record('diagnostic',**stats)
 
     # Retain exact queries and single copies of the GQA heads for reproduction.
     scale=t[0][1].shape[1]//2
