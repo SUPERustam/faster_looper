@@ -1,2 +1,2 @@
-from holdout import *
-confirm(trial=True,count=1)
+from fitjoint import *
+fit_joint()
