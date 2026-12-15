@@ -48,7 +48,7 @@ extern "C" int sibling(void* q,void* k,void* v,void* kt,void* vt,void* o,float* 
     int before=splits-1;
     if(n%128 || n%(128*before) || rows%width || (splits!=3 && splits!=5 && splits!=33)) return -1;
     auto p=config(q,k,v,o,acc,lse,stats,head_lens,addr,rows,width,n,before);
-    if (layout) {
+    if (layout>0) {
         // addr stores offsets in units of one head vector. A request
         // occupies 16 interleaved heads per token in the native cache.
         p.k_batch_stride=p.v_batch_stride=128;
@@ -62,6 +62,7 @@ extern "C" int sibling(void* q,void* k,void* v,void* kt,void* vt,void* o,float* 
     if(err!=cudaSuccess)return err;
     p.num_splits=splits; p.oaccum_ptr=acc; p.softmax_lseaccum_ptr=stats;
     if (layout) {
+        if (layout<0)layout=-layout;
         // Native combine flattens b,h,q. Only change the destination
         // strides to emit b,q,h in place, avoiding a separate transpose.
         p.b=rows/(16*layout); p.h=16; p.seqlen_q=layout;

@@ -30,19 +30,20 @@ class Ordered(Controller,Crew):
     def __init__(self,m,b,n,w,share=True,native_layout=True):
         super().__init__(m,b,n,w,share)
         self.setup()
-        if native_layout:
+        if native_layout==-1:self.part.layout=-w
+        elif native_layout:
             self.part.layout=w
             self.kv=self.kv.view(2,24,4,b,n,16,128)
             r=torch.arange(b*4*16,device='cuda',dtype=torch.int32)
             ix=r//16*(n*16)+r%16
             self.part.map=ix if share else ix.repeat_interleave(w)
     def pack(self,c):
-        if not self.part.layout:return super().pack(c)
+        if self.part.layout<=0:return super().pack(c)
         for i,arr in enumerate([c.key_cache,c.value_cache]):
             for k,t in enumerate(arr):
                 self.kv[i,k%24,k//24].copy_(t.transpose(1,2))
     def audit(self,ids,c,logs):
-        if not self.part.layout:return super().audit(ids,c,logs)
+        if self.part.layout<=0:return super().audit(ids,c,logs)
         tmp=self.kv
         self.kv=tmp.transpose(-3,-2)
         try:return super().audit(ids,c,logs)
