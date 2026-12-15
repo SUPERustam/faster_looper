@@ -17,4 +17,9 @@ if [ ! -d "$PYTHONPATH/transformers" ]; then
 fi
 cp *.cu "$OUT/"
 time /usr/local/cuda/bin/nvcc -O3 -arch=sm_90 --shared -Xcompiler -fPIC norm.cu -o /tmp/b9c7/$(cat round).so
-python -u main.py
+echo '::orx:: {"phase":"trace"}'
+pids=()
+for j in 0 1 2 3; do CUDA_VISIBLE_DEVICES=$j python -u main.py "$j" & pids+=("$!"); done
+waitall=0
+for p in "${pids[@]}"; do wait "$p" || waitall=1; done
+exit "$waitall"
