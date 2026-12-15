@@ -1,0 +1,4 @@
+batch,context,groups,rows,positions,start_offset,end_exclusive,articles,max_groups_per_article,shared_with_earlier_shapes,groups_touching_multiple_articles
+1,512,35,35,1120,0,19075,3,18,0,2
+1,8192,21,21,672,19075,191800,35,3,1,16
+4,512,35,140,4480,191800,268100,21,8,1,17

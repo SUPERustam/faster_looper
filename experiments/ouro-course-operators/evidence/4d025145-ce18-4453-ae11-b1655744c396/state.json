@@ -1,0 +1,43 @@
+{
+  "run": "4d025145-ce18-4453-ae11-b1655744c396",
+  "commit": "e9aa0b41c361b36ad9cbda13aab1a94912f8fc0f690b9adf6777ec719b132e60",
+  "experiment": "certified-attention-block-erasure-from-pass-tran",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "tail",
+    "block": 128,
+    "rank": 16,
+    "units": 13,
+    "question": "Can a transported low-rank bound certify omitting 128-key attention blocks on later passes?",
+    "control": "Unprojected delta norm, static Cauchy, exact tile mass and exact one-tile erasure in a rounded surrogate.",
+    "falsify": "Drop if a free normalizer and exact answer cannot certify sufficient tiles to pay for metadata or if deletion changes the rounded result.",
+    "prior": [
+      "https://doi.org/10.5281/zenodo.20770652",
+      "https://arxiv.org/abs/2612.21489",
+      "https://arxiv.org/abs/2605.20868"
+    ]
+  },
+  "key": "72cf6fd6ac94ed0d697981fdbfbce1bc3cf123c75dd37a54b93b12f8e4476b0d",
+  "started": 1797347141.8166249,
+  "status": "complete",
+  "gpu": {
+    "index": "1",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797347152.5961282,
+  "peak_mib": 4015.21044921875,
+  "result_sha": "021f94fc7e93f3d2190b88efd23ae1255156cd0201862efdcfb34fe1cd0f3b14",
+  "ended": 1797347155.783624
+}

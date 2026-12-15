@@ -1,0 +1,258 @@
+{
+  "cases": [
+    {
+      "n": 576,
+      "offline_ms": 146.39719915390015,
+      "condition": 49.55455130833692,
+      "inverse_norm": 49.556903704883744,
+      "r": 128,
+      "ratio": 62.32043151043677,
+      "tail_norm": 6.322742871358443,
+      "rounding_budget": 0.10145537696252274,
+      "minimum_rank": 571,
+      "operator_words": 262144,
+      "dense_words": 11534336,
+      "replay_changed": 0,
+      "coordinate_reuse": 0.0023461544152462124,
+      "calibration_energy": 0.9991514087028978,
+      "direct": {
+        "relative": {
+          "mean": 11.859177440258255,
+          "median": 1.071021020405461,
+          "p95": 50.68966639420091,
+          "maximum": 100.29742929968901,
+          "minimum": 0.14471412049694338,
+          "n": 576
+        },
+        "wrong_fraction": 0.9971957736545138,
+        "exact_rows": 0,
+        "peak": 27.92578125
+      },
+      "pivoted": {
+        "relative": {
+          "mean": 1.3149291737112458,
+          "median": 1.1179152592474852,
+          "p95": 2.9183047859512685,
+          "maximum": 6.320745801448984,
+          "minimum": 0.26512848493226676,
+          "n": 576
+        },
+        "wrong_fraction": 0.9984809027777777,
+        "exact_rows": 0,
+        "peak": 0.5546875
+      },
+      "full_projection": {
+        "relative": {
+          "mean": 0.4700871116027268,
+          "median": 0.4442927891234498,
+          "p95": 0.8854567729181976,
+          "maximum": 1.859788224804045,
+          "minimum": 0.11648832650216273,
+          "n": 576
+        },
+        "wrong_fraction": 0.9963260226779513,
+        "exact_rows": 0,
+        "peak": 0.1690673828125
+      },
+      "top_changes": {
+        "relative": {
+          "mean": 0.4710483037618136,
+          "median": 0.4274819064357121,
+          "p95": 0.9138016553647741,
+          "maximum": 1.4840592397110752,
+          "minimum": 0.1122740120881232,
+          "n": 576
+        },
+        "wrong_fraction": 0.9961691962348089,
+        "exact_rows": 0,
+        "peak": 0.263671875
+      },
+      "hindsight": {
+        "relative": {
+          "mean": 0.26929243527582847,
+          "median": 0.26017791894264763,
+          "p95": 0.430728979353429,
+          "maximum": 0.6220245419098854,
+          "minimum": 0.0755752916172887,
+          "n": 576
+        },
+        "wrong_fraction": 0.99310302734375,
+        "exact_rows": 0,
+        "peak": 0.041015625
+      },
+      "layer": 0
+    },
+    {
+      "n": 576,
+      "offline_ms": 111.21996593475342,
+      "condition": 42.09902226032001,
+      "inverse_norm": 43.73426016849924,
+      "r": 128,
+      "ratio": 68.26347703101796,
+      "tail_norm": 1.900077767719402,
+      "rounding_budget": 0.027834470940529935,
+      "minimum_rank": 573,
+      "operator_words": 262144,
+      "dense_words": 11534336,
+      "replay_changed": 0,
+      "coordinate_reuse": 0.0023708150844381315,
+      "calibration_energy": 0.6551586616503983,
+      "direct": {
+        "relative": {
+          "mean": 0.4808602777385048,
+          "median": 0.4682227151012749,
+          "p95": 0.8550409891294769,
+          "maximum": 1.1658968968713754,
+          "minimum": 0.10655978810490749,
+          "n": 576
+        },
+        "wrong_fraction": 0.9968151516384548,
+        "exact_rows": 0,
+        "peak": 0.1552734375
+      },
+      "pivoted": {
+        "relative": {
+          "mean": 1.223005926898196,
+          "median": 1.1274693644413316,
+          "p95": 2.2786164267977647,
+          "maximum": 4.012579388815673,
+          "minimum": 0.2875009333434889,
+          "n": 576
+        },
+        "wrong_fraction": 0.9986911349826388,
+        "exact_rows": 0,
+        "peak": 0.085052490234375
+      },
+      "full_projection": {
+        "relative": {
+          "mean": 0.441929009735983,
+          "median": 0.4332105107674622,
+          "p95": 0.7690459495649766,
+          "maximum": 1.055032737721395,
+          "minimum": 0.10154605187198322,
+          "n": 576
+        },
+        "wrong_fraction": 0.9965862698025173,
+        "exact_rows": 0,
+        "peak": 0.0361328125
+      },
+      "top_changes": {
+        "relative": {
+          "mean": 0.36839945782087125,
+          "median": 0.359350751162704,
+          "p95": 0.6399249230462798,
+          "maximum": 0.8556941339528236,
+          "minimum": 0.0855409539683227,
+          "n": 576
+        },
+        "wrong_fraction": 0.9957902696397569,
+        "exact_rows": 0,
+        "peak": 0.0341796875
+      },
+      "hindsight": {
+        "relative": {
+          "mean": 0.269758197276778,
+          "median": 0.2695677501688366,
+          "p95": 0.3948920710917758,
+          "maximum": 0.5036779740537033,
+          "minimum": 0.09166204070898783,
+          "n": 576
+        },
+        "wrong_fraction": 0.9947772555881076,
+        "exact_rows": 0,
+        "peak": 0.010650634765625
+      },
+      "layer": 11
+    },
+    {
+      "n": 576,
+      "offline_ms": 106.73160409927368,
+      "condition": 25.58727312225432,
+      "inverse_norm": 25.704618747893498,
+      "r": 128,
+      "ratio": 30.359857572711554,
+      "tail_norm": 20.17828084032927,
+      "rounding_budget": 0.6646368742673607,
+      "minimum_rank": 561,
+      "operator_words": 262144,
+      "dense_words": 11534336,
+      "replay_changed": 0,
+      "coordinate_reuse": 0.004841197620738637,
+      "calibration_energy": 0.9365430072079856,
+      "direct": {
+        "relative": {
+          "mean": 0.4550401595542372,
+          "median": 0.321157833885383,
+          "p95": 1.1589886662555104,
+          "maximum": 1.6005921087675405,
+          "minimum": 0.06783245909651385,
+          "n": 576
+        },
+        "wrong_fraction": 0.9934700859917535,
+        "exact_rows": 0,
+        "peak": 7.55859375
+      },
+      "pivoted": {
+        "relative": {
+          "mean": 0.5037946889985412,
+          "median": 0.4117365282848713,
+          "p95": 1.0623485671778878,
+          "maximum": 1.8402103122528612,
+          "minimum": 0.09365270135925355,
+          "n": 576
+        },
+        "wrong_fraction": 0.9955563015407985,
+        "exact_rows": 0,
+        "peak": 2.171875
+      },
+      "full_projection": {
+        "relative": {
+          "mean": 0.22476998877612414,
+          "median": 0.18988329957394157,
+          "p95": 0.4582296453296841,
+          "maximum": 0.8676311480428516,
+          "minimum": 0.05233712395326293,
+          "n": 576
+        },
+        "wrong_fraction": 0.9901775783962673,
+        "exact_rows": 0,
+        "peak": 0.70703125
+      },
+      "top_changes": {
+        "relative": {
+          "mean": 0.19066612236606043,
+          "median": 0.15385690756670373,
+          "p95": 0.3955487664782051,
+          "maximum": 1.777436932373364,
+          "minimum": 0.037898613500339164,
+          "n": 576
+        },
+        "wrong_fraction": 0.9877632988823785,
+        "exact_rows": 0,
+        "peak": 1.98828125
+      },
+      "hindsight": {
+        "relative": {
+          "mean": 0.12192216141219944,
+          "median": 0.11479238976172526,
+          "p95": 0.2159213039459871,
+          "maximum": 0.3808863816499676,
+          "minimum": 0.04680947396848456,
+          "n": 576
+        },
+        "wrong_fraction": 0.9852642483181423,
+        "exact_rows": 0,
+        "peak": 0.1263427734375
+      },
+      "layer": 23
+    }
+  ],
+  "metrics": {
+    "min_bound": 30.359857572711554,
+    "min_rank": 561,
+    "n_per_layer": 576,
+    "pivot_exact": 0,
+    "avg_changed": 99.7576113100405
+  },
+  "caveat": "A fixed shared update subspace over three adjacent pass pairs. Bounds apply to real low-rank increments added to the previous rounded output followed by one BF16 cast, on replayed down-projection targets. No claim for adaptive or nonlinear decoders."
+}

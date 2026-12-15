@@ -1,0 +1,66 @@
+{
+  "run": "f79196e8-f2fd-4ff9-b784-1ac40299c122",
+  "commit": "cb7d6e796172c124d201cb55ceeb57559693b96a1bb3a5825cc88cc70c4eb363",
+  "experiment": "live-matched-draft-support-controls",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "live",
+    "builder": "row_lists",
+    "names": [
+      "incumbent",
+      "frequency",
+      "mass",
+      "leverage"
+    ],
+    "list_source": "670d9775-96c9-4233-b41b-53dbf3798f25",
+    "list_hash": "4c639bc698ace599a9f08b3e8799eb0514a67b3494648a3dc5d7ef30a673c856",
+    "rows": 24576,
+    "shapes": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "repeats": [
+      1,
+      1
+    ],
+    "audit_groups": 2,
+    "units": 34,
+    "isolate": true,
+    "question": "Do measured costs of half-size readouts beat Fused, and does leverage beat mass and frequency at the same row count?",
+    "control": "Incumbent, corpus frequency, raw score mass. Real chronological correction with native final logits.",
+    "falsify": "Reject any quality regression. Do not select a wholesale shortlist when corrections lose on paired requests. Keep simple-control speedups distinct."
+  },
+  "key": "62e38b22bda3e207c22f039b355f1f33ae354da26d9390d8a91ac7dc53f46da2",
+  "started": 1797344940.3580415,
+  "status": "complete",
+  "gpu": {
+    "index": "0",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797344949.5363173,
+  "peak_mib": 9605.71875,
+  "result_sha": "25491450384554b908e3ebc053a80a699fb4806e20327028925afd48a5b3e486",
+  "ended": 1797345030.3872504
+}

@@ -1,0 +1,14 @@
+lecture,title,git_blob_sha1,url
+1,"Lecture 1: Floating-point arithmetic, vector norms",56a9a9a12767e800f5cc44059949135faed4b491,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-1/lecture-1.ipynb
+2,Lecture 2. Matrix norms and unitary matrices,76091e9fc3fd6ff8f675573cda44e6d3c853d504,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-2/lecture-2.ipynb
+3,"Lecture 3: Matvecs and matmuls, memory hierarchy, Strassen algorithm",1b2dfc10a988b2e5c9b8f5f8475405c2842ca70e,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-3/lecture-3.ipynb
+4,"Lecture 4:  Matrix rank, low-rank approximation, SVD",3c2022172d9664b5d2ce64cc3961d4e73563c6bc,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-4/lecture-4.ipynb
+5,Lecture 5: Linear systems,e1764d399f4ce216e939435d1d9d726f46b9f731,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-5/lecture-5.ipynb
+6,Lecture 6: Eigenvalues and eigenvectors,55e9aa6ffb45378e07bb4e629297c3f03613bf10,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-6/lecture-6.ipynb
+7,Lecture 7: Matrix decompositions review. How to compute the QR decomposition and the Schur decomposition,d9c01449da9d514a996fbbbb9a859aa5c906a63f,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-7/lecture-7.ipynb
+8,Lecture 8: Symmetric eigenvalue problem and SVD,0b8c8374607e7c2f8884604cb743952ed37e34bb,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-8/lecture-8.ipynb
+9,Lecture 9: From dense to sparse linear algebra,de0d720524aa187a44ebd8539ebe9e3de3f1ee7f,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-9/lecture-9.ipynb
+10,Lecture 10: Sparse direct solvers,a2d96a1774ea9566434ea6342329878818b8e4c9,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-10/lecture-10.ipynb
+11,Lecture 11. Iterative methods,6973fbd737ba35264fdc173489ea975c9439f8a4,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-11/lecture-11.ipynb
+12,Lecture 12. Preconditioning,9607db373a89d17df9063f70c4987535e1888ce8,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-12/lecture-12.ipynb
+13,"Lecture 13. Structured matrices: FFT, Toeplitz, low rank — and randomized SVD",2b984e50f92b8a06465e20950e9de08e9ecd6d49,https://github.com/G-Ryzhakov/NLA2026/blob/f3d007405743c90ece9bf6791bcd01d41f379190/lectures/lecture-13/lecture-13.ipynb

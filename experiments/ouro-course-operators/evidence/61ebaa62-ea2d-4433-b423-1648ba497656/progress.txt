@@ -1,0 +1,80 @@
+::orx:: {"phase": "setup", "step": 0, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 1, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 2, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 3, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 4, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 0, "of": 73, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 1, "of": 73, "unit": "checks", "m": {"checks": 1, "positions": 32}}
+::orx:: {"phase": "evaluate", "step": 2, "of": 73, "unit": "checks", "m": {"checks": 2, "positions": 64}}
+::orx:: {"phase": "evaluate", "step": 3, "of": 73, "unit": "checks", "m": {"checks": 3, "positions": 96}}
+::orx:: {"phase": "evaluate", "step": 4, "of": 73, "unit": "checks", "m": {"checks": 4, "positions": 128}}
+::orx:: {"phase": "evaluate", "step": 5, "of": 73, "unit": "checks", "m": {"checks": 5, "positions": 160}}
+::orx:: {"phase": "evaluate", "step": 6, "of": 73, "unit": "checks", "m": {"checks": 6, "positions": 192}}
+::orx:: {"phase": "evaluate", "step": 7, "of": 73, "unit": "checks", "m": {"checks": 7, "positions": 224}}
+::orx:: {"phase": "evaluate", "step": 8, "of": 73, "unit": "checks", "m": {"checks": 8, "positions": 256}}
+::orx:: {"phase": "evaluate", "step": 9, "of": 73, "unit": "checks", "m": {"checks": 9, "positions": 288}}
+::orx:: {"phase": "evaluate", "step": 10, "of": 73, "unit": "checks", "m": {"checks": 10, "positions": 320}}
+::orx:: {"phase": "evaluate", "step": 11, "of": 73, "unit": "checks", "m": {"checks": 11, "positions": 352}}
+::orx:: {"phase": "evaluate", "step": 12, "of": 73, "unit": "checks", "m": {"checks": 12, "positions": 384}}
+::orx:: {"phase": "evaluate", "step": 13, "of": 73, "unit": "checks", "m": {"checks": 13, "positions": 416}}
+::orx:: {"phase": "evaluate", "step": 14, "of": 73, "unit": "checks", "m": {"checks": 14, "positions": 448}}
+::orx:: {"phase": "evaluate", "step": 15, "of": 73, "unit": "checks", "m": {"checks": 15, "positions": 480}}
+::orx:: {"phase": "evaluate", "step": 16, "of": 73, "unit": "checks", "m": {"checks": 16, "positions": 512}}
+::orx:: {"phase": "evaluate", "step": 17, "of": 73, "unit": "checks", "m": {"checks": 17, "positions": 544}}
+::orx:: {"phase": "evaluate", "step": 18, "of": 73, "unit": "checks", "m": {"checks": 18, "positions": 576}}
+::orx:: {"phase": "evaluate", "step": 19, "of": 73, "unit": "checks", "m": {"checks": 19, "positions": 608}}
+::orx:: {"phase": "evaluate", "step": 20, "of": 73, "unit": "checks", "m": {"checks": 20, "positions": 640}}
+::orx:: {"phase": "evaluate", "step": 21, "of": 73, "unit": "checks", "m": {"checks": 21, "positions": 672}}
+::orx:: {"phase": "evaluate", "step": 22, "of": 73, "unit": "checks", "m": {"checks": 22, "positions": 704}}
+::orx:: {"phase": "evaluate", "step": 23, "of": 73, "unit": "checks", "m": {"checks": 23, "positions": 736}}
+::orx:: {"phase": "evaluate", "step": 24, "of": 73, "unit": "checks", "m": {"checks": 24, "positions": 768}}
+::orx:: {"phase": "evaluate", "step": 25, "of": 73, "unit": "checks", "m": {"checks": 25, "positions": 800}}
+::orx:: {"phase": "evaluate", "step": 26, "of": 73, "unit": "checks", "m": {"checks": 26, "positions": 832}}
+::orx:: {"phase": "evaluate", "step": 27, "of": 73, "unit": "checks", "m": {"checks": 27, "positions": 864}}
+::orx:: {"phase": "evaluate", "step": 28, "of": 73, "unit": "checks", "m": {"checks": 28, "positions": 896}}
+::orx:: {"phase": "evaluate", "step": 29, "of": 73, "unit": "checks", "m": {"checks": 29, "positions": 928}}
+::orx:: {"phase": "evaluate", "step": 30, "of": 73, "unit": "checks", "m": {"checks": 30, "positions": 960}}
+::orx:: {"phase": "evaluate", "step": 31, "of": 73, "unit": "checks", "m": {"checks": 31, "positions": 992}}
+::orx:: {"phase": "evaluate", "step": 32, "of": 73, "unit": "checks", "m": {"checks": 32, "positions": 1024}}
+::orx:: {"phase": "evaluate", "step": 33, "of": 73, "unit": "checks", "m": {"checks": 33, "positions": 1056}}
+::orx:: {"phase": "evaluate", "step": 34, "of": 73, "unit": "checks", "m": {"checks": 34, "positions": 1088}}
+::orx:: {"phase": "evaluate", "step": 35, "of": 73, "unit": "checks", "m": {"checks": 35, "positions": 1120}}
+::orx:: {"phase": "evaluate", "step": 36, "of": 73, "unit": "checks", "m": {"checks": 36, "positions": 1152}}
+::orx:: {"phase": "evaluate", "step": 37, "of": 73, "unit": "checks", "m": {"checks": 37, "positions": 1184}}
+::orx:: {"phase": "evaluate", "step": 38, "of": 73, "unit": "checks", "m": {"checks": 38, "positions": 1216}}
+::orx:: {"phase": "evaluate", "step": 39, "of": 73, "unit": "checks", "m": {"checks": 39, "positions": 1248}}
+::orx:: {"phase": "evaluate", "step": 40, "of": 73, "unit": "checks", "m": {"checks": 40, "positions": 1280}}
+::orx:: {"phase": "evaluate", "step": 41, "of": 73, "unit": "checks", "m": {"checks": 41, "positions": 1408}}
+::orx:: {"phase": "evaluate", "step": 42, "of": 73, "unit": "checks", "m": {"checks": 42, "positions": 1536}}
+::orx:: {"phase": "evaluate", "step": 43, "of": 73, "unit": "checks", "m": {"checks": 43, "positions": 1664}}
+::orx:: {"phase": "evaluate", "step": 44, "of": 73, "unit": "checks", "m": {"checks": 44, "positions": 1792}}
+::orx:: {"phase": "evaluate", "step": 45, "of": 73, "unit": "checks", "m": {"checks": 45, "positions": 1824}}
+::orx:: {"phase": "evaluate", "step": 46, "of": 73, "unit": "checks", "m": {"checks": 46, "positions": 1856}}
+::orx:: {"phase": "evaluate", "step": 47, "of": 73, "unit": "checks", "m": {"checks": 47, "positions": 1888}}
+::orx:: {"phase": "evaluate", "step": 48, "of": 73, "unit": "checks", "m": {"checks": 48, "positions": 1920}}
+::orx:: {"phase": "evaluate", "step": 49, "of": 73, "unit": "checks", "m": {"checks": 49, "positions": 1952}}
+::orx:: {"phase": "evaluate", "step": 50, "of": 73, "unit": "checks", "m": {"checks": 50, "positions": 1984}}
+::orx:: {"phase": "evaluate", "step": 51, "of": 73, "unit": "checks", "m": {"checks": 51, "positions": 2016}}
+::orx:: {"phase": "evaluate", "step": 52, "of": 73, "unit": "checks", "m": {"checks": 52, "positions": 2048}}
+::orx:: {"phase": "evaluate", "step": 53, "of": 73, "unit": "checks", "m": {"checks": 53, "positions": 2080}}
+::orx:: {"phase": "evaluate", "step": 54, "of": 73, "unit": "checks", "m": {"checks": 54, "positions": 2112}}
+::orx:: {"phase": "evaluate", "step": 55, "of": 73, "unit": "checks", "m": {"checks": 55, "positions": 2144}}
+::orx:: {"phase": "evaluate", "step": 56, "of": 73, "unit": "checks", "m": {"checks": 56, "positions": 2176}}
+::orx:: {"phase": "evaluate", "step": 57, "of": 73, "unit": "checks", "m": {"checks": 57, "positions": 2208}}
+::orx:: {"phase": "evaluate", "step": 58, "of": 73, "unit": "checks", "m": {"checks": 58, "positions": 2240}}
+::orx:: {"phase": "evaluate", "step": 59, "of": 73, "unit": "checks", "m": {"checks": 59, "positions": 2272}}
+::orx:: {"phase": "evaluate", "step": 60, "of": 73, "unit": "checks", "m": {"checks": 60, "positions": 2304}}
+::orx:: {"phase": "evaluate", "step": 61, "of": 73, "unit": "checks", "m": {"checks": 61, "positions": 2336}}
+::orx:: {"phase": "evaluate", "step": 62, "of": 73, "unit": "checks", "m": {"checks": 62, "positions": 2368}}
+::orx:: {"phase": "evaluate", "step": 63, "of": 73, "unit": "checks", "m": {"checks": 63, "positions": 2400}}
+::orx:: {"phase": "evaluate", "step": 64, "of": 73, "unit": "checks", "m": {"checks": 64, "positions": 2432}}
+::orx:: {"phase": "evaluate", "step": 65, "of": 73, "unit": "checks", "m": {"checks": 65, "positions": 2464}}
+::orx:: {"phase": "evaluate", "step": 66, "of": 73, "unit": "checks", "m": {"checks": 66, "positions": 2496}}
+::orx:: {"phase": "evaluate", "step": 67, "of": 73, "unit": "checks", "m": {"checks": 67, "positions": 2528}}
+::orx:: {"phase": "evaluate", "step": 68, "of": 73, "unit": "checks", "m": {"checks": 68, "positions": 2560}}
+::orx:: {"phase": "evaluate", "step": 69, "of": 73, "unit": "checks", "m": {"checks": 69, "positions": 2688}}
+::orx:: {"phase": "evaluate", "step": 70, "of": 73, "unit": "checks", "m": {"checks": 70, "positions": 2816}}
+::orx:: {"phase": "evaluate", "step": 71, "of": 73, "unit": "checks", "m": {"checks": 71, "positions": 2944}}
+::orx:: {"phase": "evaluate", "step": 72, "of": 73, "unit": "checks", "m": {"checks": 72, "positions": 3072}}
+::orx:: {"phase": "evaluate", "step": 73, "of": 73, "unit": "checks", "m": {"checks": 73, "positions": 3072, "groups": 72, "audited": 28, "mismatch": 0, "logit_changes": 0, "kv_changes": 0, "fallbacks": 0, "min_gap": 4309637.0}}
+FINISH complete 142.03130102157593 15611.29345703125

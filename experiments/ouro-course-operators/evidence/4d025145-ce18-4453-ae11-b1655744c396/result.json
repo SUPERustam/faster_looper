@@ -1,0 +1,456 @@
+{
+  "cases": [
+    {
+      "layer": 0,
+      "group": 0,
+      "blocks": 24576,
+      "actual_single": 2400,
+      "queries": 384,
+      "mass": {
+        "mean": 0.01179027966676829,
+        "median": 0.00011395456981095223,
+        "p95": 0.0013395716021897767,
+        "maximum": 0.999994886693905,
+        "minimum": 1.2550810850288185e-09,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 1.4856687761997175e-07,
+        "median": 2.0167262588860133e-08,
+        "p95": 9.175945860167031e-07,
+        "maximum": 3.285756958695818e-06,
+        "minimum": 1.1836466827254487e-11,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.7741162596589373,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 2.2222899864136316,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.4191039962843588,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 690,
+          "safe_set": 227,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    },
+    {
+      "layer": 11,
+      "group": 0,
+      "blocks": 24576,
+      "actual_single": 57,
+      "queries": 384,
+      "mass": {
+        "mean": 0.010958527466628943,
+        "median": 0.0009131884013245656,
+        "p95": 0.018006839490168982,
+        "maximum": 0.963431351080873,
+        "minimum": 3.5155380526115646e-06,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 4.576363715647193e-07,
+        "median": 2.768000539624875e-07,
+        "p95": 1.6149829522036976e-06,
+        "maximum": 3.843100068164594e-06,
+        "minimum": 1.0708966053339652e-09,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.557852111581427,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 6.008990157805663,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 2.4830070955934036,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    },
+    {
+      "layer": 23,
+      "group": 0,
+      "blocks": 24576,
+      "actual_single": 25,
+      "queries": 384,
+      "mass": {
+        "mean": 0.014097244639987185,
+        "median": 0.0019254620451949727,
+        "p95": 0.02411608322877812,
+        "maximum": 0.9773693982360787,
+        "minimum": 4.847105700592347e-07,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 2.460302808409996e-07,
+        "median": 9.415197878704772e-08,
+        "p95": 9.284264670058457e-07,
+        "maximum": 3.0603318873594337e-06,
+        "minimum": 2.0217485324769413e-10,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.890589585973085,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 2.783144740777357,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.6893664380112532,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    },
+    {
+      "layer": 0,
+      "group": 1,
+      "blocks": 24576,
+      "actual_single": 1377,
+      "queries": 384,
+      "mass": {
+        "mean": 0.011812012505898218,
+        "median": 0.00018750045225705933,
+        "p95": 0.0022869058758787694,
+        "maximum": 0.9999859797198248,
+        "minimum": 2.1010757678704085e-08,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 1.5047833610789565e-07,
+        "median": 2.127282638372923e-08,
+        "p95": 8.348723589794019e-07,
+        "maximum": 3.739814242782356e-06,
+        "minimum": 2.0889652624769204e-11,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.7009577038036054,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.9965766573380876,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.40729147526265397,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 294,
+          "safe_set": 110,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    },
+    {
+      "layer": 11,
+      "group": 1,
+      "blocks": 24576,
+      "actual_single": 97,
+      "queries": 384,
+      "mass": {
+        "mean": 0.011069665034207973,
+        "median": 0.0005936680832383192,
+        "p95": 0.021105210221823722,
+        "maximum": 0.9312246122358839,
+        "minimum": 3.075721452371448e-06,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 4.619699532544601e-07,
+        "median": 2.813824148475974e-07,
+        "p95": 1.4297628084821263e-06,
+        "maximum": 3.629973039608308e-06,
+        "minimum": 3.1712773379544146e-10,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.9158806914330127,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 6.179542940761462,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 2.7070647368824305,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    },
+    {
+      "layer": 23,
+      "group": 1,
+      "blocks": 24576,
+      "actual_single": 28,
+      "queries": 384,
+      "mass": {
+        "mean": 0.014490515102358905,
+        "median": 0.000722841335402643,
+        "p95": 0.03478822168998487,
+        "maximum": 0.9931785031772276,
+        "minimum": 2.1895400102701536e-06,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 1.767175909086356e-07,
+        "median": 6.235920645002613e-08,
+        "p95": 7.193555192760039e-07,
+        "maximum": 2.418383504252785e-06,
+        "minimum": 1.5665902023564342e-12,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.9734078878669079,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 3.341288641212836,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.7120637782668782,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    },
+    {
+      "layer": 0,
+      "group": 2,
+      "blocks": 24576,
+      "actual_single": 961,
+      "queries": 384,
+      "mass": {
+        "mean": 0.011917919843513574,
+        "median": 0.0002155969410035609,
+        "p95": 0.002391732997218261,
+        "maximum": 0.9995711849176214,
+        "minimum": 3.5304250531364537e-08,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 1.6080340278538622e-07,
+        "median": 2.2620956559186376e-08,
+        "p95": 9.088945235553858e-07,
+        "maximum": 4.387188953408269e-06,
+        "minimum": 2.3430912812544272e-11,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.8595237892616048,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.7871502686707106,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.40440020089932016,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 62,
+          "safe_set": 24,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    },
+    {
+      "layer": 11,
+      "group": 2,
+      "blocks": 24576,
+      "actual_single": 96,
+      "queries": 384,
+      "mass": {
+        "mean": 0.011089832600932124,
+        "median": 0.0012633857590281018,
+        "p95": 0.018430559143067973,
+        "maximum": 0.8901585633611727,
+        "minimum": 3.323866837831531e-06,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 5.123774089980765e-07,
+        "median": 2.775375157531234e-07,
+        "p95": 1.8928346307361182e-06,
+        "maximum": 6.336088892378716e-06,
+        "minimum": 7.74163919344613e-11,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 2.301606085854224,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 5.989045963559595,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 2.553551804340902,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    },
+    {
+      "layer": 23,
+      "group": 2,
+      "blocks": 24576,
+      "actual_single": 0,
+      "queries": 384,
+      "mass": {
+        "mean": 0.01396407692499545,
+        "median": 0.005167492455664605,
+        "p95": 0.034936892664106864,
+        "maximum": 0.9347618881053447,
+        "minimum": 1.8648020967181833e-05,
+        "n": 24576
+      },
+      "rounding_gap": {
+        "mean": 3.4664424620019733e-07,
+        "median": 1.8259505532603073e-07,
+        "p95": 1.2115114884955536e-06,
+        "maximum": 2.8550414932146384e-06,
+        "minimum": 8.183687776920634e-11,
+        "n": 384
+      },
+      "methods": {
+        "norm": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.0785256190473422,
+          "contradictions": 0
+        },
+        "delta": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 2.6596929886343292,
+          "contradictions": 0
+        },
+        "svd": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 1.7258117874062922,
+          "contradictions": 0
+        },
+        "mass_oracle": {
+          "solo": 0,
+          "safe_set": 0,
+          "min_slack": 0.0,
+          "contradictions": 0
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "blocks": 221184,
+    "actual_pct": 2.2790979456018516,
+    "contradictions": 0,
+    "norm_pct": 0.0,
+    "delta_pct": 0.0,
+    "svd_pct": 0.0,
+    "mass_oracle_pct": 0.16321252893518517
+  },
+  "eig_ms": 134.58326601982117,
+  "scope": "Attention operator study on 3 prompts, 3 layers, 4 heads and passes 2 through 4 at 1x8192. FP64 surrogate with a single BF16 rounding. Individual successful deletions cannot be added. Certified set counts use one sufficient joint bound with free scores, denominator and output. No claim for fused reductions."
+}

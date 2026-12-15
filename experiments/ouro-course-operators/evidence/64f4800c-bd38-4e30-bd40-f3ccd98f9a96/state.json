@@ -1,0 +1,69 @@
+{
+  "run": "64f4800c-bd38-4e30-bd40-f3ccd98f9a96",
+  "commit": "a8fdea030754716da02d7bd43cad6820ee1b5d1fc2d35e67b9e06f9d35865f7f",
+  "experiment": "interpolative-error-compensation-on-mixed-precis",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "interpolate",
+    "evaluation_source": {
+      "source": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+      "source_commit": "3c4abe8464366b748f10b79a44f8fc90b7fc9e1af2552c399e1ae9998769fd86"
+    },
+    "rank": 64,
+    "basis": 48,
+    "layouts": [
+      [
+        32,
+        2,
+        3
+      ],
+      [
+        64,
+        4,
+        3
+      ],
+      [
+        128,
+        4,
+        4
+      ],
+      [
+        32,
+        4,
+        4
+      ]
+    ],
+    "units": 9,
+    "question": "Can selected columns of the early activation stand in for all INT4 rounding errors at tolerable cost?",
+    "control": "Direct residual on the same 64 QR or high-energy columns. Compare uncorrected 4-bit, INT8 projection, and a PCA correction.",
+    "falsify": "Drop if no fewer simulated corrections than ablations or INT8 is already cheaper after accounting for error.",
+    "prior": [
+      "https://doi.org/10.1137/15M1019271",
+      "https://ojs.aaai.org/index.php/AAAI/article/view/29237",
+      "https://arxiv.org/abs/2610.08164"
+    ]
+  },
+  "key": "997b04088151d86c007f87b2e0190587c2ae24730caf49943bd29cbb004403b1",
+  "started": 1797347141.8796227,
+  "status": "complete",
+  "gpu": {
+    "index": "3",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797347152.958888,
+  "peak_mib": 5591.82958984375,
+  "result_sha": "5cab40c0437f4e142702af57c041ca6f4906b293e2992bd8a4cf0596102ca94b",
+  "ended": 1797347160.6682084
+}

@@ -1,0 +1,19 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "module": "cert_int8",
+  "rank": 64,
+  "groups": 16,
+  "units": 6,
+  "question": "Can a projected INT8 error matrix tighten verified-token ambiguity enough to avoid full projection without changing a BF16 winner?",
+  "control": "Static rank-128 PCA and previous-pass bounds failed, so decompose only the error of a dense low-bit product. Compare ordinary and 16-block Cauchy at a fixed integer head and identical verifier.",
+  "falsify": "Require clean raw-ID checks. Stop if rescoring cannot cover even ideal coefficient cost or if a simpler bound dominates after hardware overhead. Vendor precision is a stated model.",
+  "prior": [
+    "https://doi.org/10.5281/zenodo.23147446",
+    "https://arxiv.org/abs/2612.20204"
+  ]
+}

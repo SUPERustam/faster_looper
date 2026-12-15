@@ -1,0 +1,14 @@
+::orx:: {"phase": "setup", "step": 0, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 1, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 2, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 3, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 4, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 0, "of": 7, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 1, "of": 7, "unit": "checks", "m": {"checks": 1}}
+::orx:: {"phase": "evaluate", "step": 2, "of": 7, "unit": "checks", "m": {"checks": 2}}
+::orx:: {"phase": "evaluate", "step": 3, "of": 7, "unit": "checks", "m": {"checks": 3}}
+::orx:: {"phase": "evaluate", "step": 4, "of": 7, "unit": "checks", "m": {"checks": 4}}
+::orx:: {"phase": "evaluate", "step": 5, "of": 7, "unit": "checks", "m": {"checks": 5}}
+::orx:: {"phase": "evaluate", "step": 6, "of": 7, "unit": "checks", "m": {"checks": 6}}
+::orx:: {"phase": "evaluate", "step": 7, "of": 7, "unit": "checks", "m": {"checks": 7, "best_subspace": -6.304603494623656, "best_coarse": -0.5451735629830309, "best_raw": -0.19292523784022178, "first_free": 0, "violations": 0}}
+FINISH complete 10.44088339805603 5244.4912109375

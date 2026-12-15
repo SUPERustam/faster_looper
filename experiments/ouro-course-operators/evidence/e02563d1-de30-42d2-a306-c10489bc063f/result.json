@@ -1,0 +1,351 @@
+{
+  "cases": [
+    {
+      "name": "contiguous",
+      "witness_hits": 422,
+      "n": 496,
+      "real_violations": 0,
+      "raw": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.244140625
+      },
+      "subspace": {
+        "skip": {
+          "mean": 0.00014700940860215052,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.018229166666666664,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -6.788684475806452
+      },
+      "clustered": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.5556742350260416
+      },
+      "ball": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.196075439453125
+      },
+      "hindsight": {
+        "skip": {
+          "mean": 0.9936155913978494,
+          "median": 0.9947916666666666,
+          "p95": 0.99609375,
+          "maximum": 0.99609375,
+          "minimum": 0.96484375,
+          "n": 124
+        },
+        "net": 99.36155913978494
+      }
+    },
+    {
+      "name": "norm",
+      "witness_hits": 422,
+      "n": 496,
+      "real_violations": 0,
+      "raw": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.244140625
+      },
+      "subspace": {
+        "skip": {
+          "mean": 0.0001785114247311828,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.01953125,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -6.785534274193548
+      },
+      "clustered": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.5556742350260416
+      },
+      "ball": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.196075439453125
+      },
+      "hindsight": {
+        "skip": {
+          "mean": 0.9931640625,
+          "median": 0.9947916666666666,
+          "p95": 0.99609375,
+          "maximum": 0.99609375,
+          "minimum": 0.9622395833333333,
+          "n": 124
+        },
+        "net": 99.31640625
+      }
+    },
+    {
+      "name": "tail",
+      "witness_hits": 422,
+      "n": 496,
+      "real_violations": 0,
+      "raw": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.244140625
+      },
+      "subspace": {
+        "skip": {
+          "mean": 9.450604838709677e-05,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.01171875,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -6.793934811827958
+      },
+      "clustered": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.5556742350260416
+      },
+      "ball": {
+        "skip": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.196075439453125
+      },
+      "hindsight": {
+        "skip": {
+          "mean": 0.9931850638440859,
+          "median": 0.9947916666666666,
+          "p95": 0.99609375,
+          "maximum": 0.99609375,
+          "minimum": 0.9635416666666666,
+          "n": 124
+        },
+        "net": 99.3185063844086
+      }
+    },
+    {
+      "name": "projected_frequency",
+      "witness_hits": 422,
+      "n": 496,
+      "real_violations": 0,
+      "raw": {
+        "skip": {
+          "mean": 0.0001365087365591398,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0078125,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.23048975134408603
+      },
+      "subspace": {
+        "skip": {
+          "mean": 0.0042002688172043,
+          "median": 0.0,
+          "p95": 0.019140624999999984,
+          "maximum": 0.16015625,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -6.383358534946238
+      },
+      "clustered": {
+        "skip": {
+          "mean": 9.450604838709677e-05,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.005208333333333333,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.5462236301873319
+      },
+      "ball": {
+        "skip": {
+          "mean": 3.150201612903226e-05,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0013020833333333333,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.19292523784022178
+      },
+      "hindsight": {
+        "skip": {
+          "mean": 0.9940461189516129,
+          "median": 0.9947916666666666,
+          "p95": 0.9972005208333332,
+          "maximum": 0.9973958333333333,
+          "minimum": 0.96484375,
+          "n": 124
+        },
+        "net": 99.40461189516128
+      }
+    },
+    {
+      "name": "raw_frequency",
+      "witness_hits": 422,
+      "n": 496,
+      "real_violations": 0,
+      "raw": {
+        "skip": {
+          "mean": 0.00014700940860215052,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.010416666666666666,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.22943968413978497
+      },
+      "subspace": {
+        "skip": {
+          "mean": 0.0049878192204301066,
+          "median": 0.0,
+          "p95": 0.02415364583333331,
+          "maximum": 0.20442708333333331,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -6.304603494623656
+      },
+      "clustered": {
+        "skip": {
+          "mean": 0.00010500672043010753,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0078125,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.5451735629830309
+      },
+      "ball": {
+        "skip": {
+          "mean": 3.150201612903226e-05,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0026041666666666665,
+          "minimum": 0.0,
+          "n": 124
+        },
+        "net": -0.19292523784022178
+      },
+      "hindsight": {
+        "skip": {
+          "mean": 0.9941091229838709,
+          "median": 0.9947916666666666,
+          "p95": 0.99609375,
+          "maximum": 0.9973958333333333,
+          "minimum": 0.9661458333333333,
+          "n": 124
+        },
+        "net": 99.41091229838709
+      }
+    }
+  ],
+  "setup_ms": 206.97165393829346,
+  "b1_states": 120,
+  "b1_eligible": [],
+  "b1_tail": [
+    [
+      29,
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    [
+      30,
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      30,
+      [
+        2,
+        0
+      ]
+    ],
+    [
+      30,
+      [
+        2,
+        1
+      ]
+    ]
+  ],
+  "metrics": {
+    "best_subspace": -6.304603494623656,
+    "best_coarse": -0.5451735629830309,
+    "best_raw": -0.19292523784022178,
+    "first_free": 0,
+    "violations": 0
+  },
+  "caveat": "A real-arithmetic previous-argmax witness and idealized BF16 word traffic. No rounding guarantee. Minor witness reads, synchronizations, launch, packing, validation and retained score writes are omitted. Physical row permutations are granted for free. Prefix-end and mixed-shortlist variants are not credited."
+}

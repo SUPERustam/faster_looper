@@ -1,0 +1,20 @@
+# Ouro-1.4B · course methods for four-pass decoding
+
+## What counts as a win
+
+**Primary baseline.** Use the original pinned BF16 model with four passes, greedy decoding and the full final projection for both speed and quality. This is the initial pilot wrapper with no intervention. Use a separate untouched model for its timings so weight packing and graph preparation cannot affect it. Report the total saving relative to original Ouro, then identify the portion inherited from the optimized decoder. The first four validation deployments used the optimized implementation for selection. R2 added a direct pilot comparison before the held-out freeze.
+
+**Secondary control.** The optimized control is FusedHybrid at 0b11ab6, identical to the published Fused runtime. It uses FusedFrontier at batch one and Restoring at batch four. The [previous comparison](https://github.com/SUPERustam/faster_looper/tree/35ddf0c2c9120b33d0819335bf963551a5507aae5b9c9382906901d8eb0ef76f/experiments/ouro-depth) is a provenance check. Fused led the previous three-workload average. In that older table Hybrid had slightly larger point estimates against reusable on long and batched requests. We make no per-shape dominance claim over Hybrid from the present runs. Only matched comparisons on the same live host count here. Savings are positive when the candidate takes less time. Recomputing work on guesses, rejecting suffixes, remapping tokens and repairing KV all count.
+
+Use 32 greedy tokens at batch and context 1×512, 1×8192 and 4×512. Measure complete requests separately from synchronized split timings. Each pair uses the same prompt and interleaved order. Control hypothesis selection with WikiText-2 training articles for fitting, validation for screens, and no new evaluations on the test split until choices are frozen. Some earlier campaigns already evaluated this public corpus. Never count the same scored target once per repetition or method. A speed change confined to a multiplication, or a proposed bound that needs the true maximum, is diagnostic. Report the incumbent and nearest ablation separately. Full validation and test costs include device transfers on the critical path. Report model preparation, factor fitting, graph setup and GPU memory separately.
+
+## Course coverage
+
+Read all thirteen [lecture notebooks at f3d0074](https://github.com/G-Ryzhakov/NLA2026/tree/f3d007405743c90ece9bf6791bcd01d41f379190/lectures). The archive was checked against Git object IDs. Lectures 1–3 cover roundoff, norms and traffic. Lectures 4, 7 and 8 supply low-rank approximation, skeletons, QR, plane rotations and spectral methods. Lectures 5–6 and 9–12 motivate linear solves, conditioning, nonnormality, sparsity, Krylov iteration and preconditioning. Lecture 13 covers structured transforms and randomization. Streaming SVD, leverage scores, oblique projection and recycling are extensions. No positive-definite hypothesis is made about the recurrent network. A positive-definite normal matrix can justify a diagnostic solver only when there is already a useful least-squares problem.
+
+## Sources and storage
+
+* The experiment parent is the exact runtime on the Fused 1×512 confirmation branch. The report branch at 35ddf0c is the source for the historical ranking. The campaign uses its own local branches and immutable numbered directories.
+* Checkpoint revision 574fa66cb8bf5abdc979642d01cf2b79b16bfab1 and dataset b08601e04326c79dfdd32d625aee71d232d685c3. The checkpoint loader verifies code, tokenizer and weights. Only the pinned data hashes are accepted.
+* Persistent job data are under /opt/search-photo/rkhamatyarov/ouro-course-nla/jobs on JH. Code snapshots reside under /home/rkhamatyarov/ouro-course-nla. The summary and ledger reference complete run IDs.
+* The first pass of discovery included semantic and scholarly-index searches for exact maximum inner products, previous-query bounds, draft heads, looped KV compression, activation-aware factorization and streaming updates. The precedents are the closest matches checked, with distinctions called out by mechanism. Priority claims remain provisional.

@@ -1,0 +1,51 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "module": "rounding",
+  "damping": 0.03,
+  "layouts": [
+    [
+      64,
+      128,
+      4,
+      3
+    ],
+    [
+      128,
+      128,
+      4,
+      3
+    ],
+    [
+      64,
+      64,
+      4,
+      4
+    ],
+    [
+      32,
+      128,
+      2,
+      3
+    ],
+    [
+      128,
+      64,
+      4,
+      4
+    ]
+  ],
+  "units": 12,
+  "question": "Can triangular error feedback protect early draft rankings at the same INT8 bandwidth as nearest rounding?",
+  "control": "Static frequency removal in B5 loses rare rows. Compare dense BF16, rowwise nearest rounding, ordinary shared covariance and depth-sensitive margin covariance at equal bytes. Full verification unchanged.",
+  "falsify": "Require useful draft-only microsecond headroom and sufficiently few additional replays. Charge cache repair in any decoder test.",
+  "prior": [
+    "https://arxiv.org/abs/2307.13304",
+    "https://arxiv.org/abs/2609.30820",
+    "https://arxiv.org/abs/2612.16478"
+  ]
+}

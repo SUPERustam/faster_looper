@@ -1,0 +1,25 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "module": "equilibrate",
+  "layers": [
+    0,
+    5,
+    11,
+    17,
+    23
+  ],
+  "units": 7,
+  "question": "Does one-sided or two-sided power-of-two balancing materially reduce exact BF16 weight traffic beyond a global exponent window?",
+  "control": "Optimal global offset, optimal per-column offset, two-sided infinity scaling with sparse lossless exceptions. Global 12-bit format concept already has prior art.",
+  "falsify": "Require exact bit round trips and enough incremental matrix-byte savings to cover inverse scaling and exception metadata. Stop if under 0.1% versus the simple code without additional demonstrated leverage.",
+  "prior": [
+    "https://arxiv.org/abs/1609.06349",
+    "https://www.alphaxiv.org/abs/2610.nyoomfloat12",
+    "https://arxiv.org/abs/2612.21497"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "run": "16470bcd-dd73-4904-abcc-87b4d3739486",
+  "commit": "ef1bdec331a597737869d6f20fa299d0385a7c22579987762635877e0de9b68b",
+  "experiment": "third-pass-maps-under-live-cache-correction",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "live",
+    "builder": "third",
+    "names": [
+      "incumbent",
+      "full",
+      "isotropic",
+      "rivals"
+    ],
+    "floor": 0.1,
+    "ridge": 0.1,
+    "rank": 128,
+    "chunks": 16,
+    "scale": {
+      "full": 0.5,
+      "isotropic": 0.5,
+      "rivals": 0.5
+    },
+    "evaluation_source": {
+      "source": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+      "source_commit": "3c4abe8464366b748f10b79a44f8fc90b7fc9e1af2552c399e1ae9998769fd86"
+    },
+    "shapes": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "repeats": [
+      2,
+      2
+    ],
+    "audit_groups": 2,
+    "units": 78,
+    "isolate": true,
+    "question": "Does a pass-three correction improve live latency after charging all costs on independent validation articles?",
+    "control": "Fused, an untruncated ridge map, ordinary rank-128 regression and a two-sided gap metric. All maps use the same half step to isolate compression and weighting.",
+    "falsify": "Require paired improvements over the incumbent and each ingredient ablation, with no changed tokens or cache state."
+  },
+  "key": "bd2ca88a122210c5ffb537ec5dc4c17563bca2154d0aa1f73bb5aea0f65ba9ed",
+  "started": 1797345670.631028,
+  "status": "complete",
+  "gpu": {
+    "index": "0",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797345679.5051847,
+  "peak_mib": 10092.2236328125,
+  "result_sha": "6065e99ed23b38b9b236ce35a0dda1e013bc1e6752f462bb49551dbdedf6cf15",
+  "ended": 1797345930.8315117
+}

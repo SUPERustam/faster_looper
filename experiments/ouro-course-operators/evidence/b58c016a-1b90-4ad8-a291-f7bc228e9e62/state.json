@@ -1,0 +1,42 @@
+{
+  "run": "b58c016a-1b90-4ad8-a291-f7bc228e9e62",
+  "commit": "c6828fb8fe35e23ecabf38b9c65e3e4136009546f6dc4824aef0f0f2704b1424",
+  "experiment": "residual-svd-certificates-for-quantized-output-h",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "cert_int8",
+    "rank": 64,
+    "groups": 16,
+    "units": 6,
+    "question": "Can a projected INT8 error matrix tighten verified-token ambiguity enough to avoid full projection without changing a BF16 winner?",
+    "control": "Static rank-128 PCA and previous-pass bounds failed, so decompose only the error of a dense low-bit product. Compare ordinary and 16-block Cauchy at a fixed integer head and identical verifier.",
+    "falsify": "Require clean raw-ID checks. Stop if rescoring cannot cover even ideal coefficient cost or if a simpler bound dominates after hardware overhead. Vendor precision is a stated model.",
+    "prior": [
+      "https://doi.org/10.5281/zenodo.23147446",
+      "https://arxiv.org/abs/2612.20204"
+    ]
+  },
+  "key": "674fce7ab92f08ec50387d26396d8c8d513ec8493963d2e747b57b7936e68247",
+  "started": 1797346155.9084294,
+  "status": "complete",
+  "gpu": {
+    "index": "3",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797346165.938151,
+  "peak_mib": 6694.97021484375,
+  "result_sha": "b82470398b7d277c7cc6d993677f79d64dcd5e0a86c5b0f0a87e61964876b00d",
+  "ended": 1797346166.6563337
+}

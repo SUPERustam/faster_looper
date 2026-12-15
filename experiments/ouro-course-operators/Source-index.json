@@ -1,0 +1,673 @@
+{
+  "paths": {
+    "configs/B1.json": "f29a094f7797c553d0fd1098751712b76a1119c455f9246222c16989ef6fe149",
+    "configs/B10.json": "2352cca31c7c074ecadbe89d974a43d5b4d5ef712904703eddccd54bfc4731bb",
+    "configs/B11.json": "3e60e37e9377fa8d87701b597441a0b09dc0d5563a3bb8314ef0f5c12d64aa7d",
+    "configs/B12.json": "e8e8e3e580709cdb13befe54ab8806473c73f3ba5529a1b2b45cafa92182291a",
+    "configs/B13.json": "7bdc84725795ac9c327afa8ea546972a730f4b6d9200d952c2b5cdb4cf35c749",
+    "configs/B14.json": "f587e8d09c3de97bc3d7fb64ffa458692de4b0157c75fa0007d8e1e76f8e0d60",
+    "configs/B15.json": "b6f5940d2565b68af20819d7f07ff907aa0d6f7f53092933d66d7a52e37f96a3",
+    "configs/B16.json": "cfba2cc6c459c8f933b4a8dece360992ef3eed3279a4c880d839533755f47644",
+    "configs/B17.json": "d2a02d946de6d06eccb7a5fcc093ae7383b99a37d8b6e77fdf06fe405ac022d4",
+    "configs/B18.json": "3137343ff6683d3f7f7f1e2dae94a79e76db6ce4f35cec9b071323f9a301d6b2",
+    "configs/B19.json": "cbd34d179a9ec53f304a8ce0f02f1e57e370ab71f5555c8e48125c9418e33037",
+    "configs/B2.json": "1836c0f9119644eaf9014cdca1a065a4845111af58a4deef07baa6d4c616127c",
+    "configs/B20.json": "c5f2e10d21c71f06fd1a18110e739e325d474019d42359c864a77e80054ce444",
+    "configs/B3.json": "0a1170674645439c54b6c1fbea0cdc3d804c7dc47a15d34c31e69c9c39a4d9ca",
+    "configs/B4.json": "4f1a8745856553ee86f22739c46457b2b7279577a9264f01b008878fabb669be",
+    "configs/B5.json": "0090a8135d105c1f085f6a769d341147d24098af7cc37ea802abfee9ae50dc4b",
+    "configs/B6.json": "0f3c9381d42346bee091d4e39abbb9f0b7246d6cb999d61cefe65d4a6c21b752",
+    "configs/B7.json": "37f69ac77dcc1b98886ad5763edd2373de4927a6345f4c3a3c1535acaaeeb64c",
+    "configs/B8.json": "1214319db30be057cd4cc813280061f3ec937554b2600de1e79adcfd043f1b25",
+    "configs/B9.json": "81cda3d498f7914a7cbad27ef1fe45fab405f2124c45e9eac98ae46ae4305e80",
+    "configs/Q1.json": "389d4a66325f574e63a4d60a7a59e09e9aee31a54fefdde67ac78c0963f7ad68",
+    "configs/Q2.json": "11a2783af043fbc1a013b1c1304abc4d2e23b2b65f00d13edbe367cbe08dbd11",
+    "configs/Q3.json": "96aa1fb1c0e05aea6e126faaeefaf2bb0e9dcadf4b2275c2703838feddb3a3fd",
+    "configs/Q4.json": "3d2873b66c808639159a7ff5306f395195622bf652c53461574014b178e4639d",
+    "configs/R0.json": "7c31637668f5ee7b920bd0ca03b16a00db92298bb75d164469ae6e8de27ea0ae",
+    "configs/R1.json": "241bde9468d06e1bf263a789a5bcf108bc6003d524a0842806eee626447f4657",
+    "configs/R2.json": "ad92a065a78d805b2385f3df337582affcc220ba78bd08f7ab130be24c10fc88",
+    "configs/T1.json": "e0b8d018b4f32b90bd004b9d9e9989d71cda4264a3501b4875719971058f93d0",
+    "configs/T2.json": "9cb4f9da88b9e7bdce629224aad66e8ec6e83d47f48a71d6f523682bcc789fd2",
+    "src/campaign/cascade.py": "9131f4cfe96c214f5b8d8e8eaf31ab36e1d7bf73db7455ee58e4642beac8df19",
+    "src/campaign/duel.py": "524a7268b8ac100c45348441ba3ed6342ccc726c285da3b1e905e3faa34af07e",
+    "src/campaign/evidence.py": "9ce7f7d8ce707fc1f2c175e7045f176a30d6c8b62023bdca624abdb5d244f855",
+    "src/campaign/fast_ouro/__init__.py": "753bd653b7a2828ae5fdd458dd40e7d8d7c24e4f1abc5ff5fc6d2fd139fb60b7",
+    "src/campaign/fast_ouro/decode.py": "ee23f3f9b5e5bd0cc316948979d5091117de69e69512c829d003b0c1bfd68e2d",
+    "src/campaign/fast_ouro/kernels.py": "8f0794c45ba2a4741eefe09fad0337f883bfcb395a0bc70950422bb16faedae1",
+    "src/campaign/fast_ouro/model.py": "c0ca66870de7f5c8adf401e720483d6c0dc99c0a8fa8927333f98d732d5a3601",
+    "src/campaign/fast_ouro/norms.py": "3d910078dca50be3edafe854e8d2ff86f1821d0cb5cb6aabddfa784b89558baf",
+    "src/campaign/fast_ouro/ordered.cu": "b9fc210ae7ddef29f90d95a1beda2dbbadcda9712d7118868a377752bc212f0e",
+    "src/campaign/fresh.py": "6bfa98aa7cc044b497e40af1d8db3401e0cec653a4501e77fa3e04d96cd6192b",
+    "src/campaign/front_feedback.py": "25dec5fbaf4c0419428cd0067bbd573f8ef056300722d720dd01610f342fdedc",
+    "src/campaign/front_plan.py": "120f7697a77ce3d23da26eceef80cc6b2b578f0dea309736770a68f3198fcf1a",
+    "src/campaign/fused_guard.py": "69aac6faa91661818404bba4ef08a1dcddf407680834f79990f841ce7a6265d0",
+    "src/campaign/guard_layout.py": "e84de24c7842085c240cbe516949610e59bcfe24546381725bc2ab3ce4fcb407",
+    "src/campaign/ledger.py": "db2aedc829bc08c17cc13df71b3a5e15384d63540b3d1ec2777211c563d86fed",
+    "src/campaign/orx_run.py": "634e38e175cba241ef9c13bc6d0ef7227cf940bafc2a0ca05d2a11f1ace6fa5e",
+    "src/campaign/ouro_four.py": "a01cbd5afe62ad3b79fabe8bd97140f09d9a4d4b32db5a33388bfd47a9caa358",
+    "src/campaign/pairflow.py": "2128838d358ddfc498fc1cc9838c6c16ddc48bb1171a61e76758abf2e93d624f",
+    "src/campaign/partial_restore.py": "66677a69c4cd7c8a4b2caa19fa3be0193080c4730c74ba21556b10dae9f8850d",
+    "src/campaign/prefix_panel.py": "03ef99dabbdcfc045f36b344e658af83df9d270fc5a7e04f076b6fbb711edf03",
+    "src/campaign/quality.py": "b17aca0bf150e5b57c490304448e241d62ffb1ae26d0f8283bf27fbacee9ce61",
+    "src/campaign/run.sh": "b9792e43033716be1720b16c7811a8942d60035356d9509fefbc36fb331cc49d",
+    "src/campaign/service_schedule.py": "5c439b5c2dda6bd0a09896ce048ade192418b8b14e42b8d5f261854a7c72824c",
+    "src/campaign/sparse.py": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305",
+    "src/campaign/trial.py": "8de525251d59f21995bed61b5cef3dc22f4a2ee88eca4c21073db8bfc8d882fd",
+    "src/campaign/worker.py": "544693fbe77aa3a9fd2928c49617334ed773a71d76e98c9f9fb4d60bce132071",
+    "src/course_nla/Frozen.json": "3264384d6cb716e4cfe816c2adf4759cf916a16773c162b6b76cb09ed5f428cf",
+    "src/course_nla/calibration.py": "8f21f3d98f40d5094fd08f502ee609988c1bde4dee063cbeb50b84df5d50704a",
+    "src/course_nla/capture.py": "699c1ca59f962f1716e84e514fdb2ea5c286019b0d46fe9445385992fcec925a",
+    "src/course_nla/cert_int8.py": "525112c80f58bd9d19eba9a63725caf98a883904197b4715ec2e918c0083eb43",
+    "src/course_nla/cert_price.py": "80b0f5fe6cd3f04933788708d3e0faf0cf88fb99518c1c6a412762e381807764",
+    "src/course_nla/certificates.py": "caec469843aa49e48ea17241241f31ca207657b268f78ca2e6ba5728255c524f",
+    "src/course_nla/deim_down.py": "d77d1781e816dd22c352d7f053b55b1b7b3f0175aeb087c05558778ed4a7803c",
+    "src/course_nla/draft_front.py": "fd155005cb0aac2b990db7eb71d300218a2e87df466cfb20298467bde209fa38",
+    "src/course_nla/draft_pair.py": "ef3f185e49f69ba094bde7b2fe712f092ab4acf16705c009302fd57e8a430c5f",
+    "src/course_nla/equilibrate.py": "309f9ea70bc7a6d9d7f1ea560ddf838877d85fb0faaefa0383f088556dedb2fa",
+    "src/course_nla/fitted_prefix.py": "eaf772c2d635d3072752fa5555cb0699da0e8b1a1de20f1090a1f781a97f9b8e",
+    "src/course_nla/frozen.py": "964ec14ba425e2b240e892c67e01f14b499d9cab80cf85b22a77d1ea42ae5e00",
+    "src/course_nla/frozen_quality.py": "9fce11c5c9c984f0420f636063cce639a15387c907b20325b76d4d948d26c6d0",
+    "src/course_nla/frozen_time.py": "da75c85f49c0c95620cfdb67c4cef686e671963c6def7f7127592c68fb1472c1",
+    "src/course_nla/group_bound.py": "0a832007e458bac6634590a5e66711248c9dc8ffdaca638d772841a63b6ee50f",
+    "src/course_nla/int8_head.py": "9dd90dd12cf51c25f1f1876147147b3b80962cd04b190b678fe519707f6f7aa7",
+    "src/course_nla/interpolate.py": "0a37256ab76c581a72f9b2e9e63f7a84115f4f69daa02e324757ff8465df707b",
+    "src/course_nla/kernel_head.py": "2a4827eaa0e17b7438edbc032f2afc79780d9762a17987c00464401bd3e1c9d6",
+    "src/course_nla/kv_update.py": "83946f46f43108a837702ade52326802c20d3cea112d9078e7e9eea14a467af4",
+    "src/course_nla/leverage.py": "a823c1a6aea9d6c4ea8050870b543fbf756e011b4a957e80ccf79b16ecbc87b3",
+    "src/course_nla/live.py": "74747ba3512e0c3e00e8b6b2b27a1c41e6cbd7eb87040640778a9554ec2b5ce9",
+    "src/course_nla/original.py": "510ee180b3c3ca15deb952ecc6a41f4e9ddab7b21381205614491e971edff2ec",
+    "src/course_nla/orthogonal.py": "a1fc54beb3e4969dd543224303ac0e41de79c06e218e33b83b82736afdaf1f07",
+    "src/course_nla/packed.py": "b23217a459868c057c85402367361c9149361df9d3a9d2e50171b52951a90bd7",
+    "src/course_nla/panels.py": "9ee355a0b5ef67e9543d94e87bbdda0ceb59ecead47170c4b50774fa613f2613",
+    "src/course_nla/policy.py": "5b1ff0d5a61cd793c9c2977686e416581f860ead45eae15cd2106701ec01fe1c",
+    "src/course_nla/prefix_krylov.py": "5f495b3b2db9d510c59954ad0809bdd104336c6421b52cc49222e9a89fecfc33",
+    "src/course_nla/recheck.py": "42958d599a6d35fc8fa1ec4eca74f3e01190b93a1b1821850c40842243a7a9ab",
+    "src/course_nla/rival_map.py": "e5f4666ed2e964bcbc227f2a7407ec66d0e4c9c7d53cd2b9151f628f63d61337",
+    "src/course_nla/rounding.py": "5da4d2de8928e4ef7bb4432b90f07f8bc038504290906e87694fc053f9e83e44",
+    "src/course_nla/row_lists.py": "96fc55fa28aad45acc7d11a4b131ce628daecb84d3a3e3ff0e7ac8ee752e5cf3",
+    "src/course_nla/start.py": "3f83553c98107e1eef11bd4a4f431a387497cd28c8e476b245ae01e08c2c64ad",
+    "src/course_nla/stress_frozen.py": "be2bc8df2bcdeb41f1f7e47e8f6dc4fb23dac0191520ffd8088e771acd42c98d",
+    "src/course_nla/tail.py": "d6c9ee8cc33e8205a429756e715807129fd6278b1512031d58563e7044cb6993",
+    "src/course_nla/third.py": "7d4ef67c07285b30463e90f03623d349628863b40b09870095a504d1c55c842f",
+    "src/course_nla/tracebank.py": "461274c063c2bbba0e20a4aa5d451fb91f5ea7cd6bcda603e7faafd9e76282d2",
+    "src/data.py": "e2f2e1b224414f06c17860079e37422c1c5a1ff298173eaec2469557238d94b7",
+    "src/earlier/B16/course_nla/live.py": "f71f2ce26ebcef85f73ddc425a9273a2c26d7f182ea55fb1ac1fc3eb58ba2046",
+    "src/earlier/B5/course_nla/draft_front.py": "12efc80cc64c6d93932470335b835676e3b66adc27493b650e80c825e8bad79a",
+    "src/earlier/B5/course_nla/draft_pair.py": "9023d5d7f8ed164ef84f91623116defbd56e71f754349077cc07372029acd40d",
+    "src/earlier/B5/course_nla/live.py": "75104c50d1afb0aba3b71ca8c7e8687b23d37c162da0d0968b5aa4bb6834d818",
+    "src/earlier/B9/course_nla/orthogonal.py": "245323856be964ed59b51c8351a5a24dd6c049cc46172f46cefe81e1aa47713a",
+    "src/earlier/R1/course_nla/capture.py": "3422a5da5aa5de7b49f7a698fd4de3dd8a006fd9708e217487b9bba49df707d1",
+    "src/earlier/R1/course_nla/panels.py": "e27d7bb7b1ed1c705e88524210c9614745ded871b0dc5c7842616bb4f00c7622",
+    "src/ouro.py": "78a83fd49387d48769016bedcc925bc09e2bc179bb36d804305e5ec23bcae233",
+    "src/projection.py": "e050b33543d6d507802b8296496a4442cc5a39381fba86f698c50be0cf9f07e3"
+  },
+  "common": [
+    "campaign/cascade.py",
+    "campaign/duel.py",
+    "campaign/evidence.py",
+    "campaign/fast_ouro/__init__.py",
+    "campaign/fast_ouro/decode.py",
+    "campaign/fast_ouro/kernels.py",
+    "campaign/fast_ouro/model.py",
+    "campaign/fast_ouro/norms.py",
+    "campaign/fast_ouro/ordered.cu",
+    "campaign/fresh.py",
+    "campaign/front_feedback.py",
+    "campaign/front_plan.py",
+    "campaign/fused_guard.py",
+    "campaign/guard_layout.py",
+    "campaign/ledger.py",
+    "campaign/orx_run.py",
+    "campaign/ouro_four.py",
+    "campaign/pairflow.py",
+    "campaign/partial_restore.py",
+    "campaign/prefix_panel.py",
+    "campaign/quality.py",
+    "campaign/run.sh",
+    "campaign/service_schedule.py",
+    "campaign/sparse.py",
+    "campaign/trial.py",
+    "campaign/worker.py",
+    "data.py",
+    "ouro.py",
+    "projection.py"
+  ],
+  "snapshots": {
+    "R0": {
+      "commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+      "plan": "configs/R0.json",
+      "course_files": [
+        "capture.py",
+        "panels.py",
+        "start.py"
+      ],
+      "overrides": {}
+    },
+    "B1": {
+      "commit": "2dfbb7b4a4b32a1f367060112c3f57fd9accc7bb7f45c921503e2b83b1b25a52",
+      "plan": "configs/B1.json",
+      "course_files": [
+        "capture.py",
+        "certificates.py",
+        "panels.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B2": {
+      "commit": "3dacd079928210af9df3404e606f99e7600f24d4f434530013d45782778b2d6d",
+      "plan": "configs/B2.json",
+      "course_files": [
+        "capture.py",
+        "leverage.py",
+        "panels.py",
+        "policy.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B3": {
+      "commit": "762af1acbe34fa4e446674efb492318f369523dbb3531f2c25989886ea5b7e45",
+      "plan": "configs/B3.json",
+      "course_files": [
+        "capture.py",
+        "deim_down.py",
+        "panels.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B4": {
+      "commit": "166a23edc286b986a66c90eb3d5d4afe5f862dddc37f97a34f3e1372674b4c68",
+      "plan": "configs/B4.json",
+      "course_files": [
+        "capture.py",
+        "kv_update.py",
+        "panels.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B5": {
+      "commit": "cb7d6e796172c124d201cb55ceeb57559693b96a1bb3a5825cc88cc70c4eb363",
+      "plan": "configs/B5.json",
+      "course_files": [
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "leverage.py",
+        "live.py",
+        "panels.py",
+        "policy.py",
+        "row_lists.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/draft_front.py": "src/earlier/B5/course_nla/draft_front.py",
+        "course_nla/draft_pair.py": "src/earlier/B5/course_nla/draft_pair.py",
+        "course_nla/live.py": "src/earlier/B5/course_nla/live.py"
+      }
+    },
+    "B6": {
+      "commit": "db1adbc3b6b8ec31ae183d3087a6c9a1ee4b62032c51239db2dafcc496d43ff3",
+      "plan": "configs/B6.json",
+      "course_files": [
+        "capture.py",
+        "certificates.py",
+        "group_bound.py",
+        "panels.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B7": {
+      "commit": "9d11c6647ac62465d644eb55b3000bee7f1cb7135f6ae116274e07935d69832d",
+      "plan": "configs/B7.json",
+      "course_files": [
+        "calibration.py",
+        "capture.py",
+        "panels.py",
+        "policy.py",
+        "rival_map.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B8": {
+      "commit": "f83350caf766c03542dfd2aad2f75400d7fe1d3143ca8af10ee953dfea072585",
+      "plan": "configs/B8.json",
+      "course_files": [
+        "capture.py",
+        "panels.py",
+        "policy.py",
+        "prefix_krylov.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B9": {
+      "commit": "762994ca5a21b7ed6d93ca466d3914793af834532a27dda1f22e6f831fee04d5",
+      "plan": "configs/B9.json",
+      "course_files": [
+        "capture.py",
+        "orthogonal.py",
+        "panels.py",
+        "policy.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/orthogonal.py": "src/earlier/B9/course_nla/orthogonal.py"
+      }
+    },
+    "R1": {
+      "commit": "3c4abe8464366b748f10b79a44f8fc90b7fc9e1af2552c399e1ae9998769fd86",
+      "plan": "configs/R1.json",
+      "course_files": [
+        "capture.py",
+        "panels.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/capture.py": "src/earlier/R1/course_nla/capture.py",
+        "course_nla/panels.py": "src/earlier/R1/course_nla/panels.py"
+      }
+    },
+    "B10": {
+      "commit": "ef1bdec331a597737869d6f20fa299d0385a7c22579987762635877e0de9b68b",
+      "plan": "configs/B10.json",
+      "course_files": [
+        "calibration.py",
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "live.py",
+        "panels.py",
+        "policy.py",
+        "rival_map.py",
+        "start.py",
+        "third.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/draft_front.py": "src/earlier/B5/course_nla/draft_front.py",
+        "course_nla/draft_pair.py": "src/earlier/B5/course_nla/draft_pair.py"
+      }
+    },
+    "B11": {
+      "commit": "239d3684c72b2d4fb1620ad1bce16be8f030ad4194873283dc793c0eed0be9ee",
+      "plan": "configs/B11.json",
+      "course_files": [
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "leverage.py",
+        "live.py",
+        "panels.py",
+        "policy.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/draft_front.py": "src/earlier/B5/course_nla/draft_front.py",
+        "course_nla/draft_pair.py": "src/earlier/B5/course_nla/draft_pair.py",
+        "course_nla/live.py": "src/earlier/B5/course_nla/live.py"
+      }
+    },
+    "B12": {
+      "commit": "46d7936831cb71aa133ca0e8319d405f6cc7c466f5b0474eaabbc8bae917ed74",
+      "plan": "configs/B12.json",
+      "course_files": [
+        "capture.py",
+        "equilibrate.py",
+        "panels.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B13": {
+      "commit": "95a3669b9cf9d7b36541a62a21bcf89af0fed5bf0c23f45650b8f39fb7a0d9ef",
+      "plan": "configs/B13.json",
+      "course_files": [
+        "capture.py",
+        "orthogonal.py",
+        "panels.py",
+        "policy.py",
+        "prefix_krylov.py",
+        "recheck.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B14": {
+      "commit": "c6828fb8fe35e23ecabf38b9c65e3e4136009546f6dc4824aef0f0f2704b1424",
+      "plan": "configs/B14.json",
+      "course_files": [
+        "capture.py",
+        "cert_int8.py",
+        "certificates.py",
+        "panels.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B15": {
+      "commit": "3fe8234015299eb6ba44fc21bedb12456621fbd32a7b98a31feba9d5636c9382",
+      "plan": "configs/B15.json",
+      "course_files": [
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "int8_head.py",
+        "leverage.py",
+        "live.py",
+        "panels.py",
+        "policy.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/draft_front.py": "src/earlier/B5/course_nla/draft_front.py",
+        "course_nla/draft_pair.py": "src/earlier/B5/course_nla/draft_pair.py"
+      }
+    },
+    "B16": {
+      "commit": "deba2e62ff47edf97b3b02fd7a7fdc330c9fa96dc84aac2dc651ab2f6252950c",
+      "plan": "configs/B16.json",
+      "course_files": [
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "fitted_prefix.py",
+        "kernel_head.py",
+        "live.py",
+        "orthogonal.py",
+        "panels.py",
+        "policy.py",
+        "prefix_krylov.py",
+        "recheck.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/live.py": "src/earlier/B16/course_nla/live.py"
+      }
+    },
+    "B17": {
+      "commit": "51f12c880e9cef4d0a23440cb5c7e8c8231412190c2ad2438416ea7103da222b",
+      "plan": "configs/B17.json",
+      "course_files": [
+        "capture.py",
+        "equilibrate.py",
+        "packed.py",
+        "panels.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B18": {
+      "commit": "4e053a0c9adf1d75cac95a81f463d4847e0620801bd36e04cbe30f1d2355b4e6",
+      "plan": "configs/B18.json",
+      "course_files": [
+        "capture.py",
+        "cert_int8.py",
+        "cert_price.py",
+        "certificates.py",
+        "panels.py",
+        "policy.py",
+        "rounding.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "B19": {
+      "commit": "a8fdea030754716da02d7bd43cad6820ee1b5d1fc2d35e67b9e06f9d35865f7f",
+      "plan": "configs/B19.json",
+      "course_files": [
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "interpolate.py",
+        "leverage.py",
+        "live.py",
+        "panels.py",
+        "policy.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/draft_front.py": "src/earlier/B5/course_nla/draft_front.py",
+        "course_nla/draft_pair.py": "src/earlier/B5/course_nla/draft_pair.py",
+        "course_nla/live.py": "src/earlier/B5/course_nla/live.py"
+      }
+    },
+    "B20": {
+      "commit": "e9aa0b41c361b36ad9cbda13aab1a94912f8fc0f690b9adf6777ec719b132e60",
+      "plan": "configs/B20.json",
+      "course_files": [
+        "capture.py",
+        "kv_update.py",
+        "panels.py",
+        "start.py",
+        "tail.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "R2": {
+      "commit": "1652d8a8dd43e8f267db34299b0039fdfe7517c86340533c55f42b3987a2134f",
+      "plan": "configs/R2.json",
+      "course_files": [
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "int8_head.py",
+        "leverage.py",
+        "live.py",
+        "original.py",
+        "panels.py",
+        "policy.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "tracebank.py"
+      ],
+      "overrides": {
+        "course_nla/draft_front.py": "src/earlier/B5/course_nla/draft_front.py",
+        "course_nla/draft_pair.py": "src/earlier/B5/course_nla/draft_pair.py"
+      }
+    },
+    "Q1": {
+      "commit": "e323147ea784228dff02ffe62ec24329ac98e2d544d6d94cd18a697dd4111773",
+      "plan": "configs/Q1.json",
+      "course_files": [
+        "Frozen.json",
+        "calibration.py",
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "fitted_prefix.py",
+        "frozen.py",
+        "frozen_quality.py",
+        "int8_head.py",
+        "kernel_head.py",
+        "leverage.py",
+        "live.py",
+        "original.py",
+        "panels.py",
+        "policy.py",
+        "rival_map.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "third.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "Q2": {
+      "commit": "086087f18f5bdc032707199bc0d276a7805542f829804b6782646a9ec042bae8",
+      "plan": "configs/Q2.json",
+      "course_files": [
+        "Frozen.json",
+        "calibration.py",
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "fitted_prefix.py",
+        "frozen.py",
+        "frozen_quality.py",
+        "int8_head.py",
+        "kernel_head.py",
+        "leverage.py",
+        "live.py",
+        "original.py",
+        "panels.py",
+        "policy.py",
+        "rival_map.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "third.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "Q3": {
+      "commit": "c0d2a8179f2e14db2a19e657331886c2ebb835003c594e11e4ccb3eb64d1e7fa",
+      "plan": "configs/Q3.json",
+      "course_files": [
+        "Frozen.json",
+        "calibration.py",
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "fitted_prefix.py",
+        "frozen.py",
+        "frozen_quality.py",
+        "int8_head.py",
+        "kernel_head.py",
+        "leverage.py",
+        "live.py",
+        "original.py",
+        "panels.py",
+        "policy.py",
+        "rival_map.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "third.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "Q4": {
+      "commit": "96e56918c32b6ff61f3be02826bf5fcaf8254e3bab46142b6ccb10ecc29fbe03",
+      "plan": "configs/Q4.json",
+      "course_files": [
+        "Frozen.json",
+        "calibration.py",
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "fitted_prefix.py",
+        "frozen.py",
+        "frozen_quality.py",
+        "int8_head.py",
+        "kernel_head.py",
+        "leverage.py",
+        "live.py",
+        "original.py",
+        "panels.py",
+        "policy.py",
+        "rival_map.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "stress_frozen.py",
+        "third.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "T1": {
+      "commit": "39de48ced92df9cd2c961e2bb3da4250db079d802dd7789c4ca8dc296e55a94c",
+      "plan": "configs/T1.json",
+      "course_files": [
+        "Frozen.json",
+        "calibration.py",
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "fitted_prefix.py",
+        "frozen.py",
+        "frozen_quality.py",
+        "frozen_time.py",
+        "int8_head.py",
+        "kernel_head.py",
+        "leverage.py",
+        "live.py",
+        "original.py",
+        "panels.py",
+        "policy.py",
+        "rival_map.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "third.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    },
+    "T2": {
+      "commit": "f1b9d55053979d179e0de8c6cf766537d578a6ab3fc63573e7d50dcb32573977",
+      "plan": "configs/T2.json",
+      "course_files": [
+        "Frozen.json",
+        "calibration.py",
+        "capture.py",
+        "draft_front.py",
+        "draft_pair.py",
+        "fitted_prefix.py",
+        "frozen.py",
+        "frozen_quality.py",
+        "frozen_time.py",
+        "int8_head.py",
+        "kernel_head.py",
+        "leverage.py",
+        "live.py",
+        "original.py",
+        "panels.py",
+        "policy.py",
+        "rival_map.py",
+        "rounding.py",
+        "row_lists.py",
+        "start.py",
+        "third.py",
+        "tracebank.py"
+      ],
+      "overrides": {}
+    }
+  }
+}

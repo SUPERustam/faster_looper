@@ -1,0 +1,46 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "module": "interpolate",
+  "evaluation_source": {
+    "source": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+    "source_commit": "3c4abe8464366b748f10b79a44f8fc90b7fc9e1af2552c399e1ae9998769fd86"
+  },
+  "rank": 64,
+  "basis": 48,
+  "layouts": [
+    [
+      32,
+      2,
+      3
+    ],
+    [
+      64,
+      4,
+      3
+    ],
+    [
+      128,
+      4,
+      4
+    ],
+    [
+      32,
+      4,
+      4
+    ]
+  ],
+  "units": 9,
+  "question": "Can selected columns of the early activation stand in for all INT4 rounding errors at tolerable cost?",
+  "control": "Direct residual on the same 64 QR or high-energy columns. Compare uncorrected 4-bit, INT8 projection, and a PCA correction.",
+  "falsify": "Drop if no fewer simulated corrections than ablations or INT8 is already cheaper after accounting for error.",
+  "prior": [
+    "https://doi.org/10.1137/15M1019271",
+    "https://ojs.aaai.org/index.php/AAAI/article/view/29237",
+    "https://arxiv.org/abs/2610.08164"
+  ]
+}

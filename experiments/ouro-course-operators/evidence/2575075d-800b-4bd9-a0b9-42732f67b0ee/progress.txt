@@ -1,0 +1,104 @@
+::orx:: {"phase": "setup", "step": 0, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 1, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 2, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 3, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 4, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 0, "of": 97, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 1, "of": 97, "unit": "checks", "m": {"checks": 1}}
+::orx:: {"phase": "evaluate", "step": 2, "of": 97, "unit": "checks", "m": {"checks": 2}}
+::orx:: {"phase": "evaluate", "step": 3, "of": 97, "unit": "checks", "m": {"checks": 3}}
+::orx:: {"phase": "evaluate", "step": 4, "of": 97, "unit": "checks", "m": {"checks": 4}}
+::orx:: {"phase": "evaluate", "step": 5, "of": 97, "unit": "checks", "m": {"checks": 5}}
+::orx:: {"phase": "evaluate", "step": 6, "of": 97, "unit": "checks", "m": {"checks": 6}}
+::orx:: {"phase": "evaluate", "step": 7, "of": 97, "unit": "checks", "m": {"checks": 7}}
+::orx:: {"phase": "evaluate", "step": 8, "of": 97, "unit": "checks", "m": {"checks": 8, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 9, "of": 97, "unit": "checks", "m": {"checks": 9, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 10, "of": 97, "unit": "checks", "m": {"checks": 10, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 11, "of": 97, "unit": "checks", "m": {"checks": 11, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 12, "of": 97, "unit": "checks", "m": {"checks": 12, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 13, "of": 97, "unit": "checks", "m": {"checks": 13, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 14, "of": 97, "unit": "checks", "m": {"checks": 14, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 15, "of": 97, "unit": "checks", "m": {"checks": 15, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 16, "of": 97, "unit": "checks", "m": {"checks": 16, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 17, "of": 97, "unit": "checks", "m": {"checks": 17, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 18, "of": 97, "unit": "checks", "m": {"checks": 18, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 19, "of": 97, "unit": "checks", "m": {"checks": 19, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 20, "of": 97, "unit": "checks", "m": {"checks": 20, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 21, "of": 97, "unit": "checks", "m": {"checks": 21, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 22, "of": 97, "unit": "checks", "m": {"checks": 22, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 23, "of": 97, "unit": "checks", "m": {"checks": 23, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 24, "of": 97, "unit": "checks", "m": {"checks": 24, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 25, "of": 97, "unit": "checks", "m": {"checks": 25, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 26, "of": 97, "unit": "checks", "m": {"checks": 26, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 27, "of": 97, "unit": "checks", "m": {"checks": 27, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 28, "of": 97, "unit": "checks", "m": {"checks": 28, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 29, "of": 97, "unit": "checks", "m": {"checks": 29, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 30, "of": 97, "unit": "checks", "m": {"checks": 30, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 31, "of": 97, "unit": "checks", "m": {"checks": 31, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 32, "of": 97, "unit": "checks", "m": {"checks": 32, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 33, "of": 97, "unit": "checks", "m": {"checks": 33, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 34, "of": 97, "unit": "checks", "m": {"checks": 34, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 35, "of": 97, "unit": "checks", "m": {"checks": 35, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 36, "of": 97, "unit": "checks", "m": {"checks": 36, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 37, "of": 97, "unit": "checks", "m": {"checks": 37, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 38, "of": 97, "unit": "checks", "m": {"checks": 38, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 39, "of": 97, "unit": "checks", "m": {"checks": 39, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 40, "of": 97, "unit": "checks", "m": {"checks": 40, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 41, "of": 97, "unit": "checks", "m": {"checks": 41, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 42, "of": 97, "unit": "checks", "m": {"checks": 42, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 43, "of": 97, "unit": "checks", "m": {"checks": 43, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 44, "of": 97, "unit": "checks", "m": {"checks": 44, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 45, "of": 97, "unit": "checks", "m": {"checks": 45, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 46, "of": 97, "unit": "checks", "m": {"checks": 46, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 47, "of": 97, "unit": "checks", "m": {"checks": 47, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 48, "of": 97, "unit": "checks", "m": {"checks": 48, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 49, "of": 97, "unit": "checks", "m": {"checks": 49, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 50, "of": 97, "unit": "checks", "m": {"checks": 50}}
+::orx:: {"phase": "evaluate", "step": 51, "of": 97, "unit": "checks", "m": {"checks": 51}}
+::orx:: {"phase": "evaluate", "step": 52, "of": 97, "unit": "checks", "m": {"checks": 52}}
+::orx:: {"phase": "evaluate", "step": 53, "of": 97, "unit": "checks", "m": {"checks": 53}}
+::orx:: {"phase": "evaluate", "step": 54, "of": 97, "unit": "checks", "m": {"checks": 54}}
+::orx:: {"phase": "evaluate", "step": 55, "of": 97, "unit": "checks", "m": {"checks": 55, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 56, "of": 97, "unit": "checks", "m": {"checks": 56, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 57, "of": 97, "unit": "checks", "m": {"checks": 57, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 58, "of": 97, "unit": "checks", "m": {"checks": 58, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 59, "of": 97, "unit": "checks", "m": {"checks": 59, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 60, "of": 97, "unit": "checks", "m": {"checks": 60, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 61, "of": 97, "unit": "checks", "m": {"checks": 61, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 62, "of": 97, "unit": "checks", "m": {"checks": 62, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 63, "of": 97, "unit": "checks", "m": {"checks": 63, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 64, "of": 97, "unit": "checks", "m": {"checks": 64, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 65, "of": 97, "unit": "checks", "m": {"checks": 65, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 66, "of": 97, "unit": "checks", "m": {"checks": 66, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 67, "of": 97, "unit": "checks", "m": {"checks": 67, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 68, "of": 97, "unit": "checks", "m": {"checks": 68, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 69, "of": 97, "unit": "checks", "m": {"checks": 69, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 70, "of": 97, "unit": "checks", "m": {"checks": 70, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 71, "of": 97, "unit": "checks", "m": {"checks": 71, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 72, "of": 97, "unit": "checks", "m": {"checks": 72, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 73, "of": 97, "unit": "checks", "m": {"checks": 73, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 74, "of": 97, "unit": "checks", "m": {"checks": 74, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 75, "of": 97, "unit": "checks", "m": {"checks": 75, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 76, "of": 97, "unit": "checks", "m": {"checks": 76, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 77, "of": 97, "unit": "checks", "m": {"checks": 77, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 78, "of": 97, "unit": "checks", "m": {"checks": 78, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 79, "of": 97, "unit": "checks", "m": {"checks": 79, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 80, "of": 97, "unit": "checks", "m": {"checks": 80, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 81, "of": 97, "unit": "checks", "m": {"checks": 81, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 82, "of": 97, "unit": "checks", "m": {"checks": 82, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 83, "of": 97, "unit": "checks", "m": {"checks": 83, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 84, "of": 97, "unit": "checks", "m": {"checks": 84, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 85, "of": 97, "unit": "checks", "m": {"checks": 85, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 86, "of": 97, "unit": "checks", "m": {"checks": 86, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 87, "of": 97, "unit": "checks", "m": {"checks": 87, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 88, "of": 97, "unit": "checks", "m": {"checks": 88, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 89, "of": 97, "unit": "checks", "m": {"checks": 89, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 90, "of": 97, "unit": "checks", "m": {"checks": 90, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 91, "of": 97, "unit": "checks", "m": {"checks": 91, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 92, "of": 97, "unit": "checks", "m": {"checks": 92, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 93, "of": 97, "unit": "checks", "m": {"checks": 93, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 94, "of": 97, "unit": "checks", "m": {"checks": 94, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 95, "of": 97, "unit": "checks", "m": {"checks": 95, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 96, "of": 97, "unit": "checks", "m": {"checks": 96, "disagreements": 0}}
+::orx:: {"phase": "evaluate", "step": 97, "of": 97, "unit": "checks", "m": {"checks": 97, "positions": 672, "disagreements": 0, "perplexity": 8.059970322585768, "accuracy": 0.5714285714285714, "max_delta": 0.0, "fallbacks": 0}}
+FINISH complete 417.797043800354 49434.60498046875

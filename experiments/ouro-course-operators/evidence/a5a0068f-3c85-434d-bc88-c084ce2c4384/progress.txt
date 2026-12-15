@@ -1,0 +1,13 @@
+::orx:: {"phase": "setup", "step": 0, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 1, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 2, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 3, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 4, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 0, "of": 6, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 1, "of": 6, "unit": "checks", "m": {"checks": 1}}
+::orx:: {"phase": "evaluate", "step": 2, "of": 6, "unit": "checks", "m": {"checks": 2}}
+::orx:: {"phase": "evaluate", "step": 3, "of": 6, "unit": "checks", "m": {"checks": 3}}
+::orx:: {"phase": "evaluate", "step": 4, "of": 6, "unit": "checks", "m": {"checks": 4}}
+::orx:: {"phase": "evaluate", "step": 5, "of": 6, "unit": "checks", "m": {"checks": 5}}
+::orx:: {"phase": "evaluate", "step": 6, "of": 6, "unit": "checks", "m": {"checks": 6, "min_bound": 30.359857572711554, "min_rank": 561, "n_per_layer": 576, "pivot_exact": 0, "avg_changed": 99.7576113100405}}
+FINISH complete 13.096473693847656 3285.236328125

@@ -1,0 +1,439 @@
+{
+  "traceexp": {
+    "exp": "c03842e8-8376-4f74-8817-73d0364b6099",
+    "run": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "branch": "orx/course-nla-four-pass-operator-traces",
+    "record": [
+      "R0",
+      "Trace original four-pass operator states",
+      "Pinned pilot and 0b11ab6 native / Fused",
+      "72 requests, 1792 train and 1280 validation predictions",
+      "Accept reference. Only validation passed through Fused.",
+      null,
+      "reference"
+    ],
+    "parents": {}
+  },
+  "cert1": {
+    "exp": "430731f4-1501-463e-bb5c-b593fd8a94f0",
+    "run": "ef53c741-8dad-4ab4-9780-6b0c2da3525c",
+    "branch": "orx/prior-score-subspace-certificates",
+    "record": [
+      "B1",
+      "Previous-score bound with randomized residual SVD",
+      "347c8581 static vocabulary PCA",
+      "1280 validation positions x two adjacent transitions",
+      "Reject. Even granting the maximum leaves negative traffic savings."
+    ],
+    "parents": {}
+  },
+  "draft1": {
+    "exp": "59c90261-9e4f-445c-b55b-7d8ee2bd8b31",
+    "run": "670d9775-96c9-4233-b41b-53dbf3798f25",
+    "branch": "orx/draft-vocabulary-from-spectral-leverage",
+    "record": [
+      "B2",
+      "Right singular vector leverage of early distributions",
+      "d060a63d fixed half vocabulary",
+      "1280 positions, 28 request groups",
+      "Validate against frequency and mass with actual replays."
+    ],
+    "parents": {}
+  },
+  "ff1": {
+    "exp": "178e5b0c-5516-45de-a411-30c89db9cc2c",
+    "run": "a5a0068f-3c85-434d-bc88-c084ce2c4384",
+    "branch": "orx/mlp-down-projection-update-by-pivoted-qr",
+    "record": [
+      "B3",
+      "Post-gate DEIM with pivoted QR",
+      "Pilot anchored input MLP projection",
+      "576 updates per sampled layer",
+      "Drop the exact reconstruction. Even the oracle rank tail is too large."
+    ],
+    "parents": {}
+  },
+  "kv1": {
+    "exp": "91a43b56-e254-43f5-b807-3ed7394ced46",
+    "run": "ccf5d10d-49af-4977-8e6b-d09d6ef750f4",
+    "branch": "orx/streaming-low-rank-innovations-in-long-kv",
+    "record": [
+      "B4",
+      "Incremental right SVD of joint key and value innovations",
+      "ea6f24c6 interpolation of KV rows",
+      "3456 query vectors, 3 prompts, 3 layers, 4 heads",
+      "Drop exact path after changed rounded attention vectors."
+    ],
+    "parents": {}
+  },
+  "listlive": {
+    "exp": "09106815-4634-490c-801d-dc7cf2326078",
+    "run": "f79196e8-f2fd-4ff9-b784-1ac40299c122",
+    "branch": "orx/live-matched-draft-support-controls",
+    "record": [
+      "B5",
+      "Live leverage-ranked draft head",
+      "B2",
+      "28 groups, 1280 greedy outputs, 56 paired blocks",
+      "Reject leverage. Frequency is a useful elementary comparator.",
+      "draft1",
+      "live"
+    ],
+    "parents": {
+      "frequency": "incumbent",
+      "mass": "incumbent",
+      "leverage": "mass"
+    }
+  },
+  "cert2": {
+    "exp": "7d730fd9-7509-4b6a-8d9b-4f294f431b5f",
+    "run": "e02563d1-de30-42d2-a306-c10489bc063f",
+    "branch": "orx/cohort-bounds-with-a-live-score-witness",
+    "record": [
+      "B6",
+      "Centroid and subspace bounds with a causal witness",
+      "B1 and 347c8581",
+      "All reachable singleton draft states and grouped batch-four readouts",
+      "Reject shared pruning. First-loop rows prevent simultaneous savings."
+    ],
+    "parents": {}
+  },
+  "rrr": {
+    "exp": "b8757a3c-735c-45ad-848f-7d2b625dd3ec",
+    "run": "78fc7fd1-a229-4404-864a-8d8d9b261478",
+    "branch": "orx/rival-weighted-two-sided-draft-correction",
+    "record": [
+      "B7",
+      "Two-sided reduced-rank ridge correction",
+      "6be1d718 reduced-rank fits, 11b78c80 regression draft, 981aabdb missing-pass forecast",
+      "1280 predictions, 28 groups",
+      "Drop shared weights. Advance the third-only mapping."
+    ],
+    "parents": {}
+  },
+  "prefixcg": {
+    "exp": "9d313e60-a3bd-44e2-b515-25ec0ba7465c",
+    "run": "f64c90d0-f8b7-46e8-bcdc-ad03f841991e",
+    "branch": "orx/prefix-ridge-with-recycled-block-krylov-directio",
+    "record": [
+      "B8",
+      "Recycled PCG with Nyström prefix kernel preconditioning",
+      "ae4154a3 sliding Gram predictor",
+      "28 groups and 64 landmarks per prefix row",
+      "Recheck direct and preconditioned regression. Lower residual alone is insufficient."
+    ],
+    "parents": {}
+  },
+  "qrstream": {
+    "exp": "3978f936-33d6-40e7-90a9-474c77621eec",
+    "run": "5f12043d-8844-4f95-b26d-3dc9ea9f8ae6",
+    "branch": "orx/causal-qr-innovations-on-token-embeddings",
+    "record": [
+      "B9",
+      "Givens rotations on a causal regression",
+      "bceb3fd4 sliding hidden features",
+      "28 groups, 1280 generated positions",
+      "Recheck the batch-four exception only."
+    ],
+    "parents": {}
+  },
+  "valid2": {
+    "exp": "3d9f7cf9-b1fd-426e-a970-5d011cdad4ee",
+    "run": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+    "branch": "orx/disjoint-confirmation-traces-for-third-pass-corr",
+    "record": [
+      "R1",
+      "Disjoint validation trajectories",
+      "R0",
+      "54 groups, 4800 greedy outputs",
+      "Accept as a second selection panel. Preserve the test split.",
+      null,
+      "reference"
+    ],
+    "parents": {}
+  },
+  "rrrlive": {
+    "exp": "76342bee-ca90-4e75-9a76-c4269fe17561",
+    "run": "16470bcd-dd73-4904-abcc-87b4d3739486",
+    "branch": "orx/third-pass-maps-under-live-cache-correction",
+    "record": [
+      "B10",
+      "Third-depth ridge versus rank-128 SVD",
+      "B7",
+      "54 groups, 4800 greedy outputs, 216 paired blocks",
+      "Initial batch-four improvement over full ridge. Weak versus Fused. Confirm independently.",
+      "rrr",
+      "live"
+    ],
+    "parents": {
+      "full": "incumbent",
+      "isotropic": "full",
+      "rivals": "isotropic"
+    }
+  },
+  "ldl": {
+    "exp": "8249f6ae-dc8f-4167-b0bd-63f85829d808",
+    "run": "ff9b463f-d17c-4857-8194-77df7f2b38b4",
+    "branch": "orx/draft-weight-rounding-with-depth-aware-ldl-feedb",
+    "record": [
+      "B11",
+      "Damped LDL error feedback in early weight quantization",
+      "B2 and B5 omit vocabulary rows",
+      "5376 calibration vectors, 1280 validation positions",
+      "Advance full support INT8 including plain rounding."
+    ],
+    "parents": {}
+  },
+  "expeq": {
+    "exp": "6cd4a2f2-00d4-472d-88ac-53cdbd6c903d",
+    "run": "2410d15c-4ceb-4b23-ad67-7c50ddef32b5",
+    "branch": "orx/dyadic-equilibration-to-pack-exact-recurrent-wei",
+    "record": [
+      "B12",
+      "Dyadic column or two-sided equilibration",
+      "377180a5 exact activation representation",
+      "256901120 sampled BF16 weights and all 65536 patterns",
+      "Time decoding separately from storage. Column improvement just clears threshold."
+    ],
+    "parents": {}
+  },
+  "prefixvalid": {
+    "exp": "f33aeda2-d014-423f-b7a4-8b2d35e2d4e9",
+    "run": "826ac669-dda0-4955-b01a-96b7b6d144f5",
+    "branch": "orx/independent-prefix-and-streaming-correction-chec",
+    "record": [
+      "B13",
+      "Disjoint recheck of PCG and streaming QR",
+      "B8 and B9",
+      "54 groups, 4800 greedy positions",
+      "Drop QR. Price prefix solves. Use nested nearest results."
+    ],
+    "parents": {}
+  },
+  "intbound": {
+    "exp": "4e5aebdc-bd4e-49fd-ba65-0ac9e7ca6ddc",
+    "run": "b58c016a-1b90-4ad8-a291-f7bc228e9e62",
+    "branch": "orx/residual-svd-certificates-for-quantized-output-h",
+    "record": [
+      "B14",
+      "SVD projection of the integer head residual",
+      "B1 and B6 transported score bounds",
+      "1240 positions before the final step",
+      "Drop projected bound. Time simpler repair controls."
+    ],
+    "parents": {}
+  },
+  "ldllive": {
+    "exp": "67b1e09f-0417-4669-acac-216f5b779aed",
+    "run": "c19e38cd-8937-469b-b035-61aa43dd9b7e",
+    "branch": "orx/live-matched-int8-draft-projections",
+    "record": [
+      "B15",
+      "Live row rounding and LDLQ drafts",
+      "B11",
+      "54 groups, 4800 greedy outputs, 216 paired blocks",
+      "Advance plain rounding, attribute only the packing effect until beaten.",
+      "ldl",
+      "live"
+    ],
+    "parents": {
+      "nearest": "incumbent",
+      "all": "nearest",
+      "margin": "nearest"
+    }
+  },
+  "prefixlive": {
+    "exp": "555dbe22-5442-4f6f-9d8e-095c8274f90c",
+    "run": "e4940084-c253-41f1-aa72-a66b64bf6220",
+    "branch": "orx/live-kernel-ridge-with-prefix-solves-and-draft-v",
+    "record": [
+      "B16",
+      "Live kernel ridge, PCG and voting",
+      "B8 and B13",
+      "54 groups, 4800 greedy outputs, 216 paired blocks",
+      "Reject after accounting for the full prefix and all kernel work.",
+      "prefixcg",
+      "live"
+    ],
+    "parents": {
+      "direct": "vote",
+      "nystrom": "direct",
+      "vote": "incumbent"
+    }
+  },
+  "packexec": {
+    "exp": "2c0be6a9-43c9-4c78-976d-5be9c2fdc261",
+    "run": "e02ce108-7b2c-43e1-882e-b32d815161e1",
+    "branch": "orx/price-ideal-packed-recurrent-bf16-products",
+    "record": [
+      "B17",
+      "In-product exponent decompression",
+      "B12",
+      "276824064 words, 8 layers and 6 multiply settings",
+      "Reject even when ignoring exception patches."
+    ],
+    "parents": {}
+  },
+  "certprice": {
+    "exp": "5d315801-a442-4966-8a4c-25613de1fb44",
+    "run": "c0d466a7-c669-414b-bbd3-0913b38457e8",
+    "branch": "orx/price-interval-verification-with-sparse-repair",
+    "record": [
+      "B18",
+      "Interval screening and 16 full-row refinements",
+      "B14",
+      "4650 distinct greedy positions before the final step",
+      "Reject extraction and repair overhead."
+    ],
+    "parents": {}
+  },
+  "idint": {
+    "exp": "d94538fe-ace3-4461-ae2b-646d540fdfdd",
+    "run": "64f4800c-bd38-4e30-bd40-f3ccd98f9a96",
+    "branch": "orx/interpolative-error-compensation-on-mixed-precis",
+    "record": [
+      "B19",
+      "Interpolative compensation of 4-bit draft residuals",
+      "B3 and B11",
+      "4800 positions, 54 groups and 4 product widths",
+      "Reject. Fewer predicted extra sweeps but slower than INT8."
+    ],
+    "parents": {}
+  },
+  "tailkv": {
+    "exp": "552fa45e-1a66-42e8-90a1-c77d4b67c8b0",
+    "run": "4d025145-ce18-4453-ae11-b1655744c396",
+    "branch": "orx/certified-attention-block-erasure-from-pass-tran",
+    "record": [
+      "B20",
+      "Attention score transport and rounding-cell bounds",
+      "B4",
+      "3456 attention vectors and 221184 blocks",
+      "Reject even with true mass and free output-dependent thresholds."
+    ],
+    "parents": {}
+  },
+  "nativeval": {
+    "exp": "679e319b-0cde-4321-959f-35f93240b9a8",
+    "run": "4f9016e7-09f7-4d62-ad4f-f3930a3ed746",
+    "branch": "orx/original-ouro-four-pass-baseline-with-verified-i",
+    "record": [
+      "R2",
+      "Direct paired pilot comparison for INT8 verified drafts",
+      "B15",
+      "54 groups, 4800 greedy outputs, 216 paired blocks",
+      "Advance frozen comparison. Most original-vs-candidate time saved was already available in Fused.",
+      "ldl",
+      "live"
+    ],
+    "parents": {
+      "incumbent": "native",
+      "nearest": "incumbent",
+      "margin": "nearest"
+    }
+  },
+  "qualshort": {
+    "exp": "58dadae4-4514-40af-9e86-07f68318e36e",
+    "run": "e3b24143-920b-4eb8-8e43-db6009056203",
+    "branch": "orx/five-frozen-ideas-quality-on-35-short-singletons",
+    "record": [
+      "Q1",
+      "Original four-pass quality check 1x512",
+      "R0, R1, R2 and fixed five-method precommitment",
+      "35 groups, 1120 teacher and as many greedy positions",
+      "1x512, 567 correct of 1120, PPL 11.13823. All frozen paths matched native teacher and greedy IDs, logit words and live KV with no natural fallback. Retain all for timing.",
+      null,
+      "quality"
+    ],
+    "parents": {}
+  },
+  "quallong": {
+    "exp": "27c59577-acbf-41b7-a167-60cc0c798dd2",
+    "run": "2575075d-800b-4bd9-a0b9-42732f67b0ee",
+    "branch": "orx/five-frozen-ideas-quality-on-21-long-singletons",
+    "record": [
+      "Q2",
+      "Original four-pass quality check 1x8192",
+      "R0, R1, R2 and fixed five-method precommitment",
+      "21 groups, 672 teacher and as many greedy positions",
+      "1x8192, 384 correct of 672, PPL 8.05997. All frozen paths matched native teacher and greedy IDs, logit words and live KV with no natural fallback. Retain all for timing.",
+      null,
+      "quality"
+    ],
+    "parents": {}
+  },
+  "qualbatch": {
+    "exp": "7d3fd647-e121-4359-85cc-f4c27d41b46a",
+    "run": "fd79602d-4bb4-42d8-ad67-12efa07c57be",
+    "branch": "orx/five-frozen-ideas-quality-on-35-batches-of-four",
+    "record": [
+      "Q3",
+      "Original four-pass quality check 4x512",
+      "R0, R1, R2 and fixed five-method precommitment",
+      "35 groups, 4480 teacher and as many greedy positions",
+      "4x512, 2404 correct of 4480, PPL 8.35729. All frozen paths matched native teacher and greedy IDs, logit words and live KV with no natural fallback. Retain all for timing.",
+      null,
+      "quality"
+    ],
+    "parents": {}
+  },
+  "edges": {
+    "exp": "3a9728ab-eb29-4019-80f6-0f8781188439",
+    "run": "52ada91f-f7a4-41c8-b97f-527b6872c281",
+    "branch": "orx/five-frozen-ideas-forced-fallback-and-numeric-ed",
+    "record": [
+      "Q4",
+      "Induced misses, fallback, tie and cache restart",
+      "Prior Fused stress campaign",
+      "160 guard tests, 45 requests, 15 forced restarts",
+      "All injected restarts recovered the original outputs.",
+      null,
+      "stress"
+    ],
+    "parents": {}
+  },
+  "finala": {
+    "exp": "4905f5e2-a556-4e8f-907f-f339e6d04fd5",
+    "run": "31a9d6a8-8c85-425e-aa6f-cfe0b3665041",
+    "branch": "orx/frozen-h100-timing-a-with-original-and-three-cor",
+    "record": [
+      "T1",
+      "Original, Fused, nearest, LDL and rank controls",
+      "B10, B15 and R2",
+      "91 groups, 6272 positions, 364 paired timing blocks",
+      "All three methods beat original. No method is clearly faster than its own control on a whole request in any shape. Nearest INT8 alone saved 0.691%, 0.348%, 0.459% versus Fused. No mismatch or fallback.",
+      null,
+      "live"
+    ],
+    "parents": {
+      "incumbent": "native",
+      "nearest": "incumbent",
+      "margin": "nearest",
+      "full": "incumbent",
+      "isotropic": "full",
+      "rivals": "isotropic"
+    }
+  },
+  "finalb": {
+    "exp": "ceba835e-dac7-4643-a19a-758b1ad03df5",
+    "run": "12bd6fbe-fdd3-4ed1-8d9b-2d6e0b35c99c",
+    "branch": "orx/frozen-h100-timing-b-with-original-kernel-and-vo",
+    "record": [
+      "T2",
+      "Original, Fused, vocabulary and kernel controls",
+      "B5, B16 and R2",
+      "91 groups, 6272 positions, 364 paired timing blocks",
+      "Both methods beat original. All six full-request intervals against their own controls include zero. At 4×512, prefix ridge cost 0.742% and vocabulary leverage cost 3.529% versus Fused. No mismatch or fallback. Finish the frozen comparison.",
+      null,
+      "live"
+    ],
+    "parents": {
+      "incumbent": "native",
+      "frequency": "incumbent",
+      "mass": "incumbent",
+      "leverage": "mass",
+      "vote": "incumbent",
+      "direct": "vote"
+    }
+  }
+}

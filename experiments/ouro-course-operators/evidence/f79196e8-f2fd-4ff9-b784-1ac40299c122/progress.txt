@@ -1,0 +1,41 @@
+::orx:: {"phase": "setup", "step": 0, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 1, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 2, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 3, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 4, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 0, "of": 34, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 1, "of": 34, "unit": "checks", "m": {"checks": 1}}
+::orx:: {"phase": "evaluate", "step": 2, "of": 34, "unit": "checks", "m": {"checks": 2}}
+::orx:: {"phase": "evaluate", "step": 3, "of": 34, "unit": "checks", "m": {"checks": 3}}
+::orx:: {"phase": "evaluate", "step": 4, "of": 34, "unit": "checks", "m": {"checks": 4}}
+::orx:: {"phase": "evaluate", "step": 5, "of": 34, "unit": "checks", "m": {"checks": 5}}
+::orx:: {"phase": "evaluate", "step": 6, "of": 34, "unit": "checks", "m": {"checks": 6}}
+::orx:: {"phase": "evaluate", "step": 7, "of": 34, "unit": "checks", "m": {"checks": 7}}
+::orx:: {"phase": "evaluate", "step": 8, "of": 34, "unit": "checks", "m": {"checks": 8, "pairs": 4, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 9, "of": 34, "unit": "checks", "m": {"checks": 9, "pairs": 8, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 10, "of": 34, "unit": "checks", "m": {"checks": 10, "pairs": 12, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 11, "of": 34, "unit": "checks", "m": {"checks": 11, "pairs": 16, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 12, "of": 34, "unit": "checks", "m": {"checks": 12, "pairs": 20, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 13, "of": 34, "unit": "checks", "m": {"checks": 13, "pairs": 24, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 14, "of": 34, "unit": "checks", "m": {"checks": 14, "pairs": 28, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 15, "of": 34, "unit": "checks", "m": {"checks": 15, "pairs": 32, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 16, "of": 34, "unit": "checks", "m": {"checks": 16}}
+::orx:: {"phase": "evaluate", "step": 17, "of": 34, "unit": "checks", "m": {"checks": 17}}
+::orx:: {"phase": "evaluate", "step": 18, "of": 34, "unit": "checks", "m": {"checks": 18}}
+::orx:: {"phase": "evaluate", "step": 19, "of": 34, "unit": "checks", "m": {"checks": 19}}
+::orx:: {"phase": "evaluate", "step": 20, "of": 34, "unit": "checks", "m": {"checks": 20}}
+::orx:: {"phase": "evaluate", "step": 21, "of": 34, "unit": "checks", "m": {"checks": 21}}
+::orx:: {"phase": "evaluate", "step": 22, "of": 34, "unit": "checks", "m": {"checks": 22, "pairs": 36, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 23, "of": 34, "unit": "checks", "m": {"checks": 23, "pairs": 40, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 24, "of": 34, "unit": "checks", "m": {"checks": 24, "pairs": 44, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 25, "of": 34, "unit": "checks", "m": {"checks": 25, "pairs": 48, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 26, "of": 34, "unit": "checks", "m": {"checks": 26}}
+::orx:: {"phase": "evaluate", "step": 27, "of": 34, "unit": "checks", "m": {"checks": 27}}
+::orx:: {"phase": "evaluate", "step": 28, "of": 34, "unit": "checks", "m": {"checks": 28}}
+::orx:: {"phase": "evaluate", "step": 29, "of": 34, "unit": "checks", "m": {"checks": 29}}
+::orx:: {"phase": "evaluate", "step": 30, "of": 34, "unit": "checks", "m": {"checks": 30}}
+::orx:: {"phase": "evaluate", "step": 31, "of": 34, "unit": "checks", "m": {"checks": 31}}
+::orx:: {"phase": "evaluate", "step": 32, "of": 34, "unit": "checks", "m": {"checks": 32, "pairs": 52, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 33, "of": 34, "unit": "checks", "m": {"checks": 33, "pairs": 56, "mismatch": 0}}
+::orx:: {"phase": "evaluate", "step": 34, "of": 34, "unit": "checks", "m": {"checks": 34, "b1c512_frequency": 0.5524357273056946, "b1c512_mass": -2.547542085936938, "b1c512_leverage": -2.749938386745665, "b1c8192_frequency": 0.27380908019248307, "b1c8192_mass": -1.687775349719045, "b1c8192_leverage": -1.5943211507571275, "b4c512_frequency": -0.13295168986297012, "b4c512_mass": -2.478278044567761, "b4c512_leverage": -2.0191996934060317, "mismatch": 0, "fallbacks": 0, "pairs": 56}}
+FINISH complete 90.02920889854431 9605.71875

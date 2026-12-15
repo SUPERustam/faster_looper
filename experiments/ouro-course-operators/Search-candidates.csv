@@ -1,0 +1,72 @@
+topic,retrieval_rank,index,id,date_as_indexed,title,primary_text_on_file
+LDL rounding and draft acceptance,1,alphaxiv,2611.33111,2026-11-24,Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions,1
+LDL rounding and draft acceptance,2,alphaxiv,2611.23835,2026-11-18,NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding,1
+LDL rounding and draft acceptance,3,alphaxiv,2612.16478,2026-12-10,Outlier-Preserved Quantization for Speculative Decoding,1
+LDL rounding and draft acceptance,4,alphaxiv,2610.40345,2026-10-29,A Unified Hessian-Guided Framework for Post-Training Quantization,0
+LDL rounding and draft acceptance,5,alphaxiv,2610.31819,2026-10-22,Speculative Diffusion is a Tale of Two Tradeoffs,0
+LDL rounding and draft acceptance,6,alphaxiv,2611.05724,2026-11-03,Give the Drafter a Second Chance to Guess: Parallel Reconsideration for Speculative Decoding,1
+LDL rounding and draft acceptance,7,alphaxiv,2610.07659,2026-10-06,DLoop: Looped Speculative Decoding,1
+LDL rounding and draft acceptance,8,alphaxiv,2611.07263,2026-11-05,HyFlash: A Prefix-Memory Prior for On-Device Speculative Decoding,1
+LDL rounding and draft acceptance,9,alphaxiv,2611.40920,2026-11-30,State-Dependent Hybrid Computing for Robust and Efficient LLaMA 3.2-1B Inference Under Noisy Compute Models,0
+LDL rounding and draft acceptance,10,alphaxiv,2610.02800,2026-10-02,BitNest: Bit-Nested Speculative Decoding for Memory-Efficient LLM Inference Acceleration,0
+LDL rounding and draft acceptance,11,alphaxiv,2609.20186,2026-09-17,To Copy or Not to Copy: Controlling Speculative Decoding via Intrinsic Model Signals,0
+LDL rounding and draft acceptance,12,alphaxiv,2609.30950,2026-09-25,Low-Bit Recurrent States in Hybrid Language Models,0
+LDL rounding and draft acceptance,13,alphaxiv,2608.20530,2026-08-20,LiLiCorr: Lightweight Likelihood Correlation of Parallel Drafts for Speculative Decoding,0
+LDL rounding and draft acceptance,14,alphaxiv,2608.03447,2026-08-04,Approximate Speculative Decoding,0
+LDL rounding and draft acceptance,15,alphaxiv,2607.27735,2026-07-30,A Sparse Glimpse of the Whole: Train-Free Self-Speculative Decoding,1
+Regression of depth changes,1,alphaxiv,2612.01267,2026-12-01,How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?,0
+Regression of depth changes,2,alphaxiv,2611.32143,2026-11-24,Calibrated Reading of Latent Reasoning and Communication,1
+Regression of depth changes,3,alphaxiv,2609.33051,2026-09-27,"SketchSSM: Write to the Full State, Read from a Compact Sketch",0
+Regression of depth changes,4,alphaxiv,2611.21310,2026-11-16,Can AI Mature a Model's Geometry? Training-Free Weight Baking in LLMs,0
+Regression of depth changes,5,alphaxiv,2611.09709,2026-11-06,RidgeFill: Training-Free Late-Layer Cache Fill for Faster Prefill,1
+Regression of depth changes,6,alphaxiv,2608.03893,2026-08-04,Cross-Model KV Cache Transfer in LLM Families: A Closed-Form Linear Mapping for Prefill Reuse,0
+Regression of depth changes,7,alphaxiv,2609.31291,2026-09-25,Softmax Reparameterization for Output-Head Quantization,0
+Regression of depth changes,8,alphaxiv,2610.00426,2026-09-30,IrekoGPT: Turning Structured Pruning into Post-Hoc Slimmable LLMs,0
+Regression of depth changes,9,alphaxiv,2609.01936,2026-09-01,Sparse Readout Prism: Explaining Logit-Lens Scores in Features Instead of Tokens,0
+Regression of depth changes,10,alphaxiv,2609.13807,2026-09-12,Bypass Observation: A Conceptual Design of a Non-Intrusive Layer-Wise Semantic Extraction Architecture,0
+Regression of depth changes,11,alphaxiv,2608.10260,2026-08-10,Interpreting Language Model Hidden States at Scale,0
+Regression of depth changes,12,alphaxiv,2608.16671,2026-08-17,Does the LM Head Create a Harmful Gradient Bottleneck? A Causal Test,0
+Regression of depth changes,13,alphaxiv,2606.28932,2026-06-27,DLR: Zero-Inference-Cost Latent Residuals for Low-Rank Pre-Training,0
+Regression of depth changes,14,alphaxiv,2607.09694,2026-06-19,Low-Rank Attention Residuals,0
+Regression of depth changes,15,alphaxiv,2607.27269,2026-07-29,Beyond KV Reconstruction: Functional Reconstruction for MLA Draft Models in Speculative Decoding,0
+"Reduced rank ridge, scholarly index",1,openalex,10.23919/cje.2025.00.438,2026-09-01,A Survey on the Green Development of Large Models: From Resource-Efficient Architectures to Hardware—Software Co-Design,0
+Two-sided gap metrics,1,alphaxiv,2611.39190,2026-11-29,CMPQ: Compensatory Quantization via Input-Aware Hessian Damping,1
+Two-sided gap metrics,3,alphaxiv,2611.26059,2026-11-19,Complete-SVD: A Functional Norm Approach to Low-Rank LLM Compression,1
+Two-sided gap metrics,4,alphaxiv,2612.22004,2026-12-14,"Same Function, Different Edits: Gauge-Invariant Model Editing for SwiGLU Language Models",0
+Two-sided gap metrics,5,alphaxiv,2612.07240,2026-12-04,GraphGram: Compressing LLM Input Embeddings with Shared Spelling Graphs,0
+Two-sided gap metrics,6,alphaxiv,2612.20204,2026-12-12,Fixing the Errors That Flip Answers: Output-Weighted Low-Rank Correction for Quantized Vision-Language Models,1
+Two-sided gap metrics,7,alphaxiv,2611.27092,2026-11-20,PLoQ: A Prompt-Specific Low-Rank Basis for 4-bit Quantization of LLM Activations,0
+Two-sided gap metrics,8,alphaxiv,2611.22721,2026-11-17,HADVQ: Hessian Aware Directional Vector Quantization,0
+Two-sided gap metrics,9,alphaxiv,2610.06026,2026-10-05,Differentiable Bit-Widths: Co-optimizing Pruning and Quantization via SVD for Ultra-Efficient LLM Compression,0
+Two-sided gap metrics,10,alphaxiv,2609.21450,2026-09-18,Understanding LLM Quantization through Activation-Guided Compensation and Orthogonal Residuals,1
+Two-sided gap metrics,11,alphaxiv,2610.22395,2026-10-14,Not All Frames Are Equal:Difference-Aware Quantization for Ultra-Low-Bit ASR,0
+Two-sided gap metrics,12,alphaxiv,2609.24322,2026-09-21,The Undetected Damage of Quantization on Retrieval and How to Fix It,0
+Two-sided gap metrics,13,alphaxiv,2608.15567,2026-08-16,SchurQuant: Groupwise Discrete Optimization for Layer-Wise LLM Quantization,0
+Two-sided gap metrics,14,alphaxiv,2608.21541,2026-08-21,Beyond Sparse Weights: When Is Attention Compressible?,0
+Two-sided gap metrics,15,alphaxiv,2607.07964,2026-07-08,KronQ: LLM Quantization via Kronecker-Factored Hessian,0
+Prefix ridge drafts,1,alphaxiv,2611.34092,2026-11-25,Improving Tail-Augmented Speculative Drafting with Hidden State Mixing and Gradient Detach,0
+Prefix ridge drafts,3,alphaxiv,2611.23896,2026-11-18,Kernel Ridge Attention: Nonlinear Memory with Selective Forgetting,1
+Prefix ridge drafts,5,alphaxiv,2611.16714,2026-11-12,Towards Green Text Generation: Memory-Based Speculative Decoding,1
+Prefix ridge drafts,6,alphaxiv,2610.20503,2026-10-14,ReaDy: Recurrent States as Dynamic Context for Speculative Drafting in Hybrid Linear Attention Large Language Models,1
+Prefix ridge drafts,7,alphaxiv,2611.19455,2026-11-14,Text Speeding Itself Up: Recency and Restraint in Session-Local Drafting,0
+Prefix ridge drafts,8,alphaxiv,2610.20865,2026-10-14,Long-Context Drafting Does Not Require Long-Context Drafters,0
+Prefix ridge drafts,9,alphaxiv,2609.24197,2026-09-21,H-Spec: Parallel Speculative Decoding Without a Drafter-Side KV Cache,0
+Prefix ridge drafts,10,alphaxiv,2610.22788,2026-10-16,Next Token or Vector? Learning How Far to Decode,0
+Prefix ridge drafts,11,alphaxiv,2610.29210,2026-10-21,Understanding Target Probability Reuse in Speculative Decoding,0
+Prefix ridge drafts,12,alphaxiv,2610.28540,2026-10-20,"Predictive Latents for Autoregressive Language Models: Possibility, Gauge, and Obstruction",0
+Prefix ridge drafts,13,alphaxiv,2611.31256,2026-10-19,Directly Maximizing On-policy Expected Accepted Length for Speculative Decoding,0
+Prefix ridge drafts,14,alphaxiv,2610.18520,2026-10-13,The Geometry of Language Model Logits: Generic Structure and Learned Departures,1
+Vocabulary leverage,1,alphaxiv,2612.01990,2026-12-01,"RIVET: Router-Informed, Verifier-Guided Expert Tailoring for MoE Self-Speculative Decoding",0
+Vocabulary leverage,2,alphaxiv,2611.39240,2026-11-29,Dynamic Hybrid Sparse Pruning via Fine-grained Sensitivity Allocation for Large Language Models,0
+Vocabulary leverage,4,alphaxiv,2607.hardware-aware-dynamic-speculative-decoding,2026-07-10,"Hardware-Aware, Dynamic Speculative Decoding (DSD)",0
+Vocabulary leverage,5,alphaxiv,2607.08690,2026-07-09,A Practical Investigation of Training-free Relaxed Speculative Decoding,0
+Vocabulary leverage,6,alphaxiv,2609.22098,2026-08-12,"TreeSpark: Calibrated, Load-Adaptive Draft Trees for Semi-Autoregressive Speculative Decoding",0
+Vocabulary leverage,7,alphaxiv,2607.06763,2026-07-07,Trees from Marginals: Autoregressive drafting with factorized priors,0
+Vocabulary leverage,8,alphaxiv,2607.17283,2026-07-19,Lossless but Not Free: An Empirical Anatomy of Speculative Decoding on Consumer Hardware,0
+Vocabulary leverage,9,alphaxiv,2604.15672,2026-04-17,Faster LLM Inference via Sequential Monte Carlo,0
+Vocabulary leverage,10,alphaxiv,2605.10453,2026-05-11,SlimSpec: Low-Rank Draft LM-Head for Accelerated Speculative Decoding,1
+Vocabulary leverage,11,alphaxiv,2608.27460,2026-07-01,Accelerating LLM Inference via Vector Index Based Output Embeddings,0
+Vocabulary leverage,12,alphaxiv,2605.02888,2026-05-04,SpecKV: Adaptive Speculative Decoding with Compression-Aware Gamma Selection,0
+Vocabulary leverage,13,alphaxiv,2605.26444,2026-04-08,NanoSpec: Accelerating Speculative Decoding using Minimalist In-Context Vocabularies,0
+Vocabulary leverage,14,alphaxiv,2605.27390,2026-04-17,EvoSpec: Evolving Speculative Decoding via Real-Time Vocabulary and Parameter Adaptation,0
+Vocabulary leverage,15,alphaxiv,2604.12247,2026-04-14,SpecBound: Adaptive Bounded Self-Speculation with Layer-wise Confidence Calibration,0

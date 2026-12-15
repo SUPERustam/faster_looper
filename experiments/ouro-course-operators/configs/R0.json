@@ -1,0 +1,48 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "module": "capture",
+  "sizes": {
+    "train": [
+      [
+        1,
+        512,
+        32
+      ],
+      [
+        1,
+        8192,
+        8
+      ],
+      [
+        4,
+        512,
+        4
+      ]
+    ],
+    "validation": [
+      [
+        1,
+        512,
+        16
+      ],
+      [
+        1,
+        8192,
+        8
+      ],
+      [
+        4,
+        512,
+        4
+      ]
+    ]
+  },
+  "deep_groups": 3,
+  "control": "Native four passes and FusedHybrid (0b11ab6) using all original rows, same three workloads",
+  "question": "Do the live four-pass reference and the Fused policy agree on independent validation trajectories?",
+  "falsify": "Stop promotion on any changed prediction, live cache entry or final score. Do not select on the test split.",
+  "units": 73
+}

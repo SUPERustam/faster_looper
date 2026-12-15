@@ -1,0 +1,73 @@
+{
+  "run": "e4940084-c253-41f1-aa72-a66b64bf6220",
+  "commit": "deba2e62ff47edf97b3b02fd7a7fdc330c9fa96dc84aac2dc651ab2f6252950c",
+  "experiment": "live-kernel-ridge-with-prefix-solves-and-draft-v",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "live",
+    "builder": "kernel_head",
+    "names": [
+      "incumbent",
+      "vote",
+      "direct",
+      "nystrom"
+    ],
+    "evaluation_source": {
+      "source": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+      "source_commit": "3c4abe8464366b748f10b79a44f8fc90b7fc9e1af2552c399e1ae9998769fd86"
+    },
+    "shapes": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "repeats": [
+      2,
+      2
+    ],
+    "audit_groups": 2,
+    "units": 74,
+    "isolate": true,
+    "landmarks": 64,
+    "ridge": 0.1,
+    "scale": 0.5,
+    "question": "Do prompt-derived early-to-final maps avoid enough replays to fund real prefill and kernel products?",
+    "control": "Normalized squared-cosine voting and unchanged Fused versus direct SPD elimination and 4 Nyström PCG iterations.",
+    "falsify": "Full request first, require agreement and check the inverse accuracy separately from timing.",
+    "prior": [
+      "https://doi.org/10.1137/040607277"
+    ]
+  },
+  "key": "2a8e3ca2d9274d4878ad956272f8acae359f59e53c9a46e5e383cafec99fd1c7",
+  "started": 1797346624.839852,
+  "status": "complete",
+  "gpu": {
+    "index": "0",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797346634.13352,
+  "peak_mib": 9445.0205078125,
+  "result_sha": "5c6bfdcfb98f014cc18d71a9e9034e69ea488763a6df3aae0b7876c422786ec7",
+  "ended": 1797346887.202095
+}

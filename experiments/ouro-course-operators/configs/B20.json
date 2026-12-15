@@ -1,0 +1,20 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "module": "tail",
+  "block": 128,
+  "rank": 16,
+  "units": 13,
+  "question": "Can a transported low-rank bound certify omitting 128-key attention blocks on later passes?",
+  "control": "Unprojected delta norm, static Cauchy, exact tile mass and exact one-tile erasure in a rounded surrogate.",
+  "falsify": "Drop if a free normalizer and exact answer cannot certify sufficient tiles to pay for metadata or if deletion changes the rounded result.",
+  "prior": [
+    "https://doi.org/10.5281/zenodo.20770652",
+    "https://arxiv.org/abs/2612.21489",
+    "https://arxiv.org/abs/2605.20868"
+  ]
+}

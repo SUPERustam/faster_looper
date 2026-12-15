@@ -1,0 +1,48 @@
+{
+  "run": "2410d15c-4ceb-4b23-ad67-7c50ddef32b5",
+  "commit": "46d7936831cb71aa133ca0e8319d405f6cc7c466f5b0474eaabbc8bae917ed74",
+  "experiment": "dyadic-equilibration-to-pack-exact-recurrent-wei",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "equilibrate",
+    "layers": [
+      0,
+      5,
+      11,
+      17,
+      23
+    ],
+    "units": 7,
+    "question": "Does one-sided or two-sided power-of-two balancing materially reduce exact BF16 weight traffic beyond a global exponent window?",
+    "control": "Optimal global offset, optimal per-column offset, two-sided infinity scaling with sparse lossless exceptions. Global 12-bit format concept already has prior art.",
+    "falsify": "Require exact bit round trips and enough incremental matrix-byte savings to cover inverse scaling and exception metadata. Stop if under 0.1% versus the simple code without additional demonstrated leverage.",
+    "prior": [
+      "https://arxiv.org/abs/1609.06349",
+      "https://www.alphaxiv.org/abs/2610.nyoomfloat12",
+      "https://arxiv.org/abs/2612.21497"
+    ]
+  },
+  "key": "504e295b1763041b1684c38a782fc1a078580d64a160bb1da777ba7583798141",
+  "started": 1797346155.8827274,
+  "status": "complete",
+  "gpu": {
+    "index": "0",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797346165.9422603,
+  "peak_mib": 3160.21826171875,
+  "result_sha": "54b2f294a923db9d5ba5287d34a427c30e1cfcde7ac9cc2d06ec3e607e0f5fbd",
+  "ended": 1797346166.4332902
+}

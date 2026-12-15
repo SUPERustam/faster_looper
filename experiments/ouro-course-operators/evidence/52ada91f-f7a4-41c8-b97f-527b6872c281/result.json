@@ -1,0 +1,1047 @@
+{
+  "cases": [
+    {
+      "b": 1,
+      "c": 512,
+      "method": "margin",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 247.3725700378418,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 538.3701171875,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1688.6767401695251,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 969.1728515625,
+          "hits": 27,
+          "revisions": 25
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 151.14471411705017,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 538.46337890625,
+          "hits": 27,
+          "revisions": 25
+        }
+      ],
+      "setup": {
+        "preparation_ms": 207.12856316566467,
+        "capture_ms": 339.8286089897156,
+        "resident_increment_mib": 538.36474609375,
+        "build_peak_increment_mib": 584.4990234375
+      }
+    },
+    {
+      "b": 1,
+      "c": 512,
+      "method": "isotropic",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 249.8826608657837,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 418.1787109375,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1684.0782380104065,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 848.9853515625,
+          "hits": 27,
+          "revisions": 25
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 151.66162419319153,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 418.27197265625,
+          "hits": 27,
+          "revisions": 25
+        }
+      ],
+      "setup": {
+        "preparation_ms": 192.1804780960083,
+        "capture_ms": 237.55768609046936,
+        "resident_increment_mib": 418.17724609375,
+        "build_peak_increment_mib": 464.3115234375
+      }
+    },
+    {
+      "b": 1,
+      "c": 512,
+      "method": "rivals",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 250.2391059398651,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 418.1787109375,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1712.2654151916504,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 848.9853515625,
+          "hits": 27,
+          "revisions": 25
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 152.46584582328796,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 418.27197265625,
+          "hits": 27,
+          "revisions": 25
+        }
+      ],
+      "setup": {
+        "preparation_ms": 192.380389213562,
+        "capture_ms": 240.5162000656128,
+        "resident_increment_mib": 418.17724609375,
+        "build_peak_increment_mib": 464.3115234375
+      }
+    },
+    {
+      "b": 1,
+      "c": 512,
+      "method": "direct",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 251.92887020111084,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 413.5380859375,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1698.6804599761963,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 844.3408203125,
+          "hits": 27,
+          "revisions": 27
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 153.87424397468567,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 413.63134765625,
+          "hits": 27,
+          "revisions": 27
+        }
+      ],
+      "setup": {
+        "preparation_ms": 2.3008522987365723,
+        "capture_ms": 328.87586307525635,
+        "resident_increment_mib": 413.53662109375,
+        "build_peak_increment_mib": 460.6708984375
+      }
+    },
+    {
+      "b": 1,
+      "c": 512,
+      "method": "leverage",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 247.28017592430115,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 506.3662109375,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1731.6104199886322,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 937.1689453125,
+          "hits": 25,
+          "revisions": 29
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 156.44082617759705,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 213909504
+          },
+          "req_increment_mib": 506.45947265625,
+          "hits": 25,
+          "revisions": 29
+        }
+      ],
+      "setup": {
+        "preparation_ms": 32.20591616630554,
+        "capture_ms": 245.60145783424377,
+        "resident_increment_mib": 506.36474609375,
+        "build_peak_increment_mib": 552.4990234375
+      }
+    },
+    {
+      "b": 1,
+      "c": 8192,
+      "method": "margin",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 635.856568813324,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6270.1748046875,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 2105.320341348648,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 12502.5634765625,
+          "hits": 27,
+          "revisions": 22
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 470.2322840690613,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6270.26806640625,
+          "hits": 27,
+          "revisions": 22
+        }
+      ],
+      "setup": {
+        "preparation_ms": 205.0443639755249,
+        "capture_ms": 544.0232839584351,
+        "resident_increment_mib": 6270.17333984375,
+        "build_peak_increment_mib": 6968.2412109375
+      }
+    },
+    {
+      "b": 1,
+      "c": 8192,
+      "method": "isotropic",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 639.1745800971985,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6181.9873046875,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 2060.8670411109924,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 12414.3759765625,
+          "hits": 28,
+          "revisions": 23
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 465.54737401008606,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6182.08056640625,
+          "hits": 28,
+          "revisions": 23
+        }
+      ],
+      "setup": {
+        "preparation_ms": 199.20950198173523,
+        "capture_ms": 510.36825489997864,
+        "resident_increment_mib": 6181.98583984375,
+        "build_peak_increment_mib": 6880.0537109375
+      }
+    },
+    {
+      "b": 1,
+      "c": 8192,
+      "method": "rivals",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 640.2429718971252,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6181.9873046875,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 2063.957393884659,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 12414.3759765625,
+          "hits": 28,
+          "revisions": 23
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 468.35767912864685,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6182.08056640625,
+          "hits": 28,
+          "revisions": 23
+        }
+      ],
+      "setup": {
+        "preparation_ms": 196.13433074951172,
+        "capture_ms": 488.48108983039856,
+        "resident_increment_mib": 6181.98583984375,
+        "build_peak_increment_mib": 6880.0537109375
+      }
+    },
+    {
+      "b": 1,
+      "c": 8192,
+      "method": "direct",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 643.4136571884155,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6177.8466796875,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 2072.991515159607,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 12410.2353515625,
+          "hits": 27,
+          "revisions": 22
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 473.22843074798584,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6177.93994140625,
+          "hits": 27,
+          "revisions": 22
+        }
+      ],
+      "setup": {
+        "preparation_ms": 5.260658025741577,
+        "capture_ms": 507.2018201351166,
+        "resident_increment_mib": 6177.84521484375,
+        "build_peak_increment_mib": 6877.4130859375
+      }
+    },
+    {
+      "b": 1,
+      "c": 8192,
+      "method": "leverage",
+      "tie_id": [
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 635.7087678909302,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6270.1748046875,
+          "hits": 0,
+          "revisions": 93
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 2040.6617920398712,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 12502.5634765625,
+          "hits": 27,
+          "revisions": 23
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 469.11432003974915,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 3233808384
+          },
+          "req_increment_mib": 6270.26806640625,
+          "hits": 27,
+          "revisions": 23
+        }
+      ],
+      "setup": {
+        "preparation_ms": 25.682900190353394,
+        "capture_ms": 487.7972311973572,
+        "resident_increment_mib": 6270.17333984375,
+        "build_peak_increment_mib": 6968.2412109375
+      }
+    },
+    {
+      "b": 4,
+      "c": 512,
+      "method": "margin",
+      "tie_id": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 316.90925097465515,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1730.8251953125,
+          "hits": 0,
+          "revisions": 20
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1825.19499874115,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 3380.32666015625,
+          "hits": 21,
+          "revisions": 20
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 262.1521348953247,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1731.19921875,
+          "hits": 21,
+          "revisions": 20
+        }
+      ],
+      "setup": {
+        "preparation_ms": 203.0055103302002,
+        "capture_ms": 201.03246903419495,
+        "resident_increment_mib": 1730.8115234375,
+        "build_peak_increment_mib": 1904.95751953125
+      }
+    },
+    {
+      "b": 4,
+      "c": 512,
+      "method": "isotropic",
+      "tie_id": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 319.80168294906616,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1826.6259765625,
+          "hits": 0,
+          "revisions": 21
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1827.162367105484,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 3476.12744140625,
+          "hits": 21,
+          "revisions": 21
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 264.10194087028503,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1827.0,
+          "hits": 21,
+          "revisions": 21
+        }
+      ],
+      "setup": {
+        "preparation_ms": 227.95558190345764,
+        "capture_ms": 203.27688002586365,
+        "resident_increment_mib": 1826.6240234375,
+        "build_peak_increment_mib": 2336.0
+      }
+    },
+    {
+      "b": 4,
+      "c": 512,
+      "method": "rivals",
+      "tie_id": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 318.9869530200958,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1826.6259765625,
+          "hits": 0,
+          "revisions": 21
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1814.791748046875,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 3476.12744140625,
+          "hits": 21,
+          "revisions": 21
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 263.80019307136536,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1827.0,
+          "hits": 21,
+          "revisions": 21
+        }
+      ],
+      "setup": {
+        "preparation_ms": 205.90296411514282,
+        "capture_ms": 182.3663239479065,
+        "resident_increment_mib": 1826.6240234375,
+        "build_peak_increment_mib": 2336.0
+      }
+    },
+    {
+      "b": 4,
+      "c": 512,
+      "method": "direct",
+      "tie_id": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 320.8889398574829,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1642.8916015625,
+          "hits": 0,
+          "revisions": 18
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1834.8785438537598,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 3292.39306640625,
+          "hits": 22,
+          "revisions": 20
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 266.1262879371643,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1643.265625,
+          "hits": 22,
+          "revisions": 20
+        }
+      ],
+      "setup": {
+        "preparation_ms": 4.485100030899048,
+        "capture_ms": 188.7099609375,
+        "resident_increment_mib": 1642.8896484375,
+        "build_peak_increment_mib": 1823.03564453125
+      }
+    },
+    {
+      "b": 4,
+      "c": 512,
+      "method": "leverage",
+      "tie_id": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "trials": [
+        {
+          "mode": "miss",
+          "wall_ms": 317.15611505508423,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1730.8134765625,
+          "hits": 0,
+          "revisions": 18
+        },
+        {
+          "mode": "reject",
+          "wall_ms": 1873.7445781230927,
+          "fallbacks": 1,
+          "expected": 1,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 3380.31494140625,
+          "hits": 12,
+          "revisions": 18
+        },
+        {
+          "mode": "resume",
+          "wall_ms": 284.698881149292,
+          "fallbacks": 0,
+          "expected": 0,
+          "id_diff": 0,
+          "last_logit_diff": 0,
+          "kv": {
+            "words": 0,
+            "max_abs": 0.0,
+            "total": 855638016
+          },
+          "req_increment_mib": 1731.1875,
+          "hits": 12,
+          "revisions": 18
+        }
+      ],
+      "setup": {
+        "preparation_ms": 22.5944082736969,
+        "capture_ms": 182.50596570968628,
+        "resident_increment_mib": 1730.8115234375,
+        "build_peak_increment_mib": 1904.95751953125
+      }
+    }
+  ],
+  "pack_ms": 538.3585298061371,
+  "metrics": {
+    "guard_checks": 160,
+    "requests": 45,
+    "forced_fallbacks": 15,
+    "mismatch": 0
+  },
+  "scope": "Separate injected tests on one validation group per shape. Poison storage before forced misses and rejections. Compare all returned greedy IDs, last score vector and complete live cache with original, including first request after rejection. Unpaired component and stress timings are diagnostic only."
+}

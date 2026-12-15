@@ -1,0 +1,128 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "module": "frozen_time",
+  "builder": "frozen",
+  "final_seed": 771803,
+  "shapes": [
+    [
+      1,
+      512
+    ],
+    [
+      1,
+      8192
+    ],
+    [
+      4,
+      512
+    ]
+  ],
+  "sizes": [
+    [
+      1,
+      512,
+      35
+    ],
+    [
+      1,
+      8192,
+      21
+    ],
+    [
+      4,
+      512,
+      35
+    ]
+  ],
+  "names": [
+    "native",
+    "incumbent",
+    "nearest",
+    "margin",
+    "full",
+    "isotropic",
+    "rivals"
+  ],
+  "cohorts": {
+    "A": [
+      "native",
+      "incumbent",
+      "nearest",
+      "margin",
+      "full",
+      "isotropic",
+      "rivals"
+    ],
+    "B": [
+      "native",
+      "incumbent",
+      "frequency",
+      "mass",
+      "leverage",
+      "vote",
+      "direct"
+    ]
+  },
+  "rank": 128,
+  "ridge": 0.1,
+  "landmarks": 64,
+  "scale": 0.5,
+  "map_source": "16470bcd-dd73-4904-abcc-87b4d3739486",
+  "map_hash": "d0f8c439aa6d8a44ba2b4472ce58bdb6c7cafc905f6a5539d180e66f07df034a",
+  "packed_source": "ff9b463f-d17c-4857-8194-77df7f2b38b4",
+  "packed_hash": {
+    "nearest": "2d63db21bb7153b8117c75f09d3a0babe0b6a11f1764711cf4fd0bba8be7f216",
+    "all": "db49f8aba02c0283f2df27f880f5405768dd26258ecc64b587128bf953fac259",
+    "margin": "1f8d7b929277eae0f8503a4cefac9b80725ab8af6f245798717da9b2a0c56708"
+  },
+  "layout": [
+    64,
+    128,
+    4,
+    3
+  ],
+  "list_source": "670d9775-96c9-4233-b41b-53dbf3798f25",
+  "list_hash": "4c639bc698ace599a9f08b3e8799eb0514a67b3494648a3dc5d7ef30a673c856",
+  "rows": 24576,
+  "prior": [
+    "https://arxiv.org/abs/2307.13304",
+    "https://arxiv.org/abs/2207.00112",
+    "https://arxiv.org/abs/2303.08112",
+    "https://arxiv.org/abs/2609.23033",
+    "https://arxiv.org/abs/2612.16478",
+    "https://aclanthology.org/2025.acl-long.198/",
+    "https://doi.org/10.1137/040607277"
+  ],
+  "freeze_hash": "3264384d6cb716e4cfe816c2adf4759cf916a16773c162b6b76cb09ed5f428cf",
+  "other_valid": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+  "references": {
+    "b1c512": {
+      "run": "e3b24143-920b-4eb8-8e43-db6009056203",
+      "commit": "e323147ea784228dff02ffe62ec24329ac98e2d544d6d94cd18a697dd4111773"
+    },
+    "b1c8192": {
+      "run": "2575075d-800b-4bd9-a0b9-42732f67b0ee",
+      "commit": "086087f18f5bdc032707199bc0d276a7805542f829804b6782646a9ec042bae8"
+    },
+    "b4c512": {
+      "run": "fd79602d-4bb4-42d8-ad67-12efa07c57be",
+      "commit": "c0d2a8179f2e14db2a19e657331886c2ebb835003c594e11e4ccb3eb64d1e7fa"
+    }
+  },
+  "cohort": "A",
+  "repeats": [
+    2,
+    2
+  ],
+  "audit_groups": 2,
+  "isolate": true,
+  "units": 211,
+  "question": "Which frozen implementation in cohort A beats four-pass original on both full requests and per-step wall time?",
+  "control": "Fresh unmodified original model, Fused and immediate rank, rounding or vote controls. Two balanced reverse-order passes per timing endpoint.",
+  "falsify": "Reject changed IDs or incorrect audit results. Credit a numerical ingredient separately from the original comparison only against its paired ablation."
+}

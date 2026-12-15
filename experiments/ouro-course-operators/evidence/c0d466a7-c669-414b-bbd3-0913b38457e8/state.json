@@ -1,0 +1,43 @@
+{
+  "run": "c0d466a7-c669-414b-bbd3-0913b38457e8",
+  "commit": "4e053a0c9adf1d75cac95a81f463d4847e0620801bd36e04cbe30f1d2355b4e6",
+  "experiment": "price-interval-verification-with-sparse-repair",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "cert_price",
+    "evaluation_source": {
+      "source": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+      "source_commit": "3c4abe8464366b748f10b79a44f8fc90b7fc9e1af2552c399e1ae9998769fd86"
+    },
+    "units": 8,
+    "question": "Can interval refinement pay for itself including replay of rejected rows?",
+    "control": "Stock BF16 projection with argmax, unchecked INT8, straight Cauchy and sixteen-block Cauchy.",
+    "falsify": "Drop if extraction and refinement alone cost more than dense. Any incorrect certified choice precludes live use.",
+    "prior": [
+      "https://doi.org/10.5281/zenodo.23147446"
+    ]
+  },
+  "key": "f99432ca9adc410d78d64f35baf182b9d0fd4ab4ad661115f46ff598407093d8",
+  "started": 1797347141.8414757,
+  "status": "complete",
+  "gpu": {
+    "index": "2",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797347152.5117178,
+  "peak_mib": 5267.65771484375,
+  "result_sha": "580adbe628e60f319a837fc88af1a16dcece103f6d071ca6633fbdf979356ed0",
+  "ended": 1797347156.1248486
+}

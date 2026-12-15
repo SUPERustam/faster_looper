@@ -1,0 +1,43 @@
+{
+  "run": "f64c90d0-f8b7-46e8-bcdc-ad03f841991e",
+  "commit": "f83350caf766c03542dfd2aad2f75400d7fe1d3143ca8af10ee953dfea072585",
+  "experiment": "prefix-ridge-with-recycled-block-krylov-directio",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "prefix_krylov",
+    "landmarks": 64,
+    "scale": 0.5,
+    "ridge": 0.1,
+    "units": 33,
+    "question": "Do locally repeated prefix depth changes improve draft accuracy, and can a recycled preconditioned Krylov solution earn its cost against direct Cholesky?",
+    "control": "Direct draft, nearest neighbor and normalized vote, direct Cholesky, CG, Nyström-PCG and prefix Krylov augmentation on the same SPD kernel.",
+    "falsify": "Drop the solve if even exact kernel ridge is inferior at zero setup cost or if simpler no-solve controls are better. Reject iterative methods when their overhead exceeds direct solution.",
+    "prior": [
+      "https://doi.org/10.1137/040607277",
+      "https://arxiv.org/abs/2303.08112"
+    ]
+  },
+  "key": "cef04de3f788ee2215cc58f0758e42d5ace413e40f183e675d26ca8a7fed42c8",
+  "started": 1797345373.1577692,
+  "status": "complete",
+  "gpu": {
+    "index": "1",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797345383.3636653,
+  "peak_mib": 3373.25830078125,
+  "result_sha": "9e618cdc75f2c3e484e848ac8b4a1a5c064b26bb677251e0b7ea4bb6e137d4da",
+  "ended": 1797345391.0334594
+}

@@ -1,0 +1,20 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "module": "cert_price",
+  "evaluation_source": {
+    "source": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+    "source_commit": "3c4abe8464366b748f10b79a44f8fc90b7fc9e1af2552c399e1ae9998769fd86"
+  },
+  "units": 8,
+  "question": "Can interval refinement pay for itself including replay of rejected rows?",
+  "control": "Stock BF16 projection with argmax, unchecked INT8, straight Cauchy and sixteen-block Cauchy.",
+  "falsify": "Drop if extraction and refinement alone cost more than dense. Any incorrect certified choice precludes live use.",
+  "prior": [
+    "https://doi.org/10.5281/zenodo.23147446"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "run": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "experiment": "course-nla-four-pass-operator-traces",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "module": "capture",
+    "sizes": {
+      "train": [
+        [
+          1,
+          512,
+          32
+        ],
+        [
+          1,
+          8192,
+          8
+        ],
+        [
+          4,
+          512,
+          4
+        ]
+      ],
+      "validation": [
+        [
+          1,
+          512,
+          16
+        ],
+        [
+          1,
+          8192,
+          8
+        ],
+        [
+          4,
+          512,
+          4
+        ]
+      ]
+    },
+    "deep_groups": 3,
+    "control": "Native four passes and FusedHybrid (0b11ab6) using all original rows, same three workloads",
+    "question": "Do the live four-pass reference and the Fused policy agree on independent validation trajectories?",
+    "falsify": "Stop promotion on any changed prediction, live cache entry or final score. Do not select on the test split.",
+    "units": 73
+  },
+  "key": "5a05434743c1bf128d449aaf60b95d641155196599137f9454a31bba8294616d",
+  "started": 1797344249.3934183,
+  "status": "complete",
+  "gpu": {
+    "index": "0",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797344258.352258,
+  "peak_mib": 15611.29345703125,
+  "result_sha": "0da1371eef40fbc2cda8a85aaeaf573de3e41759165043baec414afffc5931ae",
+  "ended": 1797344391.4247193
+}

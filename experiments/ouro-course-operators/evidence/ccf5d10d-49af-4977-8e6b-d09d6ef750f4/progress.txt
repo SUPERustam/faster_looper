@@ -1,0 +1,20 @@
+::orx:: {"phase": "setup", "step": 0, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 1, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 2, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 3, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 4, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 0, "of": 13, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 1, "of": 13, "unit": "checks", "m": {"checks": 1}}
+::orx:: {"phase": "evaluate", "step": 2, "of": 13, "unit": "checks", "m": {"checks": 2}}
+::orx:: {"phase": "evaluate", "step": 3, "of": 13, "unit": "checks", "m": {"checks": 3}}
+::orx:: {"phase": "evaluate", "step": 4, "of": 13, "unit": "checks", "m": {"checks": 4}}
+::orx:: {"phase": "evaluate", "step": 5, "of": 13, "unit": "checks", "m": {"checks": 5}}
+::orx:: {"phase": "evaluate", "step": 6, "of": 13, "unit": "checks", "m": {"checks": 6}}
+::orx:: {"phase": "evaluate", "step": 7, "of": 13, "unit": "checks", "m": {"checks": 7}}
+::orx:: {"phase": "evaluate", "step": 8, "of": 13, "unit": "checks", "m": {"checks": 8}}
+::orx:: {"phase": "evaluate", "step": 9, "of": 13, "unit": "checks", "m": {"checks": 9}}
+::orx:: {"phase": "evaluate", "step": 10, "of": 13, "unit": "checks", "m": {"checks": 10}}
+::orx:: {"phase": "evaluate", "step": 11, "of": 13, "unit": "checks", "m": {"checks": 11}}
+::orx:: {"phase": "evaluate", "step": 12, "of": 13, "unit": "checks", "m": {"checks": 12}}
+::orx:: {"phase": "evaluate", "step": 13, "of": 13, "unit": "checks", "m": {"checks": 13, "anchor_error_pct": 235.49687675617986, "fixed_error_pct": 505.0010430236692, "incremental_error_pct": 474.55474866443666, "prefix_svd_error_pct": 467.2592534898922, "min_rank": 246.0, "exact_vectors": 1, "n_queries": 3456}}
+FINISH complete 14.844000816345215 3824.7099609375

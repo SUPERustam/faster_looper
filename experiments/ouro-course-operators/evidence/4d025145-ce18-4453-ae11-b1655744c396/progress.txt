@@ -1,0 +1,20 @@
+::orx:: {"phase": "setup", "step": 0, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 1, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 2, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 3, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "setup", "step": 4, "of": 4, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 0, "of": 13, "unit": "checks", "m": {"checks": 0}}
+::orx:: {"phase": "evaluate", "step": 1, "of": 13, "unit": "checks", "m": {"checks": 1}}
+::orx:: {"phase": "evaluate", "step": 2, "of": 13, "unit": "checks", "m": {"checks": 2}}
+::orx:: {"phase": "evaluate", "step": 3, "of": 13, "unit": "checks", "m": {"checks": 3}}
+::orx:: {"phase": "evaluate", "step": 4, "of": 13, "unit": "checks", "m": {"checks": 4}}
+::orx:: {"phase": "evaluate", "step": 5, "of": 13, "unit": "checks", "m": {"checks": 5}}
+::orx:: {"phase": "evaluate", "step": 6, "of": 13, "unit": "checks", "m": {"checks": 6}}
+::orx:: {"phase": "evaluate", "step": 7, "of": 13, "unit": "checks", "m": {"checks": 7}}
+::orx:: {"phase": "evaluate", "step": 8, "of": 13, "unit": "checks", "m": {"checks": 8}}
+::orx:: {"phase": "evaluate", "step": 9, "of": 13, "unit": "checks", "m": {"checks": 9}}
+::orx:: {"phase": "evaluate", "step": 10, "of": 13, "unit": "checks", "m": {"checks": 10}}
+::orx:: {"phase": "evaluate", "step": 11, "of": 13, "unit": "checks", "m": {"checks": 11}}
+::orx:: {"phase": "evaluate", "step": 12, "of": 13, "unit": "checks", "m": {"checks": 12}}
+::orx:: {"phase": "evaluate", "step": 13, "of": 13, "unit": "checks", "m": {"checks": 13, "blocks": 221184, "actual_pct": 2.2790979456018516, "contradictions": 0, "norm_pct": 0.0, "delta_pct": 0.0, "svd_pct": 0.0, "mass_oracle_pct": 0.16321252893518517}}
+FINISH complete 13.966999053955078 4015.21044921875

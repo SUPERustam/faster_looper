@@ -1,0 +1,56 @@
+{
+  "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 441970,
+  "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+  "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+  "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+  "module": "original",
+  "builder": "int8_head",
+  "names": [
+    "native",
+    "incumbent",
+    "nearest",
+    "margin"
+  ],
+  "evaluation_source": {
+    "source": "d00227f7-4eaf-459a-b9f9-16c6ce2d4613",
+    "source_commit": "3c4abe8464366b748f10b79a44f8fc90b7fc9e1af2552c399e1ae9998769fd86"
+  },
+  "shapes": [
+    [
+      1,
+      512
+    ],
+    [
+      1,
+      8192
+    ],
+    [
+      4,
+      512
+    ]
+  ],
+  "repeats": [
+    2,
+    2
+  ],
+  "audit_groups": 2,
+  "units": 128,
+  "isolate": true,
+  "packed_source": "ff9b463f-d17c-4857-8194-77df7f2b38b4",
+  "packed_hash": {
+    "nearest": "2d63db21bb7153b8117c75f09d3a0babe0b6a11f1764711cf4fd0bba8be7f216",
+    "all": "db49f8aba02c0283f2df27f880f5405768dd26258ecc64b587128bf953fac259",
+    "margin": "1f8d7b929277eae0f8503a4cefac9b80725ab8af6f245798717da9b2a0c56708"
+  },
+  "layout": [
+    64,
+    128,
+    4,
+    3
+  ],
+  "question": "Does the integer draft system beat unmodified four-pass Ouro, and how much is inherited?",
+  "control": "Fresh unmodified pilot model, separately packed identical Fused, nearest INT8 and margin LDLQ. Same live prompts across all four methods.",
+  "falsify": "An output difference rejects a quality-preserving claim. Count a four-pass speed improvement only in paired original comparisons, with separate attribution to controls."
+}

@@ -1,0 +1,2 @@
+# Preserve whitespace in the inherited, hash-pinned CUDA source.
+src/campaign/fast_ouro/ordered.cu -whitespace

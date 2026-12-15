@@ -1,0 +1,47 @@
+{
+  "run": "ccf5d10d-49af-4977-8e6b-d09d6ef750f4",
+  "commit": "166a23edc286b986a66c90eb3d5d4afe5f862dddc37f97a34f3e1372674b4c68",
+  "experiment": "streaming-low-rank-innovations-in-long-kv",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "kv_update",
+    "layers": [
+      0,
+      11,
+      23
+    ],
+    "rank": 32,
+    "units": 13,
+    "question": "Can a streaming rank-32 joint KV innovation replace dense history while preserving BF16 attention outputs?",
+    "control": "Direct first-loop reuse, fixed training eigenbasis and hindsight per-prefix optimum. Original historical KV rows and exact recent rows.",
+    "falsify": "Require the prefix-tail norm to fit the BF16 budget and no changed attention words before attempting cache substitution.",
+    "prior": [
+      "https://arxiv.org/abs/2612.02990",
+      "https://arxiv.org/abs/2610.10381",
+      "https://arxiv.org/abs/2611.14246"
+    ]
+  },
+  "key": "83e57ef183969eb0a9066d426aebdb8cf5100a54e26d0782cbaf149783097c4c",
+  "started": 1797344736.247179,
+  "status": "complete",
+  "gpu": {
+    "index": "2",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797344746.057805,
+  "peak_mib": 3824.7099609375,
+  "result_sha": "15030e8bbd78c393ab864b6c4d1059b60788164710f819554bc85eff72e834de",
+  "ended": 1797344751.0911798
+}

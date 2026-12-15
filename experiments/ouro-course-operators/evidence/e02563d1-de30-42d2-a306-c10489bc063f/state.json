@@ -1,0 +1,42 @@
+{
+  "run": "e02563d1-de30-42d2-a306-c10489bc063f",
+  "commit": "db1adbc3b6b8ec31ae183d3087a6c9a1ee4b62032c51239db2dafcc496d43ff3",
+  "experiment": "cohort-bounds-with-a-live-score-witness",
+  "job": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "seed": 441970,
+    "course": "f3d007405743c90ece9bf6791bcd01d41f379190",
+    "source": "61ebaa62-ea2d-4433-b423-1648ba497656",
+    "source_commit": "6484320ae6debf20ab2bf0148f758d31f5dc0460511234c711faf5e319d66b11",
+    "module": "group_bound",
+    "rank": 128,
+    "group": 64,
+    "units": 7,
+    "question": "Can residual-sorted or calibration-grouped certificates with a live threshold pay for themselves after shared readout intersections?",
+    "control": "B1, norm ordering and raw previous scores without the subspace, a group envelope and the exact-score upper bound. Test actual B4 h3 traffic plus B1 scheduling.",
+    "falsify": "Stop if joint group rejection cannot pay for even idealized metadata. Drop B1 when all nonterminal eligible waves require a full first-depth RHS.",
+    "prior": [
+      "https://arxiv.org/abs/1706.01449",
+      "https://doi.org/10.1145/3035918.3064009"
+    ]
+  },
+  "key": "f9d01fbe89e9adb4db9f9cfa7a9e98e3fda85f30d305337c903c9ec49f566c63",
+  "started": 1797345373.1298184,
+  "status": "complete",
+  "gpu": {
+    "index": "0",
+    "name": "NVIDIA H100 80GB HBM3"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "ready": 1797345382.9216647,
+  "peak_mib": 5244.4912109375,
+  "result_sha": "d1986a75e8296a35d4315ee293c077446d7e96fc94c3ce95e8146f96601b5dbe",
+  "ended": 1797345383.5707018
+}
