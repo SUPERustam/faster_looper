@@ -29,12 +29,12 @@ def data(split):
     articles=[]
     for row in rows:
         s=row.strip()
-        if re.match(r'^= [^=].* [^=] =$',s):articles.append([])
+        if s.startswith('= ') and not s.startswith('= =') and s.endswith(' ='):articles.append([])
         if articles:articles[-1].append(row)
     assert len(articles)>10
     ids=tok(['\n'.join(a)+'\n' for a in articles],add_special_tokens=False,verbose=False)['input_ids']
     ends=np.cumsum([len(x) for x in ids])
-    return torch.tensor(sum(ids,[]),dtype=torch.long),ends
+    return torch.tensor([v for a in ids for v in a],dtype=torch.long),ends
 def prompts(d,b,n,offset):
     ids,ends=d
     starts=[(offset+i*(len(ids)//b))%(len(ids)-n-33) for i in range(b)]
