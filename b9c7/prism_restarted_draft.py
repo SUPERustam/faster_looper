@@ -168,6 +168,7 @@ def main():
     counts[0] = 0
     counts[3] = 0
     activity = (counts / counts.sum()).cuda()
+    verifier = PacketVerifier(model, 8192)
     drafters = {
         "factor_free": FactorFreeDraft(model, 1, 8192),
         "unguarded": AuditPackedDraft(model, 1, 8192, activity),
