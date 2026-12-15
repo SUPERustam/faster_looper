@@ -76,3 +76,17 @@ extern "C" int merge8(const float* scores, const int* ids, const __nv_bfloat16* 
     finish<<<4,256,0,stream>>>(scores,ids,h,w,out,audit_ids,audit_vals);
     return static_cast<int>(cudaGetLastError());
 }
+
+__global__ void encode_wave_status(const long long* slots, const long long* done, int* result) {
+    unsigned code = static_cast<unsigned>(*done) << 20;
+    for (unsigned i = 0; i < 4; ++i) {
+        code |= static_cast<unsigned>(slots[i] + 1) << (5 * i);
+    }
+    *result = static_cast<int>(code);
+}
+
+extern "C" int wave_status(const long long* slots, const long long* done,
+                           int* result, cudaStream_t stream) {
+    encode_wave_status<<<1, 1, 0, stream>>>(slots, done, result);
+    return static_cast<int>(cudaGetLastError());
+}

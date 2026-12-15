@@ -1,7 +1,10 @@
+from ctypes import c_void_p
 import torch
 from common import base, load, native, record, report
-from dispatch import Dispatch
+from dispatch import Dispatch, lib
 from lookahead import plan, successors
+
+lib.wave_status.argtypes = [c_void_p] * 4
 
 START = (0, -1, -1, -1)
 
@@ -27,18 +30,20 @@ def compile_policy():
 class Lookahead(Dispatch):
     def capture_library(self, policy):
         self.policy = policy
-        shifts = torch.arange(4, device='cuda', dtype=torch.int32) * 5
+        assert self.p.shape == (4,1) and self.p.is_contiguous() and self.done.numel() == 1
         for self.short in (False, self.tiled):
             self.tick()
         torch.cuda.synchronize()
         for route in sorted(set(policy.values())):
             graph = torch.cuda.CUDAGraph()
+            status = torch.empty((), device=self.p.device, dtype=torch.int32)
             with torch.cuda.graph(graph):
                 for kind in route:
                     self.short = self.tiled and kind == 'I'
-                    done = self.tick()
-                slots = (self.p[:,0]+1).int() << shifts
-                status = slots.sum(dtype=torch.int32) | (done.int() << 20)
+                    self.tick()
+                rc = lib.wave_status(self.p.data_ptr(), self.done.data_ptr(), status.data_ptr(),
+                                     torch.cuda.current_stream().cuda_stream)
+                assert rc == 0
             self.graphs[route] = graph, status
 
     def request(self, prompt, forced=False):
@@ -57,6 +62,9 @@ class Lookahead(Dispatch):
             if (code >> 20) == 31:
                 return self.ids[:,:32]
             state = tuple(((code >> (5*i)) & 31)-1 for i in range(4))
+            if state not in self.policy:
+                raise RuntimeError(f"unreachable packed state {state} after {route}, word={code}, "
+                                   f"live slots={self.p.flatten().tolist()}, commits={self.done.item()}")
         raise RuntimeError('wave exceeded tick budget')
 
 
