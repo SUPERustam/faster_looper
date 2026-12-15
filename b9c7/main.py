@@ -1,36 +1,30 @@
-from bench import *
-from columns import *
+from transfer import *
 @torch.inference_mode()
 def run():
-    report(phase='operands',of=2,step=0)
-    m=load();d=data('validation')
-    sample=down_rows(m)
-    plans={}
-    for i,r in enumerate([32,64]):
-        plans[r]=tune(m,r,sample)
-        report(step=i+1,of=2)
-    del sample
-    b,n=4,512
-    report(phase='audit',step=0,of=2)
-    for it,st in enumerate([138957,63096]):
-        xx,starts=prompts(d,b,n,st);x=xx[:,:n].cuda()
-        ref=native(m,x,keep=True)
-        for name in ['control','reduce2','group2','tuned2','group4','tuned4']:
-            if name in ['control','reduce2']:a=build(m,b,n,name)
-            else:
-                w=int(name[-1]);plan,idx=plans[w*16]
-                if name.startswith('tuned') and idx is None:continue
-                a=Grouped(m,b,n,w,True,plan,idx if name.startswith('tuned') else None)
-                a.capture();sync()
-            a(x)
-            times=[timed(a,x) for _ in range(3)]
-            audit=a.audit(*ref)
-            forced=force_audit(a,x,ref)
-            exchange=force_exchange(a,x,ref) if hasattr(a,'swaps') else None
-            print(name,it,[round(q['ms'],3) for q in times],audit,forced['kv_bad'],None if exchange is None else exchange['kv_bad'])
-            record('verify',b=b,n=n,mode=name,starts=starts,timing=times,audit=audit,forced=forced,exchange=exchange)
-            del a
-            gc.collect()
-        del ref
-        report(step=it+1,m={'request_ms':statistics.median(v['ms'] for v in times)})
+    torch.set_float32_matmul_precision('highest')
+    for name in ['tiny','qwen']:
+        report(phase=name,step=0,of=4)
+        torch.cuda.empty_cache();sync();clockstart=clock()
+        net=Peer(name);sync()
+        settings=dict(name=name,repo=net.repo,rev=net.sha,model=type(net.m).__name__,tokenizer=type(net.tokenizer).__name__,
+                      total=sum(p.numel() for p in net.m.parameters()),n=net.n,stages=net.stages,layers=net.depth,load=clock()-clockstart,
+                      dtype='float32',precision=torch.get_float32_matmul_precision(),cache=False,attention='PyTorch SDPA automatic',torch=torch.__version__,cuda=torch.version.cuda,transformers=transformers.__version__)
+        print(settings);record('settings',**settings)
+        n=net.n;d=net.dataset('validation')
+        cold=timed(lambda x:peer_native(net,x),d[0][800:800+n][None].cuda())
+        record('cold',name=name,**cold)
+        for j in range(4):
+            start=len(d[0])//4*j+5281
+            x=d[0][start:start+n][None].cuda();labels=d[0][start+n:start+n+32][None].cuda()
+            key=dict(name=name,n=n,j=j,start=start,articles=np.searchsorted(d[1],[start,start+n-1,start+n,start+n+31],side='right').tolist())
+            z=timed(lambda xx:peer_native(net,xx),x)
+            print('native',name,j,z['ms'],z['decode_ms'])
+            record('timing',**key,**z)
+            ids,_,logits=generate(net,x)
+            if j==0:inspect(net,x,logits,ids,key)
+            _,_,teacher=generate(net,x,labels)
+            sc=qmetrics(teacher,teacher,labels)
+            record('quality',**key,**sc,target=labels.tolist(),greedy_repeat_bad=int((torch.tensor(z['ids'])!=ids).sum()))
+            report(step=j+1,m={'request_ms':z['ms']})
+        del net
 run()
