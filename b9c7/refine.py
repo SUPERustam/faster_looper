@@ -19,7 +19,7 @@ class Refine(Fast):
             scale = x.abs().amax(-1,keepdim=True).clamp_min(1e-12)/127
             q = (x/scale).round().clamp(-127,127).to(torch.int8)
             # The positive per-input scale is common to all candidates.
-            padded = torch.nn.functional.pad(q,(0,0,0,12))
+            padded = torch.nn.functional.pad(q,(0,0,0,28))
             approximate = torch._int_mm(padded,self.quant)[:4].float()*self.scales
             if self.route == 'coarse':
                 draft = approximate.argmax(-1,keepdim=True)
