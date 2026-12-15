@@ -136,7 +136,7 @@ def checked_request(model, drafter, verifier, prompt, force_id=None):
 
 
 def main():
-    assert os.environ["CUDA_VISIBLE_DEVICES"] == "3" and torch.cuda.device_count() == 1
+    assert os.environ["CUDA_VISIBLE_DEVICES"] == "2" and torch.cuda.device_count() == 1
     torch.set_float32_matmul_precision("highest")
     model = load()
     paths = sorted((base / "traces").glob("validation*_0.pt"))
