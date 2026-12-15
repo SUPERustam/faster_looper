@@ -2,7 +2,10 @@ from fast import *
 import triton
 import triton.language as tl
 @triton.jit
-def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr,OFF:tl.constexpr):
+def _score(
+    K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,QBAR,LOGITS,
+    N:tl.constexpr,B:tl.constexpr,OFF:tl.constexpr,STOP:tl.constexpr,GATED:tl.constexpr,
+):
     bh=tl.program_id(0)
     h=bh%16
     t=tl.program_id(1)*B+tl.arange(0,B)
@@ -17,8 +20,12 @@ def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr,OFF:tl.co
         v+=tl.load(vs[i]+idx).to(tl.float32)*tl.load(W+64+h*4+i)
     k=k.to(tl.bfloat16).to(tl.float32)
     v=v.to(tl.bfloat16).to(tl.float32)
+    if GATED:
+        qbar=tl.load(QBAR+bh*128+d)
+        logit=tl.sum(k*qbar[None,:],1)*0.08838834764831845
+        tl.store(LOGITS+bh*N+t,logit)
     score=tl.full((B,),0.,tl.float32)
-    for i in tl.static_range(OFF,4):
+    for i in tl.static_range(OFF,STOP):
         dk=tl.load(ks[i]+idx).to(tl.float32)-k*tl.load(W+h*4+i)
         dv=tl.load(vs[i]+idx).to(tl.float32)-v*tl.load(W+64+h*4+i)
         rv=tl.load(Q+(h*4+i)*128+d)
@@ -45,18 +52,22 @@ def _pack(X0,X1,X2,X3,W,IX,C,E,N:tl.constexpr,R:tl.constexpr,BS:tl.constexpr,B:t
             z+=tl.load(xs[i]+idx).to(tl.float32)*tl.load(W+h*4+i)
         tl.store(C+((b*(N-R)+t[:,None]-R)*16+h)*128+d[None,:],z)
 @triton.jit
-def _merge(Y,L,Z,M,W,O,B:tl.constexpr):
+def _merge(Y,L,Z,M,W,O,B:tl.constexpr,START:tl.constexpr,COUNT:tl.constexpr):
     p=tl.program_id(0)
     d=tl.arange(0,128)
     h=p%16
     i=p//16//B
     b=p//16%B
-    a=tl.load(L+p)
-    c=tl.load(M+(b*16+h)*4+i)
-    f=tl.sigmoid(c-a)
     v=tl.load(Y+p*128+d).to(tl.float32)
-    z=tl.load(Z+((b*4+i)*16+h)*128+d).to(tl.float32)
-    tl.store(O+p*128+d,v+f*(z*tl.load(W+h*4+i)-v))
+    if COUNT==4 or ((i>=START)&(i<START+COUNT)):
+        lane=i-START
+        a=tl.load(L+p)
+        c=tl.load(M+(b*16+h)*COUNT+lane)
+        f=tl.sigmoid(c-a)
+        z=tl.load(Z+((b*COUNT+lane)*16+h)*128+d).to(tl.float32)
+        v=v+f*(z*tl.load(W+h*4+i)-v)
+    tl.store(O+p*128+d,v)
+
 class Panel(Fast):
     def __init__(self,m,b,n,kind='rank',frac=.125):
         self.used=64+round((n-64)*frac/16)*16
@@ -80,10 +91,18 @@ class Panel(Fast):
     def pack(self,cache):
         n=self.n;b=self.b;R=self.used
         score=torch.empty((b,16,n),device='cuda',dtype=torch.float32)
+        query=getattr(self,'common_query',None)
+        gated=query is not None
+        logits=torch.empty_like(score) if gated else score
+        score_stop=getattr(self,'score_stop',4)
         for j in range(24):
             k=cache.key_cache[j::24];v=cache.value_cache[j::24]
             assert all(x.stride(1)==128 and x.stride(2)==2048 for x in k+v)
-            _score[(b*16,n//8)](*k,*v,self.w[j],self.q2[j],score,n,8,int(self.late))
+            qbar=query[j] if gated else score
+            _score[(b*16,n//8)](*k,*v,self.w[j],self.q2[j],score,qbar,logits,n,8,int(self.late),score_stop,gated)
+            if gated:
+                centered=logits-logits[...,8:-56].mean(dim=-1,keepdim=True)
+                score.mul_((2*centered).clamp(-math.log(2),math.log(2)).exp())
             ix=torch.argsort(score,dim=-1,descending=True)
             for i,arr in enumerate([k,v]):
                 if self.late:self.first[i,j,:,:n].copy_(arr[0].transpose(1,2))
@@ -91,10 +110,26 @@ class Panel(Fast):
     def attention(self,j,q,K,V,lens):
         b=self.b
         y,l=flash_attn_with_kvcache(q,K.flatten(0,1),V.flatten(0,1),cache_seqlens=lens,return_softmax_lse=True)
-        qs=(q.view(4,b,16,128).transpose(0,1)*self.qw[j]).to(q.dtype).contiguous()
-        z,m=flash_attn_with_kvcache(qs,self.c[0,j],self.c[1,j],return_softmax_lse=True)
+        layout=getattr(self,'common_query_layout','four')
+        start=0 if layout=='four' else 1
+        stop=4 if layout=='four' else 3
+        count=stop-start
+        stages=q.view(4,b,16,128).transpose(0,1)
+        qs=(stages[:,start:stop]*self.qw[j,:,start:stop]).to(q.dtype)
+        if layout=='grouped':
+            # FlashAttention assigns consecutive query heads to the same KV head.
+            qs=qs.transpose(1,2).reshape(b,1,16*count,128)
+        else:
+            qs=qs.contiguous()
+        shared_lens=self.shared_lens if self.guard_idle_shared else None
+        z,m=flash_attn_with_kvcache(
+            qs,self.c[0,j],self.c[1,j],cache_seqlens=shared_lens,return_softmax_lse=True,
+        )
+        if layout=='grouped':
+            z=z.reshape(b,16,count,128).transpose(1,2).contiguous()
+            m=m.reshape(b,16,count).contiguous()
         o=torch.empty_like(y)
-        _merge[(b*64,)](y,l,z,m,self.w[j,1],o,b)
+        _merge[(b*64,)](y,l,z,m,self.w[j,1],o,b,start,count)
         if self.late:
             first=self.first[:,j]
             o[:b].copy_(flash_attn_with_kvcache(q[:b],first[0],first[1],cache_seqlens=self.l0,num_splits=self.sp))
