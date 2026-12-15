@@ -18,4 +18,5 @@ fi
 cp *.cu "$OUT/"
 time /usr/local/cuda/bin/nvcc -O3 -arch=sm_90 --shared -Xcompiler -fPIC norm.cu controller.cu -o /tmp/b9c7/$(cat round).so
 source buildsib.sh
+source buildlt.sh
 python -u main.py
