@@ -6,36 +6,6 @@ def log(**kw):
 def run():
     t=torch.load(base/'native/trace.pt',map_location='cpu',weights_only=True)
     js=[0,5,11,17,22,23]
-    if worker==0:
-        for j in js:
-            x=t[f'{j}_x'].cuda().float().flatten(1,2)
-            a,b=x[2]-x[1],x[3]-x[2]
-            _,s,v=torch.linalg.svd(a,full_matrices=False)
-            sb=torch.linalg.svdvals(b)
-            for k in [16,64,256]:
-                log(j=j,k=k,transfer=float((b@v[:k].T).square().sum()/b.square().sum()),oracle=float(sb[:k].square().sum()/sb.square().sum()),cos=float(F.cosine_similarity(a,b).mean()))
-    if worker==1:
-        m=load()
-        h=t['h'].cuda().float().flatten(1,2)
-        def pred(x):return m.lm_head(x.bfloat16()).argmax(-1)
-        y=pred(h[-1,512:])
-        for i in [0,1,2]:
-            a,b=h[i,:512],h[-1,:512]
-            x=h[i,512:]
-            def test(name,z):log(i=i,method=name,agree=(pred(z)==y).float().mean().item(),err=float((z-h[-1,512:]).norm()/h[-1,512:].norm()))
-            test('stale',x)
-            test('mean',x+(b-a).mean(0))
-            if i:
-                d=a-h[i-1,:512]
-                test('secant',x+(x-h[i-1,512:])*((b-a)*d).sum()/d.square().sum())
-            for reg in [.001,.03,.3,1,5,20]:
-                gram=a@a.T
-                corr=torch.linalg.solve(gram+reg*gram.diag().mean()*torch.eye(len(a),device='cuda'),b-a)
-                test('ridge'+str(reg),x+(x@a.T)@corr)
-            for k in [1,8,32]:
-                att,ix=F.normalize(x)@F.normalize(a).T,None
-                val,ix=att.topk(k)
-                test('local'+str(k),x+((b-a)[ix]*torch.softmax(val*10,-1).unsqueeze(-1)).sum(1))
     if worker==2:
         m=load()
         # Last query, post-RoPE K. Relative rotations preserve norms.
@@ -54,23 +24,46 @@ def run():
             exact=z[3].unflatten(-1,(16,32)).logsumexp(-1)
             for name,g in [('prior',bound.unflatten(-1,(16,32)).logsumexp(-1)),('ball',ball+math.log(32)),('oracle',exact)]:
                 rel=g-z[3].logsumexp(-1,keepdim=True)
-                log(j=j,name=name,skip1e4=float((rel<math.log(1e-4/16)).float().mean()),skip1e12=float((rel<math.log(1e-12/16)).float().mean()),slack=float((g-exact).mean()))
-    if worker==3:
-        m=load();d=data('train');print('corrected',len(d[0]),len(d[1]))
-        for typ in ['qkv','ff']:
-            for n in [1,2,3,4,8,16,32,512]:
-                counts=torch.zeros(3,device='cuda',dtype=torch.long)
+                log(j=j,method=name,skip1e4=float((rel<math.log(1e-4/16)).float().mean()),skip1e12=float((rel<math.log(1e-12/16)).float().mean()),slack=float((g-exact).mean()))
+    if worker==0:
+        m=load()
+        for b in [1,4]:
+            for n in [2,3,4,8]:
+                for kind in ['down','head','o']:
+                    cnt=torch.zeros(2,dtype=torch.long,device='cuda')
+                    for j in js:
+                        layer=m.model.layers[j]
+                        w={'head':m.lm_head,'down':layer.mlp.down_proj,'o':layer.self_attn.o_proj}[kind]
+                        if kind=='head':x=t['h']
+                        elif kind=='down':x=F.silu(t[f'{j}_gate'].cuda())*t[f'{j}_up'].cuda()
+                        else:x=t[f'{j}_x']
+                        x=x.cuda().flatten(0,2)
+                        for off in range(0,1024,64):
+                            y=x[off:off+b*n]
+                            a=w(y);z=torch.cat([w(v) for v in y.split(b)])
+                            cnt[0]+=(a!=z).sum();cnt[1]+=a.numel()
+                    log(b=b,n=n,kind=kind,cnt=cnt.tolist())
+    if worker in [1,3]:
+        b=1 if worker==1 else 4
+        for n in [512,8192]:
+            for mode in ['aligned','masked','grouped','shift']:
+                cnt=torch.zeros(3,dtype=torch.long,device='cuda')
                 for j in js:
-                    l=m.model.layers[j]
-                    w=[p.weight for p in ([l.self_attn.q_proj,l.self_attn.k_proj,l.self_attn.v_proj] if typ=='qkv' else [l.mlp.gate_proj,l.mlp.up_proj])]
-                    pack=torch.cat(w)
-                    x=t[str(j)+('_x' if typ=='qkv' else '_ff')].cuda().flatten(1,2)
-                    for off in range(0,512, max(n,16)):
-                        p=x[:,off:off+n]
-                        y=torch.stack([torch.cat([F.linear(v,u) for u in w],-1) for v in p])
-                        yp=torch.stack([F.linear(v,pack) for v in p])
-                        yg=torch.cat([F.linear(p.flatten(0,1),u) for u in w],-1).view_as(y)
-                        counts+=torch.stack([(y!=yp).sum(),(y!=yg).sum(),y.new_tensor(y.numel(),dtype=torch.long)])
-                log(typ=typ,n=n,packed_grouped_total=counts.tolist())
+                    k,v=[t[f'{j}_{name}'].cuda().reshape(8,16,512,128).repeat(1,1,n//512+1,1) for name in ['k','v']]
+                    q=t[f'{j}_q'].cuda().reshape(8,512,16,128).transpose(1,2)
+                    for step in [1,2,7,15,23,31]:
+                        end=n+step
+                        a=q[:b,:,step:step+1].contiguous()
+                        kk=k[:b,:,:end].contiguous();vv=v[:b,:,:end].contiguous()
+                        f=F.scaled_dot_product_attention
+                        y=f(a,kk,vv)
+                        if mode=='aligned':z=f(a,k[:b,:,:end],v[:b,:,:end])
+                        if mode=='masked':z=f(a,k[:b,:,:n+32],v[:b,:,:n+32],attn_mask=(torch.arange(n+32,device='cuda')<end)[None,None,None,:])
+                        if mode=='grouped':z=f(q[:2*b,:,step:step+1].contiguous(),k[:2*b,:,:end].contiguous(),v[:2*b,:,:end].contiguous())[:b]
+                        if mode=='shift':
+                            p=32-step
+                            z=f(a,F.pad(kk,(0,0,p,0)),F.pad(vv,(0,0,p,0)),attn_mask=(torch.arange(n+32,device='cuda')>=p)[None,None,None,:])
+                        cnt[0]+=(z!=y).sum();cnt[1]+=z.numel();cnt[2]+=((y-z).abs().amax()>0).long()
+                log(b=b,n=n,mode=mode,cnt=cnt.tolist())
     print('finished',worker)
 run()
