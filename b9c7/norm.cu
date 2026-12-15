@@ -1,24 +1,24 @@
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
 using bf=__nv_bfloat16;
-struct alignas(16) V8 {bf x[8];};
-template<int W> __global__ void norm(const V8* x,const V8* w,V8* out){
-    constexpr int N=256/W;
-    int i=threadIdx.x, base=blockIdx.x*256+i;
-    V8 v[N],wt[N];
-    float sum[8]={};
+struct alignas(8) V4 {bf x[4];};
+template<int W> __global__ void norm(const V4* x,const V4* w,V4* out){
+    constexpr int N=512/W;
+    int i=threadIdx.x, base=blockIdx.x*512+i;
+    V4 v[N],wt[N];
+    float sum[4]={};
     #pragma unroll
     for(int j=0;j<N;j++){
         v[j]=x[base+j*W]; wt[j]=w[i+j*W];
         #pragma unroll
-        for(int k=0;k<8;k++){
+        for(int k=0;k<4;k++){
             float a=float(v[j].x[k]);
             sum[k]=__fadd_rn(sum[k],__fmul_rn(a,a));
         }
     }
     float s=sum[0];
     #pragma unroll
-    for(int k=1;k<8;k++)s=__fadd_rn(s,sum[k]);
+    for(int k=1;k<4;k++)s=__fadd_rn(s,sum[k]);
     __shared__ float buf[W];
     buf[i]=s;
     #pragma unroll
@@ -35,15 +35,15 @@ template<int W> __global__ void norm(const V8* x,const V8* w,V8* out){
     #pragma unroll
     for(int j=0;j<N;j++){
         #pragma unroll
-        for(int k=0;k<8;k++){
+        for(int k=0;k<4;k++){
             bf a=__float2bfloat16_rn(float(v[j].x[k])*buf[0]);
             v[j].x[k]=__float2bfloat16_rn(float(wt[j].x[k])*float(a));
         }
         out[base+j*W]=v[j];
     }
 }
-extern "C" int rms(const V8* x,const V8* w,V8* y,int rows,int width,cudaStream_t stream){
-    if(width==256)norm<256><<<rows,256,0,stream>>>(x,w,y);
+extern "C" int rms(const V4* x,const V4* w,V4* y,int rows,int width,cudaStream_t stream){
+    if(width==512)norm<512><<<rows,512,0,stream>>>(x,w,y);
     else if(width==128)norm<128><<<rows,128,0,stream>>>(x,w,y);
     else norm<32><<<rows,32,0,stream>>>(x,w,y);
     return cudaGetLastError();

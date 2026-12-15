@@ -10,4 +10,4 @@ def rms(x,w,width):
 class Fast(Wave):
     sparse=True
     def norm(self,module,x):
-        return rms(x,module.weight,256 if self.b==1 else 128)
+        return rms(x,module.weight,512 if self.b==1 else 128)

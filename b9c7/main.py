@@ -2,6 +2,11 @@ from fast import *
 @torch.inference_mode()
 def run():
     m=load();d=data('train')
+    torch.manual_seed(143)
+    for b in (1,4):
+        x=torch.randn(1024,b,2048,device='cuda',dtype=m.dtype)
+        y=torch.stack([m.model.norm(v) for v in x])
+        print('norm element differences',b,[(w,int((rms(x,m.model.norm.weight,w)!=y).sum())) for w in [512,128,32]])
     report(phase='audit',step=0,of=3,unit='shapes')
     for i,(b,n) in enumerate(work):
         x=prompts(d,b,n,28610)[0][:,:n].cuda()
