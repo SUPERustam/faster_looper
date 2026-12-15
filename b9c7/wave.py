@@ -17,13 +17,15 @@ class Wave:
 
     def __init__(self,m,b,n,split=False):
         self.m=m;self.n=n;self.b=b;self.split=split
+        self.prepared=torch.cuda.Event(enable_timing=True)
         self.sp=splits(b,n+1)
         assert all(self.sp==splits(b,n+i) for i in range(1,32))
         self.ws=[]
         for l in m.model.layers:
             a=l.self_attn;u=l.mlp
             self.ws.append((torch.cat([a.q_proj.weight,a.k_proj.weight,a.v_proj.weight]),torch.cat([u.gate_proj.weight,u.up_proj.weight])))
-        self.kv=torch.zeros((2,24,4,b,n+32,16,128),dtype=m.dtype,device='cuda')
+        self.used=getattr(self,"used",n)
+        self.kv=torch.zeros((2,24,4,b,self.used+32,16,128),dtype=m.dtype,device='cuda')
         def alloc(*shape,dtype=torch.long):return torch.zeros(*shape,dtype=dtype,device='cuda')
         self.p=alloc(4,b);self.tokens=alloc(4,b);self.h=alloc(3,b,2048,dtype=m.dtype)
         self.ids=alloc(b,33);self.log=alloc(b,33,49152,dtype=m.dtype)
@@ -33,8 +35,8 @@ class Wave:
         self.cos,self.sin=[z[0] for z in m.model.rotary_emb(self.h,torch.arange(n,n+32,device='cuda')[None])]
     def reset(self,x,force):
         z=fwd(self.m,x)
-        for i,arr in enumerate([z.past_key_values.key_cache,z.past_key_values.value_cache]):
-            for k,t in enumerate(arr):self.kv[i,k%24,k//24,:,:self.n].copy_(t.transpose(1,2))
+        self.prepared.record()
+        self.pack(z.past_key_values)
         self.p.fill_(-1);self.p[0].zero_();self.done.zero_()
         self.tokens.zero_();self.h.zero_()
         self.ids[:,0]=self.tokens[0]=z.logits[:,-1].argmax(-1)
@@ -43,8 +45,13 @@ class Wave:
     def linear(self,x,w):
         if self.split:return torch.stack([F.linear(v,w) for v in x])
         return F.linear(x,w)
+    def pack(self,cache):
+        for i,arr in enumerate([cache.key_cache,cache.value_cache]):
+            for k,t in enumerate(arr):self.kv[i,k%24,k//24,:,:self.n].copy_(t.transpose(1,2))
+    def attention(self,j,q,K,V,lens):
+        return flash_attn_with_kvcache(q,K.flatten(0,1),V.flatten(0,1),cache_seqlens=lens,num_splits=self.sp).view(4,self.b,2048)
     def tick(self):
-        b=self.b;m=self.m;n=self.n
+        b=self.b;m=self.m;n=self.used
         p=self.p;tok=self.tokens
         x=torch.cat([m.model.embed_tokens(tok[:1]),self.h])
         good=p>=0;loc=torch.where(good,p,31)
@@ -60,7 +67,7 @@ class Wave:
             K,V=self.kv[:,j].unbind(0)
             K[self.depth,self.r,n+loc]=rot(k)
             V[self.depth,self.r,n+loc]=v
-            y=flash_attn_with_kvcache(q,K.flatten(0,1),V.flatten(0,1),cache_seqlens=lens,num_splits=self.sp).view(4,b,2048)
+            y=self.attention(j,q,K,V,lens)
             x=x+self.norm(l.input_layernorm_2,self.linear(y,l.self_attn.o_proj.weight))
             g,u=self.linear(self.norm(l.post_attention_layernorm,x),gu).chunk(2,-1)
             x=x+self.norm(l.post_attention_layernorm_2,self.linear(F.silu(g)*u,l.mlp.down_proj.weight))
