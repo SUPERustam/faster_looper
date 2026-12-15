@@ -36,7 +36,10 @@ class Serial(Fast):
         self.ticks=31
         return self.ids[:,:32].cpu(),self.kv,self.log[:,:32]
 def build(m,b,n,mode):
-    if mode in ['siblings','duplicate','wide','wide_dup','solo']:
+    if mode.startswith(('crew','rep')):
+        from crew import Crew
+        a=Crew(m,b,n,int(mode[-1]),mode.startswith('crew'))
+    elif mode in ['siblings','duplicate','wide','wide_dup','solo']:
         from branch import Branch,Wide,Solo
         if mode=='solo':a=Solo(m,b,n)
         else:a=(Wide if mode.startswith('wide') else Branch)(m,b,n,share=mode in ['siblings','wide'])

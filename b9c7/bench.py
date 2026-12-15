@@ -58,7 +58,7 @@ def verify_one(m,paths,x,labels,key,times,do_force=False,inspect=False):
         obs=torch.tensor(times[name]['ids'])
         checks=dict(mode=name,greedy_bad=int((obs!=ids).sum()),first_bad=[int(row.nonzero()[0])+1 if row.any() else 0 for row in obs!=ids],**key)
         if name!='native':
-            exact=name in ['siblings','duplicate','solo','wide','wide_dup','off','serial','separate','dense','packed','padded','delta_gate','projection_gate']
+            exact=name.startswith(('crew','rep')) or name in ['siblings','duplicate','solo','wide','wide_dup','off','serial','separate','dense','packed','padded','delta_gate','projection_gate']
             if exact or name=='auto':
                 checks['audit']=a.audit(*ref)
                 if do_force and name!='serial':
@@ -96,7 +96,7 @@ def bench(m,d,b,n,names,starts,warm,seed=771,verify=True,inspect=True):
         print('times',b,n,j,[(k,round(v['ms'],1)) for k,v in rows.items()])
         if verify:verify_one(m,paths,x,y,key,rows,do_force=(j in [0,len(starts)-1]),inspect=inspect)
         if j%4==0:status(f'b{b}n{n}_{j}')
-        report(step=j+1,of=len(starts),m={'request_ms':rows['off']['ms']})
+        report(step=j+1,of=len(starts),m={'request_ms':rows.get('solo',rows.get('off',rows['native']))['ms']})
     status(f'b{b}n{n}_done')
     del paths
     housekeeping()
