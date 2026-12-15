@@ -101,7 +101,7 @@ def task(path, model, name, force=False):
     result["same_schedule_as_trace"] = torch.equal(observed, item["slots"])
     result["native_audit"] = path.audit(native_ids, cache, logs)
     assert all(result["native_audit"][key] == 0 for key in ("ids_bad", "logit_bad", "kv_bad"))
-    record("revisit", name=name, force=force, n=path.n, **result)
+    record("revisit", trace_name=name, force=force, n=path.n, **result)
     print(name, force, "ticks", result["ticks"], "exact_revisits", result["exact_revisits"],
           "same_position", result["duplicate_positions"], "whole", result["whole_hit_ticks"], flush=True)
 
