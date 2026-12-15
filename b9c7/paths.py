@@ -36,7 +36,10 @@ class Serial(Fast):
         self.ticks=31
         return self.ids[:,:32].cpu(),self.kv,self.log[:,:32]
 def build(m,b,n,mode):
-    if mode in ('group2','tuned2','retuned2'):
+    if mode.startswith(('joint','duplicatejoint')):
+        from joint import Joint
+        a=Joint(m,b,n,mode)
+    elif mode in ('group2','tuned2','retuned2'):
         from columns import Lt,Grouped,clib
         assert b==4 and n==512
         plan=idx=None
