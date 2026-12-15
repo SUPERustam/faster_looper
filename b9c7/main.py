@@ -44,13 +44,13 @@ def run():
                 a.graph.replay()
                 if a.signal.item()==31:break
             hist=torch.cat(slots,1).T.cpu()
-            assert (hist>=0).sum()==124
+            assert (hist>=0).sum()>=124 and (hist[:,3]>=0).sum()==31
             bad=int((v['gen']!=a.ids[:,:32].cpu()).sum())
             del a
             articles=np.searchsorted(d[1],[s[0],s[0]+n-1],side='right').tolist()
             label=f'{split}{worker}_{j}'
             torch.save(dict(**v,prompt=x.cpu(),slots=hist,start=s[0],articles=articles),out/(label+'.pt'))
-            meta=dict(label=label,start=s[0],n=n,articles=articles,ticks=len(hist),replay=v['replay_err'],bad=bad)
+            meta=dict(label=label,start=s[0],n=n,articles=articles,ticks=len(hist),active=(hist>=0).sum(0).tolist(),replay=v['replay_err'],bad=bad)
             for name in ['k','v']:
                 u=v[name][:,:,:n].cuda().float();u=u-u.mean(2,keepdim=True)
                 def align(a,b):return round(float(F.cosine_similarity(a,b,dim=-1).mean()),4)
