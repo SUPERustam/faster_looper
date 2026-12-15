@@ -1,19 +1,27 @@
-from querymetric import *
+from paths import *
 @torch.inference_mode()
 def run():
-    report(phase='calibrate')
-    m=load();f=fixed_factors()
-    def trace(label):
-        t=torch.load(base/'traces'/(label+'.pt'),mmap=True,weights_only=True)
-        q,tok=queries(m,t['prompt'].cuda())
-        assert torch.equal(t['gen'][:,0],tok.cpu())
-        return q[torch.arange(24,device=q.device)[:,None],0,t['heads'].cuda()].flatten(0,1).contiguous().float()
-    q={f'validation{j}_{i}':trace(f'validation{j}_{i}') for j in range(4) for i in [0,1,2]}
-    torch.save(q,out/'q.pt')
-    report(phase='audit',step=0,of=12)
-    for j in range(4):
-        for i in [0,1,2]:
-            lab=f'validation{j}_{i}'
-            v=query_screen(lab,read_trace(lab),f,q[lab],q[f'validation{(j+1)%4}_{i}'])
-            report(step=3*j+i+1,m={'relative_error':v})
+    m=load();d=data('validation')
+    b,n=1,8192
+    report(phase='audit',step=0,of=6)
+    names=['off','auto','pair','local_pair_bound','local_pair_mass','local_pair_fast','local_mean_bound','local_anchor_bound']
+    paths={name:build(m,b,n,name) for name in names}
+    rng=random.Random(78)
+    for j in range(6):
+        xx,s=prompts(d,b,n,33000*j+10400)
+        x=xx[:,:n].cuda();y=xx[:,n:].cuda()
+        ref=teacher(m,x,y)
+        ids,c,logs=native(m,x,keep=True)
+        record('reference',j=j,starts=s,ids=ids.tolist(),**score(ref,ref,y))
+        rng.shuffle(names)
+        for name in names:
+            a=paths[name]
+            z=assess(a,x,y);sc=score(z,ref,y)
+            q=timed(a,x);q['ticks']=a.ticks;q['pack_ms']=a.prepared.elapsed_time(pref)
+            bad=int((torch.tensor(q['ids'])!=ids).sum())
+            print(j,name,round(q['ms'],2),a.ticks,'gen_bad',bad,'teacher_bad',32-sum(sc['agree']),'kl',round(sc['kl'],4),'pack',round(q['pack_ms'],3))
+            record('eval',j=j,mode=name,bad=bad,**q,**sc)
+            if name=='off':print('audit',a.audit(ids,c,logs))
+        del c,logs
+        report(step=j+1,m={'request_ms':q['ms']})
 run()

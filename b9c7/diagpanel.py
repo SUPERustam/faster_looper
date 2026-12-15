@@ -95,7 +95,7 @@ class Diagonal(Fast):
                     self.c[i,j].copy_(arr[-1][:,:,:n-R].transpose(1,2))
                     for p in range(4):self.kv[i,j,p,:,:R].copy_(arr[p][:,:,n-R:].transpose(1,2))
                 continue
-            _score[(b*16,n//8)](*k,*v,self.w[j],self.restore[j],self.q2[j],score,n,8,int(self.late))
+            self.score(k,v,j,score)
             ix=torch.argsort(score,dim=-1,descending=True)
             for i,arr in enumerate([k,v]):
                 if self.late:self.first[i,j,:,:n].copy_(arr[0].transpose(1,2))
@@ -112,3 +112,5 @@ class Diagonal(Fast):
             first=self.first[:,j]
             o[:b].copy_(flash_attn_with_kvcache(q[:b],first[0],first[1],cache_seqlens=self.l0,num_splits=self.sp))
         return o.view(4,b,2048)
+    def score(self,k,v,j,score):
+        _score[(self.b*16,self.n//8)](*k,*v,self.w[j],self.restore[j],self.q2[j],score,self.n,8,int(self.late))

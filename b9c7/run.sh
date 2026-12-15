@@ -15,4 +15,6 @@ cp *.py round run.sh "$OUT/"
 if [ ! -d "$PYTHONPATH/transformers" ]; then
  python -m pip install -q --target "$PYTHONPATH" --no-deps transformers==4.56.2 tokenizers==0.22.1 huggingface-hub==0.35.3 safetensors==0.6.2 regex==2025.9.18
 fi
-python -u main.py 0
+cp *.cu "$OUT/"
+time /usr/local/cuda/bin/nvcc -O3 -arch=sm_90 --shared -Xcompiler -fPIC norm.cu -o /tmp/b9c7/$(cat round).so
+python -u main.py

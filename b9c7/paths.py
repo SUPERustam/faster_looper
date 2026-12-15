@@ -1,5 +1,6 @@
 from quality import *
 from diagpanel import Diagonal
+from localpanel import Local
 class Serial(Fast):
     # One graph replay computes exactly the four dependent passes of a token.
     def tick(self):
@@ -37,6 +38,9 @@ class Serial(Fast):
 def build(m,b,n,mode):
     if mode=='serial':a=Serial(m,b,n)
     elif mode in ['pair','mean','anchor','last','rank']:a=Diagonal(m,b,n,mode,0 if mode=='last' else .125)
+    elif mode.startswith('local'):
+        _,kind,rule=mode.split('_')
+        a=Local(m,b,n,kind,rule)
     elif mode=='paired25':a=Diagonal(m,b,n,'pair',.25)
     else:return candidate(m,b,n,mode)
     a.capture();sync()
