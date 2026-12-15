@@ -16,7 +16,7 @@ def load():
     global tok
     t=clock()
     tok=AutoTokenizer.from_pretrained(modeldir,trust_remote_code=True)
-    m=AutoModelForCausalLM.from_pretrained(modeldir,trust_remote_code=True,dtype=torch.bfloat16,attn_implementation='sdpa').eval().cuda()
+    m=AutoModelForCausalLM.from_pretrained(modeldir,trust_remote_code=True,dtype=torch.bfloat16,attn_implementation='flash_attention_2',device_map={'':0}).eval().cuda()
     m.early_exit_threshold=m.config.early_exit_threshold=None
     m.early_exit_step=3
     assert m.model.total_ut_steps==4 and len(m.model.layers)==24 and m.lm_head.weight.dtype==torch.bfloat16
