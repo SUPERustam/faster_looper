@@ -2,7 +2,7 @@ from fast import *
 import triton
 import triton.language as tl
 @triton.jit
-def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr,OFF:tl.constexpr):
+def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,F,Q,S,N:tl.constexpr,B:tl.constexpr,OFF:tl.constexpr):
     bh=tl.program_id(0)
     h=bh%16
     t=tl.program_id(1)*B+tl.arange(0,B)
@@ -19,8 +19,8 @@ def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr,OFF:tl.co
     v=v.to(tl.bfloat16).to(tl.float32)
     score=tl.full((B,),0.,tl.float32)
     for i in tl.static_range(OFF,4):
-        dk=tl.load(ks[i]+idx).to(tl.float32)-k*tl.load(W+(h*4+i)*128+d)
-        dv=tl.load(vs[i]+idx).to(tl.float32)-v*tl.load(W+(64+h*4+i)*128+d)
+        dk=tl.load(ks[i]+idx).to(tl.float32)-k*tl.load(F+(h*4+i)*128+d)
+        dv=tl.load(vs[i]+idx).to(tl.float32)-v*tl.load(F+(64+h*4+i)*128+d)
         rv=tl.load(Q+(h*4+i)*128+d)
         score=tl.maximum(score,tl.sum(dk*dk*rv[None,:]+dv*dv*(100./128),1))
     score=tl.where((t<8)|(t>=N-56),float('inf'),score)
@@ -76,9 +76,13 @@ class Diagonal(Fast):
         if kind=='pair':
             self.w=torch.load(base/'diagonal/full.pt',map_location='cuda',weights_only=True)['w'].contiguous()
         if kind=='mean':self.w.fill_(.5)
+        if kind in ('anchor','last'):
+            self.w.zero_();self.w[:,:,:,3].fill_(1)
+            self.restore=torch.ones_like(self.w)
+        else:self.restore=self.w
         self.q2=t['q2'].contiguous()
         self.c=torch.zeros(2,24,b,n-self.used,16,128,device='cuda',dtype=m.dtype)
-        self.qw=self.w[:,0].transpose(1,2).contiguous()[:,None,:,:,:]
+        self.qw=self.restore[:,0].transpose(1,2).contiguous()[:,None,:,:,:]
         self.kind=kind
     def pack(self,cache):
         n=self.n;b=self.b;R=self.used
@@ -86,7 +90,12 @@ class Diagonal(Fast):
         for j in range(24):
             k=cache.key_cache[j::24];v=cache.value_cache[j::24]
             assert all(x.stride(1)==128 and x.stride(2)==2048 for x in k+v)
-            _score[(b*16,n//8)](*k,*v,self.w[j],self.q2[j],score,n,8,int(self.late))
+            if self.kind=='last':
+                for i,arr in enumerate([k,v]):
+                    self.c[i,j].copy_(arr[-1][:,:,:n-R].transpose(1,2))
+                    for p in range(4):self.kv[i,j,p,:,:R].copy_(arr[p][:,:,n-R:].transpose(1,2))
+                continue
+            _score[(b*16,n//8)](*k,*v,self.w[j],self.restore[j],self.q2[j],score,n,8,int(self.late))
             ix=torch.argsort(score,dim=-1,descending=True)
             for i,arr in enumerate([k,v]):
                 if self.late:self.first[i,j,:,:n].copy_(arr[0].transpose(1,2))
@@ -98,7 +107,7 @@ class Diagonal(Fast):
         _scale[(4*b,)](q,self.qw[j],qs,b)
         z,m=flash_attn_with_kvcache(qs,self.c[0,j],self.c[1,j],return_softmax_lse=True)
         o=torch.empty_like(y)
-        _merge[(b*64,)](y,l,z,m,self.w[j,1],o,b)
+        _merge[(b*64,)](y,l,z,m,self.restore[j,1],o,b)
         if self.late:
             first=self.first[:,j]
             o[:b].copy_(flash_attn_with_kvcache(q[:b],first[0],first[1],cache_seqlens=self.l0,num_splits=self.sp))

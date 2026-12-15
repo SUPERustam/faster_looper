@@ -1,0 +1,59 @@
+from quality import *
+from diagpanel import Diagonal
+class Serial(Fast):
+    # One graph replay computes exactly the four dependent passes of a token.
+    def tick(self):
+        m=self.m;b=self.b;idx=self.done
+        loc=idx+self.n
+        lens=(loc+1).int()
+        x=m.model.embed_tokens(self.tokens[0])
+        c=self.cos[idx][:,None,:];s=self.sin[idx][:,None,:]
+        def rot(v):return v*c+torch.cat([-v[...,64:],v[...,:64]],-1)*s
+        for p in range(4):
+            for j,l in enumerate(m.model.layers):
+                qkv,gu=self.ws[j]
+                q,k,v=F.linear(self.norm(l.input_layernorm,x),qkv).view(b,3,16,128).unbind(1)
+                K,V=self.kv[:,j,p].unbind(0)
+                K[self.r,loc]=rot(k)
+                V[self.r,loc]=v
+                y=flash_attn_with_kvcache(rot(q)[:,None],K,V,cache_seqlens=lens,num_splits=self.sp).view(b,2048)
+                x=x+self.norm(l.input_layernorm_2,F.linear(y,l.self_attn.o_proj.weight))
+                g,u=F.linear(self.norm(l.post_attention_layernorm,x),gu).chunk(2,-1)
+                x=x+self.norm(l.post_attention_layernorm_2,F.linear(F.silu(g)*u,l.mlp.down_proj.weight))
+            x=self.norm(m.model.norm,x)
+        logits=F.linear(x,m.lm_head.weight)
+        draft=logits.argmax(-1)
+        self.done.add_(1)
+        self.ids[self.r,self.done]=draft;self.log[self.r,self.done]=logits
+        forced=self.teach[self.r,self.done]
+        self.tokens[0].copy_(torch.where(forced>=0,forced,draft))
+        return self.done.min()
+    def __call__(self,x,force=False):
+        assert not force
+        self.reset(x,False);pref.record()
+        for _ in range(31):self.graph.replay()
+        self.ticks=31
+        return self.ids[:,:32].cpu(),self.kv,self.log[:,:32]
+def build(m,b,n,mode):
+    if mode=='serial':a=Serial(m,b,n)
+    elif mode in ['pair','mean','anchor','last','rank']:a=Diagonal(m,b,n,mode,0 if mode=='last' else .125)
+    elif mode=='paired25':a=Diagonal(m,b,n,'pair',.25)
+    else:return candidate(m,b,n,mode)
+    a.capture();sync()
+    return a
+def force_audit(a,x,ref):
+    a.override.copy_((ref[0][:,1].cuda()+1)%49152)
+    a(x,True)
+    result=a.audit(*ref)
+    a.override.fill_(-1)
+    return result
+def activity(a,x):
+    a.reset(x,False)
+    slots=[]
+    for i in range(124):
+        slots.append(a.p.clone())
+        a.graph.replay()
+        if a.signal.item()==31:break
+    hist=torch.stack(slots)
+    assert (hist[:,3]>=0).sum()==31*a.b
+    return hist.cpu()

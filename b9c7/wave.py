@@ -31,7 +31,7 @@ class Wave:
         self.p=alloc(4,b);self.tokens=alloc(4,b);self.h=alloc(3,b,2048,dtype=m.dtype)
         self.teach=alloc(b,33).fill_(-1)
         self.ids=alloc(b,33);self.log=alloc(b,33,49152,dtype=m.dtype)
-        self.recover=alloc(1,dtype=torch.bool);self.done=alloc(b)
+        self.recover=alloc(1,dtype=torch.bool);self.done=alloc(b);self.override=alloc(b).fill_(-1)
         self.r=torch.arange(b,device='cuda');self.col=torch.arange(n+32,device='cuda')
         self.depth=torch.arange(4,device='cuda')[:,None]
         self.cos,self.sin=[z[0] for z in m.model.rotary_emb(self.h,torch.arange(n,n+32,device='cuda')[None])]
@@ -85,7 +85,8 @@ class Wave:
         h=self.norm(m.model.norm,x)
         logits=self.linear(h,m.lm_head.weight)
         draft=logits.argmax(-1)
-        draft[0].add_(self.recover.long()).remainder_(49152);self.recover.zero_()
+        wrong=torch.where(self.override>=0,self.override,(draft[0]+1)%49152)
+        draft[0].copy_(torch.where(self.recover,wrong,draft[0]));self.recover.zero_()
         dest=loc[3]+1
         self.ids[self.r,dest]=draft[3];self.log[self.r,dest]=logits[3]
         self.done.add_(good[3])
