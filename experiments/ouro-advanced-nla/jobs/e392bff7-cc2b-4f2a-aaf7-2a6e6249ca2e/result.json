@@ -1,0 +1,203 @@
+{
+  "calibration": {
+    "center_ball": {
+      "skipped": {
+        "n": 1024,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0
+      },
+      "max_omitted_mass": 0.0,
+      "underflow_gap_fraction": 0.0,
+      "error": {
+        "n": 1024,
+        "mean": 8.479741438888189e-08,
+        "median": 8.9669427438821e-08,
+        "p95": 2.394614114109572e-07,
+        "p99": 3.500887933682861e-07,
+        "maximum": 4.949749836669071e-07
+      },
+      "rare_peak": {
+        "n": 122,
+        "mean": 1.1382585651445045e-07,
+        "median": 1.1332398486274542e-07,
+        "p95": 2.4436896808310846e-07,
+        "p99": 3.37045843252781e-07,
+        "maximum": 3.6302381545283424e-07
+      },
+      "below_005": 1.0
+    },
+    "interval": {
+      "skipped": {
+        "n": 1024,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0
+      },
+      "max_omitted_mass": 0.0,
+      "underflow_gap_fraction": 0.0,
+      "error": {
+        "n": 1024,
+        "mean": 8.479741438888189e-08,
+        "median": 8.9669427438821e-08,
+        "p95": 2.394614114109572e-07,
+        "p99": 3.500887933682861e-07,
+        "maximum": 4.949749836669071e-07
+      },
+      "rare_peak": {
+        "n": 122,
+        "mean": 1.1382585651445045e-07,
+        "median": 1.1332398486274542e-07,
+        "p95": 2.4436896808310846e-07,
+        "p99": 3.37045843252781e-07,
+        "maximum": 3.6302381545283424e-07
+      },
+      "below_005": 1.0
+    },
+    "oracle": {
+      "skipped": {
+        "n": 1024,
+        "mean": 0.1864471435546875,
+        "median": 0.1640625,
+        "p95": 0.4765625,
+        "p99": 0.6388281249999999,
+        "maximum": 0.7890625
+      },
+      "max_omitted_mass": 0.0009907016064971685,
+      "underflow_gap_fraction": 0.0,
+      "error": {
+        "n": 1024,
+        "mean": 0.0025214254435720965,
+        "median": 0.0017081473488360643,
+        "p95": 0.008004226628690955,
+        "p99": 0.008582902327179908,
+        "maximum": 0.009166399016976357
+      },
+      "rare_peak": {
+        "n": 122,
+        "mean": 0.004056752101636538,
+        "median": 0.0034318880643695593,
+        "p95": 0.008299039164558052,
+        "p99": 0.008618480404838917,
+        "maximum": 0.008882940746843815
+      },
+      "below_005": 1.0
+    },
+    "oracle_best8pages_mass": {
+      "n": 1024,
+      "mean": 0.8602305242966395,
+      "median": 0.9563401341438293,
+      "p95": 0.9921969085931778,
+      "p99": 0.996179940700531,
+      "maximum": 0.998317539691925
+    },
+    "scope": "Geometric screening at delta mass 1e-3. Interval and ball require page metadata, initialization, sorting, gather and maintenance. Zero skipped pages rules out saving even with free maintenance. Oracle is noncausal in cost only.",
+    "diagnostic_seconds": 0.4275489279534668
+  },
+  "validation": {
+    "center_ball": {
+      "skipped": {
+        "n": 1024,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0
+      },
+      "max_omitted_mass": 0.0,
+      "underflow_gap_fraction": 0.0,
+      "error": {
+        "n": 1024,
+        "mean": 8.28997842733381e-08,
+        "median": 9.050297222756853e-08,
+        "p95": 2.3679446030655525e-07,
+        "p99": 3.319620017805387e-07,
+        "maximum": 4.2823751300602453e-07
+      },
+      "rare_peak": {
+        "n": 144,
+        "mean": 1.1206544186453331e-07,
+        "median": 1.1344274497560036e-07,
+        "p95": 2.867408326778785e-07,
+        "p99": 3.566497258589152e-07,
+        "maximum": 4.18941539237494e-07
+      },
+      "below_005": 1.0
+    },
+    "interval": {
+      "skipped": {
+        "n": 1024,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0
+      },
+      "max_omitted_mass": 0.0,
+      "underflow_gap_fraction": 0.0,
+      "error": {
+        "n": 1024,
+        "mean": 8.28997842733381e-08,
+        "median": 9.050297222756853e-08,
+        "p95": 2.3679446030655525e-07,
+        "p99": 3.319620017805387e-07,
+        "maximum": 4.2823751300602453e-07
+      },
+      "rare_peak": {
+        "n": 144,
+        "mean": 1.1206544186453331e-07,
+        "median": 1.1344274497560036e-07,
+        "p95": 2.867408326778785e-07,
+        "p99": 3.566497258589152e-07,
+        "maximum": 4.18941539237494e-07
+      },
+      "below_005": 1.0
+    },
+    "oracle": {
+      "skipped": {
+        "n": 1024,
+        "mean": 0.191558837890625,
+        "median": 0.171875,
+        "p95": 0.4832031249999993,
+        "p99": 0.6370312499999997,
+        "maximum": 0.78125
+      },
+      "max_omitted_mass": 0.0009925817139446735,
+      "underflow_gap_fraction": 0.0,
+      "error": {
+        "n": 1024,
+        "mean": 0.002365296890246074,
+        "median": 0.001641120295971632,
+        "p95": 0.007388524664565919,
+        "p99": 0.008270475836470722,
+        "maximum": 0.008972672745585442
+      },
+      "rare_peak": {
+        "n": 144,
+        "mean": 0.004036275290774129,
+        "median": 0.0037465724162757397,
+        "p95": 0.008031913638114929,
+        "p99": 0.00834056593477726,
+        "maximum": 0.008726621977984905
+      },
+      "below_005": 1.0
+    },
+    "oracle_best8pages_mass": {
+      "n": 1024,
+      "mean": 0.867682477372,
+      "median": 0.959752082824707,
+      "p95": 0.9906460016965866,
+      "p99": 0.9939917623996735,
+      "maximum": 0.997054934501648
+    },
+    "scope": "Geometric screening at delta mass 1e-3. Interval and ball require page metadata, initialization, sorting, gather and maintenance. Zero skipped pages rules out saving even with free maintenance. Oracle is noncausal in cost only.",
+    "diagnostic_seconds": 0.00748851103708148
+  },
+  "metrics": {
+    "attention_error": 9.050297222756853e-08
+  }
+}

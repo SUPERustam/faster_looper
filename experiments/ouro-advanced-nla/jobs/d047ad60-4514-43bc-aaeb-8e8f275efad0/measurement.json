@@ -1,0 +1,60 @@
+{
+  "run": "d047ad60-4514-43bc-aaeb-8e8f275efad0",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "fresh H",
+    "method": "h_quality",
+    "seed": 20261215,
+    "mode": "projected",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 32,
+    "articles": 32,
+    "teacher": true,
+    "partition": 7
+  },
+  "key": "87d510ad34bd3ec5bfc91806bdf4957d1ea0d0af8f462c2eeff0631fe670da13",
+  "commit": "3ff19300dceff65e6f42eda7edbfce7fc9f146d0be316408e192f31d582edbf5",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Use 32 previously untouched articles, 32 labels each and three workload shapes. Compare each logit, KV element, top-1 and per-article gap.",
+  "saving": "No additional work. Test the exactness of replacing full dummy writes by 16 coordinates.",
+  "hypothesis": "The frozen projection preserves article scores when prefixes and target articles both change.",
+  "control": [
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "ac629fa6-ed3a-4d3f-981a-5297ceccd5e4",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 0,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "9148a735-9b70-412f-83de-55d915f54e16",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 195.4986343383789,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 22043.10498046875,
+  "candidate_sha256": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305"
+}

@@ -1,0 +1,65 @@
+{
+  "run": "61194dc2-8b41-4316-b0f6-19090a5b1b22",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "fresh J",
+    "method": "j_quality",
+    "seed": 20261215,
+    "mode": "witness",
+    "partition": 9,
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 32,
+    "articles": 32,
+    "teacher": true,
+    "arms": [
+      "projected",
+      "witness"
+    ]
+  },
+  "key": "bb10e1e3cb6d7651ccf246e63b177f2cdeabe2f2dbe44e0fbb7eb59cda3f4d85",
+  "commit": "9f4ae40f6938ea06ac5d83417b30ac2edb2387b1a9e91fbf461f3921a1b65a86",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Score 32 fresh articles per shape against original and reusable on identical prefixes and all logits and KV. Lock both implementations before scoring.",
+  "saving": "Keep the current key in registers instead of gathering an anchor. A full-width store avoids projection-specific cache clearing.",
+  "hypothesis": "A full-width separated dummy key can preserve scores with the cheaper write schedule and a current-key bound, just as a 16-coordinate key can.",
+  "control": [
+    "cbc0327e-c1ed-4a2c-873e-994dc7a3959c",
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "de17c372-3fb5-43c1-956f-53d6b7067c74",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 3,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "ef538caa-bef2-4b62-95a5-a0e7d9c02ecf",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 293.61468410491943,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 28347.20849609375,
+  "candidate_sha256": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305"
+}

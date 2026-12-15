@@ -1,0 +1,46 @@
+{
+  "run": "981aabdb-75f0-43b6-97c4-b15812add47b",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration to validation",
+    "method": "block_arnoldi",
+    "seed": 20261215,
+    "rank": 64,
+    "block": 16,
+    "calibration": 16384,
+    "validation": 2048
+  },
+  "key": "a615b44dc7185336af771fc3db0a383456997e16af8d552c15c9cd1d6b58f81a",
+  "commit": "2fd31970be7aaa79f04fb5800f44acc77d1ead815ad137831791669163633d1c",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Compare transfer, ideal projection and frozen rank-matched predictions with SVD and direct RRR.",
+  "saving": "All 24 fourth-pass layers and their KV updates in a fixed three-pass model.",
+  "hypothesis": "A shared fitted update map may concentrate the predictable part of the fourth residual in its block Krylov basis.",
+  "control": [
+    "80a8db52-c013-4981-8b04-ecd02b6ace04",
+    "6be1d718-f019-46ff-a2dd-e1f1e03a4214",
+    "c50ebb1f-2a0f-4225-9d21-eb7e44ab9937",
+    "07adaebb-4b3a-421b-bd49-1dd0fb613487",
+    "method_loops.py"
+  ],
+  "isolate": false,
+  "card": 0,
+  "module": "krylov",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "21bd350b-3be2-4980-9847-979d846320f7",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 11.203734159469604,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 4934.39404296875
+}

@@ -1,0 +1,62 @@
+{
+  "run": "b6fa60d7-fac0-443e-9426-f2cd496ae03a",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation",
+    "method": "write_control_scores",
+    "seed": 20261215,
+    "mode": "anchor128",
+    "source_run": "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "teacher": true,
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 16,
+    "articles": 8,
+    "arms": [
+      "anchor128",
+      "anchor16"
+    ]
+  },
+  "key": "351256c36d58b67b0bb3f6717409c92b4695ebdcc8d4dd8cfb82efcad99c0158",
+  "commit": "9cb5693b9fc98812558e7c6445ab748cf563ed760cd154258f7bf4732c9957ad",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Compare the original and new live logits and KV on eight validation articles using identical targets.",
+  "saving": "Verify the attribution arms use the same numerical output.",
+  "hypothesis": "The first-key witness should remain valid for both new store layouts.",
+  "control": [
+    "2bed7965-6aef-4a67-975e-d478d946ce5c",
+    "ac629fa6-ed3a-4d3f-981a-5297ceccd5e4"
+  ],
+  "isolate": false,
+  "card": 2,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "a0bd7454-8607-428c-b56b-d14fdaefb562",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 46.162729024887085,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 28333.08740234375
+}

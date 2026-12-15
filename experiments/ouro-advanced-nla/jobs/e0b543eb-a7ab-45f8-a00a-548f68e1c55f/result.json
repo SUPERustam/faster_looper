@@ -1,0 +1,89 @@
+{
+  "calibration": {
+    "1": {
+      "min_gap": -0.7345074415206909,
+      "rejected": 3,
+      "ghost_key_components": 1,
+      "inactive_bytes_per_tile_32_steps": 7136,
+      "anchor_read_saved_bytes": 8192
+    },
+    "8": {
+      "min_gap": 6622152.5,
+      "rejected": 0,
+      "ghost_key_components": 8,
+      "inactive_bytes_per_tile_32_steps": 57088,
+      "anchor_read_saved_bytes": 8192
+    },
+    "16": {
+      "min_gap": 78536320.0,
+      "rejected": 0,
+      "ghost_key_components": 16,
+      "inactive_bytes_per_tile_32_steps": 114176,
+      "anchor_read_saved_bytes": 8192
+    },
+    "128": {
+      "min_gap": 3968439296.0,
+      "rejected": 0,
+      "ghost_key_components": 128,
+      "inactive_bytes_per_tile_32_steps": 913408,
+      "anchor_read_saved_bytes": 8192
+    },
+    "sdpa": {
+      "16": {
+        "nonexact_heads": 0,
+        "max_delta": 0.0
+      },
+      "128": {
+        "nonexact_heads": 0,
+        "max_delta": 0.0
+      }
+    },
+    "scope": "Repacked 2x16 SDPA head check only. Requires one zeroing of inactive K and V per request, runtime guard, exact fallback and full decoder benchmark.",
+    "diagnostic_seconds": 0.24363724398426712
+  },
+  "validation": {
+    "1": {
+      "min_gap": 457.6453857421875,
+      "rejected": 0,
+      "ghost_key_components": 1,
+      "inactive_bytes_per_tile_32_steps": 7136,
+      "anchor_read_saved_bytes": 8192
+    },
+    "8": {
+      "min_gap": 17148756.0,
+      "rejected": 0,
+      "ghost_key_components": 8,
+      "inactive_bytes_per_tile_32_steps": 57088,
+      "anchor_read_saved_bytes": 8192
+    },
+    "16": {
+      "min_gap": 57223044.0,
+      "rejected": 0,
+      "ghost_key_components": 16,
+      "inactive_bytes_per_tile_32_steps": 114176,
+      "anchor_read_saved_bytes": 8192
+    },
+    "128": {
+      "min_gap": 4332947968.0,
+      "rejected": 0,
+      "ghost_key_components": 128,
+      "inactive_bytes_per_tile_32_steps": 913408,
+      "anchor_read_saved_bytes": 8192
+    },
+    "sdpa": {
+      "16": {
+        "nonexact_heads": 0,
+        "max_delta": 0.0
+      },
+      "128": {
+        "nonexact_heads": 0,
+        "max_delta": 0.0
+      }
+    },
+    "scope": "Repacked 2x16 SDPA head check only. Requires one zeroing of inactive K and V per request, runtime guard, exact fallback and full decoder benchmark.",
+    "diagnostic_seconds": 0.011057116789743304
+  },
+  "metrics": {
+    "attention_error": 0.0
+  }
+}

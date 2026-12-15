@@ -1,0 +1,54 @@
+{
+  "prior_runs": 129,
+  "pilot_configurations": 20111,
+  "generated_sha256": "e45a1fa1d05d5a331869ae84f9228fa961f5f2a0093a702f2cb29288367beb7e",
+  "generated_ids": 8,
+  "max_kv": 0.0,
+  "max_logit": 0.0,
+  "fallbacks": 0,
+  "cold_request_s": 4.248744936892763,
+  "validation": {
+    "dense4": {
+      "ppl": 8.456289553563298,
+      "accuracy": 0.53955078125,
+      "agreement": 1.0,
+      "energy": 1.0,
+      "nll_gap": 0.0,
+      "nll_ci": [
+        0.0,
+        0.0
+      ],
+      "acc_gap_ci": [
+        0.0,
+        0.0
+      ],
+      "vs3_nll_ci": [
+        -0.07497860102393954,
+        -0.03964157339977314
+      ]
+    },
+    "dense3": {
+      "ppl": 8.954470408941976,
+      "accuracy": 0.53857421875,
+      "agreement": 0.92529296875,
+      "energy": 0.0,
+      "nll_gap": 0.05724240425581684,
+      "nll_ci": [
+        0.039641573399773124,
+        0.07497860102393954
+      ],
+      "acc_gap_ci": [
+        -0.00927734375,
+        0.00732421875
+      ],
+      "vs3_nll_ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "metrics": {
+    "ppl": 8.456289553563298,
+    "agreement": 1.0
+  }
+}

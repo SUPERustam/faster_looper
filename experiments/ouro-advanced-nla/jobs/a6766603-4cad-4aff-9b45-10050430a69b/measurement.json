@@ -1,0 +1,62 @@
+{
+  "run": "a6766603-4cad-4aff-9b45-10050430a69b",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "fresh H",
+    "method": "isolate_H",
+    "seed": 451217,
+    "mode": "projected",
+    "source_run": "d047ad60-4514-43bc-aaeb-8e8f275efad0",
+    "steps": 32,
+    "repeats": 16,
+    "requests": 10,
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ]
+  },
+  "key": "6b06784960693c8a8eca02c7c28c21dce32475293e022a544857d211a6ca1735",
+  "commit": "23a4e35dbf0b33ae7504a6bf97b89c569fee464c021d09bf39969217547cd12d",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Use a separate physical GPU with exclusive host lock, regenerated paired prompts, balanced order, wall-time decode and independent unsplit whole-request samples. Confirm the validation result.",
+  "saving": "Remove 112 inactive coordinates per padded key write and the anchor read. Charge all intermediate checks and actual fallback.",
+  "hypothesis": "The frozen 16-coordinate projection improves true wall time against the reusable four-pass decoder on disjoint articles.",
+  "control": [
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "d047ad60-4514-43bc-aaeb-8e8f275efad0",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": true,
+  "card": 2,
+  "module": "confirm",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "e0ab3590-c173-401b-aec8-ec331d95051f",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 265.694171667099,
+  "retry_of": null,
+  "reason": "Independent timing or matched control on a new card with a disjoint panel, including uninterrupted requests.",
+  "worker_peak_allocated_mib": 6923.60205078125,
+  "candidate_sha256": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305",
+  "samples_host_single_process_checks": 51,
+  "requests_host_single_process_checks": 30
+}

@@ -1,0 +1,45 @@
+{
+  "run": "c0ffdb2c-39c7-489d-a9e2-f9042111e759",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation arithmetic test",
+    "method": "butterfly_norm",
+    "seed": 20261215,
+    "batches": [
+      1,
+      4,
+      8
+    ],
+    "ops": 192
+  },
+  "key": "33081b48bc4dcebc082b60adc1c2827667e418fb25f70ab586587ae65b6dd516",
+  "commit": "7f311eab222bb8faebd04448f0f571d4795be69b81fae08ae726d6060d3d455d",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Compare bit patterns and time chained reductions with the reference before touching the decoder.",
+  "saving": "Remove inter-warp barriers from each of 192 paired RMS calls.",
+  "hypothesis": "A lane can contract a column of the exact reduction butterfly in registers, keeping the floating-point tree intact.",
+  "control": [
+    "d2140b72-90b0-4dda-ad9c-133b453178fe",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 2,
+  "module": "normscreen",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "59a2cbaf-6d24-46be-af77-ab46127deaa6",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 12.994938135147095,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 2736.77587890625
+}

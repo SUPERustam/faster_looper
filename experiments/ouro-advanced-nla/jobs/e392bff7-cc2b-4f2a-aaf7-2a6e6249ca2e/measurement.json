@@ -1,0 +1,43 @@
+{
+  "run": "e392bff7-cc2b-4f2a-aaf7-2a6e6249ca2e",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration to validation",
+    "method": "page_mass",
+    "seed": 20261215,
+    "screen": "page",
+    "context": 8192,
+    "streams": 32,
+    "steps": 32
+  },
+  "key": "15aa0d7991b3b72dc0c30108fd94e9a5891f8aad030436c32a853a3ac78a5315",
+  "commit": "23de110484ff4b397ea0735a064b8c712f3ff49c5e261bfcc3ed124f6e455f11",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Compare safely skipped pages at 0.001 mass tolerance to exact log-mass oracle and the underflow threshold.",
+  "saving": "Skip reads of cache pages with provably negligible weight.",
+  "hypothesis": "Page extrema or Euclidean enclosing balls may bound attention mass tightly when a few tokens dominate.",
+  "control": [
+    "ea6f24c6-5ec2-44e1-b39c-de5bae2592ff",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 0,
+  "module": "frontier",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "5fe543a2-e5f5-49c7-83d2-4d04c36b1319",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 11.105410099029541,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 3479.90625
+}

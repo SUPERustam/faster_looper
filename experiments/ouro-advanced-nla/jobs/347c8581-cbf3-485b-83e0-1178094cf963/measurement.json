@@ -1,0 +1,42 @@
+{
+  "run": "347c8581-cbf3-485b-83e0-1178094cf963",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration to validation",
+    "method": "output_certificate",
+    "seed": 20261215,
+    "rank": 128,
+    "calibration": 16384,
+    "validation": 2048
+  },
+  "key": "46187f3769d19a29d397ee8096cd39ccbc58b00f6e0b3b962d4d5f696019aa02",
+  "commit": "163b1dfad4e20f83dd9e9d49bc303712839ca8b82170d84678aaef57a65354cd",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Grant the true maximum BF16 logit as an optimistic threshold. Count survivors before implementing any sparse gather.",
+  "saving": "Avoid reading dense output rows at intermediate greedy steps. Last full logits retained.",
+  "hypothesis": "After a low-rank projection of the final hidden state, Cauchy residual intervals might exclude vocabulary rows during greedy decode.",
+  "control": [
+    "d55e8406-4987-4506-bda3-ab8fca7f9d46",
+    "80a8db52-c013-4981-8b04-ecd02b6ace04"
+  ],
+  "isolate": false,
+  "card": 2,
+  "module": "headbound",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "faf98b17-86eb-4c59-8f46-a950e4f05ddf",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 10.46781063079834,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 6368.4306640625
+}

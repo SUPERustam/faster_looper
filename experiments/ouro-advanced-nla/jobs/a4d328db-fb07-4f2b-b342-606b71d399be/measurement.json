@@ -1,0 +1,50 @@
+{
+  "run": "a4d328db-fb07-4f2b-b342-606b71d399be",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "previous untouched-for-selection pilot score",
+    "method": "projected_pilot_score",
+    "seed": 20261215,
+    "mode": "projected",
+    "workloads": [
+      [
+        8,
+        128
+      ]
+    ],
+    "steps": 64,
+    "articles": 32,
+    "teacher": true,
+    "pilot_panel": true
+  },
+  "key": "a77cf25cc3ee269393e2ee7c89e1e48fb282861e041fcade77ccee518236e409",
+  "commit": "490f885a6802d86c2661a843eacfe9ec97bfe2fc4c520549061ef214f035b375",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Re-evaluate the earlier 32 articles in the original 8 by 128 layout with 64 targets, with every original logit and cache element. No tuning.",
+  "saving": "No additional work. Bridge the published dataset result to this decoder.",
+  "hypothesis": "The projection leaves the exact original fixed test panel scores unchanged.",
+  "control": [
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "6e2516e0-2cc7-480c-8975-9ed7ab6ba603"
+  ],
+  "isolate": false,
+  "card": 2,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "4dcc567b-294a-4828-81ad-2dfad32ad986",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 28.68627095222473,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 7490.24462890625
+}

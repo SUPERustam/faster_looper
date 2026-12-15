@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "batch": 8,
+      "context": 128,
+      "scores": {
+        "native": {
+          "ppl": 9.618103001364144,
+          "accuracy": 0.5205078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": null,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reusable": {
+          "ppl": 9.618103001364144,
+          "accuracy": 0.5205078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 103409008.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "projected": {
+          "ppl": 9.618103001364144,
+          "accuracy": 0.5205078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 3731131.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "articles": 32,
+      "steps": 64
+    }
+  ],
+  "metrics": {
+    "ppl": 9.618103001364144,
+    "agreement": 1.0
+  }
+}

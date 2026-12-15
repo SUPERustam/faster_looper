@@ -1,0 +1,63 @@
+{
+  "run": "ac629fa6-ed3a-4d3f-981a-5297ceccd5e4",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation",
+    "method": "projected_quality",
+    "seed": 20261215,
+    "mode": "projected",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 16,
+    "teacher": true,
+    "articles": 8,
+    "arms": [
+      "projected",
+      "lazy",
+      "witness"
+    ]
+  },
+  "key": "14b75e49287794a7c6e2627d18d8426934e9a9ae0229e8885aab871903e4cecd",
+  "commit": "cf0e894f293b7589bd583af33ba6c6e8d9212acfcc859d178c92a09eec5c1df7",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Score the same article targets at each workload and compare every logit and live cache value to native.",
+  "saving": "None. Independent quality gate for projected, lazy, and self-witness decoder variants.",
+  "hypothesis": "Every proposed separator may preserve all live outputs, even on real teacher-forced suffixes.",
+  "control": [
+    "e0b543eb-a7ab-45f8-a00a-548f68e1c55f",
+    "404dac3d-4caf-43e5-a60b-e427954e5096",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 3,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "c3dbed6e-faa9-4d22-9dc8-1b13bce313c9",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 52.19677376747131,
+  "retry_of": "cb72649b-511a-466b-b77d-278440c92a5b",
+  "reason": "The first attempt stopped on a driver PID namespace check before any measurement. The replacement verifies the same single driver process throughout.",
+  "worker_peak_allocated_mib": 34637.19091796875
+}

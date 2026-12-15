@@ -1,0 +1,43 @@
+{
+  "run": "8388ea5b-cc00-49c9-8b92-91cc6a7470b8",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration to validation",
+    "method": "mass_quadrature",
+    "seed": 20261215,
+    "screen": "quadrature",
+    "context": 8192,
+    "streams": 32,
+    "steps": 32
+  },
+  "key": "edc91a07be4a3bc41271fe9aeb1b589910135c88858051eab6b8da9067ee5b76",
+  "commit": "aa6c18bf5758a4db0f86cb93b1e5fe29a3da44d4e80dddfa2447ac70532b8756",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Compare nonnegative moment fitting with mass-only, sink and query-specific top-64 oracles.",
+  "saving": "Replace the historical KV scan with a 56-row quadrature plus eight rolling rows.",
+  "hypothesis": "Quadrature that fits attention and value moments may retain influential sink tokens missed by key QR.",
+  "control": [
+    "ea6f24c6-5ec2-44e1-b39c-de5bae2592ff",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 1,
+  "module": "frontier",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "94e363e3-40b8-4a71-9229-217ae1b1353d",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 11.435654163360596,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 3543.40185546875
+}

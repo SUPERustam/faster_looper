@@ -1,0 +1,56 @@
+{
+  "run": "df44826d-c911-4c9d-9c13-ea21dcbcc1d1",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation",
+    "method": "witness_trial",
+    "seed": 20261215,
+    "mode": "witness",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 32,
+    "repeats": 6
+  },
+  "key": "97aebb582973e933e594eadecc562db495add5c02c962558c44319221b63c08f",
+  "commit": "d8f70e4c328682ddc070be94c5bb1b93a60a52011b97c7a5df156ccb701ed319",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "failed",
+  "test": "Hold all 128 dummy coordinates and the rounding bound, remove the extra first-key load.",
+  "saving": "One separate cached key load per attention head.",
+  "hypothesis": "The key of the current token is a free witness to the softmax maximum.",
+  "control": [
+    "e0b543eb-a7ab-45f8-a00a-548f68e1c55f",
+    "4842e547-05ae-47e3-98be-2ac4e35eb4ed",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 1,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "9b314d56-13ff-466e-8ea8-2e9e4ea793d1",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 10.931998014450073,
+  "retry_of": null,
+  "reason": "Aborted before a score. The container and GPU driver used different process identifiers. A retry pinned the single driver process after locking the empty physical device."
+}

@@ -1,0 +1,43 @@
+{
+  "run": "e0b543eb-a7ab-45f8-a00a-548f68e1c55f",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration to validation",
+    "method": "projected_separation",
+    "seed": 20261215,
+    "screen": "projection",
+    "context": 8192,
+    "streams": 32,
+    "steps": 32
+  },
+  "key": "5e21aac1b812428502ab56d8497c443c41ef8459867af7e34b9737c88a841840",
+  "commit": "131b2148eb3972489ded5428a5139444221cbc904c34d8d5b4dcebdbb6fef764",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Check conservative margins and exact attention under aligned zero-tail padding on measured queries.",
+  "saving": "Remove the full-width dummy-key write and the anchor load at each step.",
+  "hypothesis": "A fixed projected subspace can separate unused rows using the current key as a witness without a maximum-coordinate search.",
+  "control": [
+    "97de9ee0-b97c-4efc-bf55-8c38be81e1f6",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 3,
+  "module": "frontier",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "82b928c1-cbad-49c2-90c1-2438699b0660",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 10.309276342391968,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 3547.447265625
+}

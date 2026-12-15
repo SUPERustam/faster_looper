@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "batch": 1,
+      "context": 512,
+      "scores": {
+        "native": {
+          "ppl": 7.034457348127158,
+          "accuracy": 0.576171875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": null,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reusable": {
+          "ppl": 7.034457348127158,
+          "accuracy": 0.576171875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2706439168.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "projected": {
+          "ppl": 7.034457348127158,
+          "accuracy": 0.576171875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 3826093.5,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "witness": {
+          "ppl": 7.034457348127158,
+          "accuracy": 0.576171875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2706439168.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "articles": 32,
+      "steps": 32
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "scores": {
+        "native": {
+          "ppl": 6.8974388032169465,
+          "accuracy": 0.5830078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": null,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reusable": {
+          "ppl": 6.8974388032169465,
+          "accuracy": 0.5830078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2860680448.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "projected": {
+          "ppl": 6.8974388032169465,
+          "accuracy": 0.5830078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 5748714.5,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "witness": {
+          "ppl": 6.8974388032169465,
+          "accuracy": 0.5830078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2860680448.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "articles": 32,
+      "steps": 32
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "scores": {
+        "native": {
+          "ppl": 7.027830241796191,
+          "accuracy": 0.57421875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": null,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reusable": {
+          "ppl": 7.027830241796191,
+          "accuracy": 0.57421875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2673491968.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "projected": {
+          "ppl": 7.027830241796191,
+          "accuracy": 0.57421875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 3745319.25,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "witness": {
+          "ppl": 7.027830241796191,
+          "accuracy": 0.57421875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2673491968.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "articles": 32,
+      "steps": 32
+    }
+  ],
+  "metrics": {
+    "ppl": 7.027830241796191,
+    "agreement": 1.0
+  }
+}

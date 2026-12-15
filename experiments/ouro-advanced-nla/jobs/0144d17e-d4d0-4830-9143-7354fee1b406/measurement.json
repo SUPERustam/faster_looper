@@ -1,0 +1,46 @@
+{
+  "run": "0144d17e-d4d0-4830-9143-7354fee1b406",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration smoke and validation anchors",
+    "method": "verify_reusable",
+    "seed": 20261215,
+    "workloads": [
+      [
+        1,
+        512
+      ]
+    ],
+    "steps": 8
+  },
+  "key": "d60dc2cc253b6db07137bb30b0b19e31e6ab041c14093bee5064fc5661edaf4f",
+  "commit": "90a4dc10b8df2b3a32e007ec680fa64e21229c0bbfaeb441b94575ed03dbad36",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Compare eight generated IDs, final logits and all cached keys/values with the original. Reproduce earlier validation scores.",
+  "saving": "None. Establish the exact incumbent for paired comparisons on this installation.",
+  "hypothesis": "The pinned executable and stored boundary controls remain reproducible on the evaluation host.",
+  "control": [
+    "404dac3d-4caf-43e5-a60b-e427954e5096",
+    "aac5d09c-208e-489e-bcd0-1f5936046263"
+  ],
+  "isolate": false,
+  "card": 0,
+  "module": "sanity",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "a718d7a6-bfa6-4e24-83c7-18646c399ede",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 14.655821561813354,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 4548.4150390625
+}

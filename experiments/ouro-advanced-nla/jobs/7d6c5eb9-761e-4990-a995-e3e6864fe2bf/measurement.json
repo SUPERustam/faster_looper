@@ -1,0 +1,75 @@
+{
+  "run": "7d6c5eb9-761e-4990-a995-e3e6864fe2bf",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration and validation",
+    "method": "restart_fallback",
+    "seed": 20261215,
+    "mode": "projected",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        527
+      ],
+      [
+        1,
+        621
+      ],
+      [
+        1,
+        512
+      ],
+      [
+        4,
+        512
+      ],
+      [
+        4,
+        507
+      ]
+    ],
+    "steps": [
+      32,
+      19,
+      40,
+      9,
+      32,
+      28
+    ]
+  },
+  "key": "9a123a5e75d6f21d842cda52bb345c8f05c89d787a27085300134d65d6547ef7",
+  "commit": "acfa1bfebaaa347520481c1e941e0cb1db2206cd788c420f245220810c97ecfd",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Check a shared pool on unaligned lengths, across a tile, and under forced rejection against native and reusable including constructor cost and fallbacks.",
+  "saving": "Protect the projected-write saving without giving up a reusable multi-call cache.",
+  "hypothesis": "Clearing the suffix at the start of each call and using native fallback should be sufficient even after stale state or a failed certificate.",
+  "control": [
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "cf7724aa-c4ae-4786-add3-d40b01d98a1d",
+    "f3701dfa-aaeb-409c-ac6b-26183a7e26e5"
+  ],
+  "isolate": false,
+  "card": 1,
+  "module": "torture",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "07080f44-8d69-4f8e-902c-ffbbf5331c21",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 32.823036193847656,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 12119.71484375
+}

@@ -1,0 +1,57 @@
+{
+  "run": "d45e7a3e-5e30-4276-8665-5283ec12391b",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation",
+    "method": "full_tile",
+    "seed": 20261215,
+    "mode": "projected",
+    "source_run": "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 128,
+    "repeats": 4
+  },
+  "key": "67b5afde099a5441cb33992b7c92acce1450395ad28deb74ba2e2744da759c3a",
+  "commit": "e170670ff9763ad6c30e17b70ec9576552311532435f684e871f25b2ee2800c4",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Use a full tile of 128 generated steps so that every number of remaining slots occurs. Compare step and request medians and exact generated IDs.",
+  "saving": "Assess the smaller expected saving when the average number of future rows is halved.",
+  "hypothesis": "The reduction in future dummy writes may vanish near the end of a 128-position tile.",
+  "control": [
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "7d6c5eb9-761e-4990-a995-e3e6864fe2bf"
+  ],
+  "isolate": false,
+  "card": 1,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "349de3ca-626d-4ade-b2fd-692c5c92999a",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 138.6689248085022,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 6923.60205078125
+}

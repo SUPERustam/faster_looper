@@ -1,0 +1,63 @@
+{
+  "run": "8e513d5b-d61a-4ea1-839d-bdfe8475e160",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "WikiText-2 raw test, group index modulo four equals 0",
+    "method": "test_stream_0",
+    "seed": 20261215,
+    "methods": [
+      "native",
+      "reusable",
+      "projected",
+      "witness"
+    ],
+    "workloads": [
+      [
+        1,
+        1
+      ],
+      [
+        8,
+        512
+      ]
+    ],
+    "steps": 512,
+    "shard": 0,
+    "shards": 4,
+    "stream_sha256": "96c3f678386081eca49cca61c0c81f4657efef526b1e46054c506e8d1361d762",
+    "source_run": "069b7b9d-7477-4718-af3d-e52982843294"
+  },
+  "key": "6a3944121b6a1e4e9e51d6cfe1538f9eba97d70c56c9a708ea5c2521967281fe",
+  "commit": "fbdb9461b830069f7fea685383ed10210498378ae580d458be35f966ab471bba",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Use all indexed targets in disjoint groups with no tuning. Repeat the first 512 positions only in shard zero for side-by-side native, reusable, 16-coordinate and full-width comparisons against the previous partial audit. Exclude synthetic separators and padding.",
+  "saving": "Check whether shortening the key and removing an anchor read preserve exact scores. These are quality shards and do not estimate decode speed.",
+  "hypothesis": "An unseen prompt or context length within a 512-step rollout may expose a prediction change hidden by short panels.",
+  "control": [
+    "069b7b9d-7477-4718-af3d-e52982843294",
+    "a4d328db-fb07-4f2b-b342-606b71d399be",
+    "61194dc2-8b41-4316-b0f6-19090a5b1b22",
+    "de17c372-3fb5-43c1-956f-53d6b7067c74"
+  ],
+  "isolate": false,
+  "card": 0,
+  "module": "stream_audit",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "b8ed2edd-5d39-450f-b2f7-41f135c6c132",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 785.9100546836853,
+  "retry_of": null,
+  "reason": "Separate groups of one frozen stream. Only group zero overlaps the earlier incomplete audit, for comparison with the new variants and archived scores.",
+  "worker_peak_allocated_mib": 31866.51416015625,
+  "candidate_sha256": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305"
+}

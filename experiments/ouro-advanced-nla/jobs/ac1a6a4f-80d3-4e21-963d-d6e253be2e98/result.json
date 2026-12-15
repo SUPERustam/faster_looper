@@ -1,0 +1,149 @@
+{
+  "calibration": {
+    "88": {
+      "components": 4005,
+      "ratio_bytes_fp32": 0.49271106719970703,
+      "degree": 2,
+      "ideal_exponential": {
+        "error": {
+          "n": 1024,
+          "mean": 0.019752220064007897,
+          "median": 0.015519853681325912,
+          "p95": 0.05540048666298386,
+          "p99": 0.08519187361001966,
+          "maximum": 0.125040203332901
+        },
+        "rare_peak": {
+          "n": 122,
+          "mean": 0.0237100197118707,
+          "median": 0.017628023400902748,
+          "p95": 0.06706338599324224,
+          "p99": 0.09695032276213157,
+          "maximum": 0.1094299852848053
+        },
+        "below_005": 0.931640625
+      },
+      "negative_weight_fraction": 0.7719643440691878,
+      "quadratic": {
+        "error": {
+          "n": 1024,
+          "mean": 4.64635888003977,
+          "median": 3.0066494941711426,
+          "p95": 8.980469989776605,
+          "p99": 25.8104970169067,
+          "maximum": 294.7080383300781
+        },
+        "rare_peak": {
+          "n": 122,
+          "mean": 4.556178492600801,
+          "median": 3.8951005935668945,
+          "p95": 8.57665491104126,
+          "p99": 8.813827962875365,
+          "maximum": 9.105754852294922
+        },
+        "below_005": 0.0
+      }
+    },
+    "3": {
+      "components": 6545,
+      "ratio_bytes_fp32": 0.8051919937133789,
+      "degree": 32,
+      "ideal_exponential": {
+        "error": {
+          "n": 1024,
+          "mean": 0.5117287846585441,
+          "median": 0.4805431663990021,
+          "p95": 1.0771101057529446,
+          "p99": 1.1989098143577572,
+          "maximum": 1.485307216644287
+        },
+        "rare_peak": {
+          "n": 122,
+          "mean": 0.5282509145250575,
+          "median": 0.45419788360595703,
+          "p95": 1.0873620927333831,
+          "p99": 1.1265304160118101,
+          "maximum": 1.1803370714187622
+        },
+        "below_005": 0.0791015625
+      }
+    },
+    "scope": "Uncentered product-metric SVD, matched on calibration only. Exact exponential isolates projection error before paying to build or update polynomial summaries. Degree 32 permits just three dimensions under the equal-traffic test.",
+    "diagnostic_seconds": 0.643028647871688
+  },
+  "validation": {
+    "88": {
+      "components": 4005,
+      "ratio_bytes_fp32": 0.49271106719970703,
+      "degree": 2,
+      "ideal_exponential": {
+        "error": {
+          "n": 1024,
+          "mean": 0.141129868404958,
+          "median": 0.10903346538543701,
+          "p95": 0.38988181650638565,
+          "p99": 0.5265870064496992,
+          "maximum": 0.6670628786087036
+        },
+        "rare_peak": {
+          "n": 144,
+          "mean": 0.14062320554189175,
+          "median": 0.10937219113111496,
+          "p95": 0.37085886895656583,
+          "p99": 0.5030301225185394,
+          "maximum": 0.5544357299804688
+        },
+        "below_005": 0.259765625
+      },
+      "negative_weight_fraction": 0.7851886675051678,
+      "quadratic": {
+        "error": {
+          "n": 1024,
+          "mean": 3.5425003654963803,
+          "median": 2.628096342086792,
+          "p95": 8.120875024795533,
+          "p99": 11.398371448516832,
+          "maximum": 62.17814636230469
+        },
+        "rare_peak": {
+          "n": 144,
+          "mean": 4.584123301837179,
+          "median": 4.543731212615967,
+          "p95": 8.397368240356446,
+          "p99": 8.993107872009276,
+          "maximum": 9.305793762207031
+        },
+        "below_005": 0.0
+      }
+    },
+    "3": {
+      "components": 6545,
+      "ratio_bytes_fp32": 0.8051919937133789,
+      "degree": 32,
+      "ideal_exponential": {
+        "error": {
+          "n": 1024,
+          "mean": 0.6187063843972282,
+          "median": 0.6741785407066345,
+          "p95": 1.080264800786972,
+          "p99": 1.1980504298210142,
+          "maximum": 1.4781084060668945
+        },
+        "rare_peak": {
+          "n": 144,
+          "mean": 0.5803106490315663,
+          "median": 0.562017560005188,
+          "p95": 0.9999981433153152,
+          "p99": 1.1082588589191433,
+          "maximum": 1.1801069974899292
+        },
+        "below_005": 0.07421875
+      }
+    },
+    "scope": "Uncentered product-metric SVD, matched on calibration only. Exact exponential isolates projection error before paying to build or update polynomial summaries. Degree 32 permits just three dimensions under the equal-traffic test.",
+    "diagnostic_seconds": 0.06176120392046869
+  },
+  "metrics": {
+    "attention_error": 0.10903346538543701
+  }
+}

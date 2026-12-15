@@ -1,0 +1,67 @@
+{
+  "run": "c85d1062-c863-447f-9678-0e1d875ee43d",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "fresh J matched first-use control",
+    "method": "cold_balanced",
+    "seed": 753113,
+    "source_run": "61194dc2-8b41-4316-b0f6-19090a5b1b22",
+    "steps": 32,
+    "repeats": 4,
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "methods": [
+      "native",
+      "reusable",
+      "projected",
+      "witness"
+    ]
+  },
+  "key": "093b4b7ea5fc7869388aabb6acb047482e32e05ff314d5f630a6d9c5f31ed92f",
+  "commit": "4e4e9d995c8415a6858269d04fc10483f3de21748a61c08b4de3daf5f5930025",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Launch one fresh Python process per engine and prompt on the same host-exclusive GPU. Four balanced trials per shape. Capture a first request including setup and an immediate second request. Charge weight packing to each optimized method and record model loading separately.",
+  "saving": "Measure the first-use cost paid before any repeated savings. No extra algorithmic savings claimed.",
+  "hypothesis": "A shared lazy initialization can make whichever decoder runs first seem slower at startup.",
+  "control": [
+    "f84294da-24a1-48ea-967a-c8dfcee7ac34",
+    "61194dc2-8b41-4316-b0f6-19090a5b1b22",
+    "a6766603-4cad-4aff-9b45-10050430a69b",
+    "c46e0227-7198-42da-b56b-458f5f25cc59",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": true,
+  "card": 2,
+  "module": "startup",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "7343e472-98b1-4246-8af3-092bdb42af0b",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 646.9779522418976,
+  "retry_of": null,
+  "reason": "Independent timing or matched control on a new card with a disjoint panel, including uninterrupted requests.",
+  "worker_peak_allocated_mib": 9532.78564453125,
+  "distinct_exclusive_processes": 48,
+  "candidate_sha256": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305"
+}

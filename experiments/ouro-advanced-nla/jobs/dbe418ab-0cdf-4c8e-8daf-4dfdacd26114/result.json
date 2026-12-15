@@ -1,0 +1,52 @@
+{
+  "shard": 2,
+  "groups": 19,
+  "scores": {
+    "native": {
+      "ppl": 8.237768421559396,
+      "accuracy": 0.5450047249055019,
+      "agreement": 1.0,
+      "errors": 0,
+      "max_abs_nll": 0.0
+    },
+    "reusable": {
+      "ppl": 8.237768421559396,
+      "accuracy": 0.5450047249055019,
+      "agreement": 1.0,
+      "errors": 0,
+      "max_abs_nll": 0.0,
+      "max_logit": 0.0,
+      "max_kv": 0.0,
+      "min_guard": 82438064.0,
+      "logit_bits_changed": 0
+    },
+    "projected": {
+      "ppl": 8.237768421559396,
+      "accuracy": 0.5450047249055019,
+      "agreement": 1.0,
+      "errors": 0,
+      "max_abs_nll": 0.0,
+      "max_logit": 0.0,
+      "max_kv": 0.0,
+      "min_guard": 2646748.75,
+      "logit_bits_changed": 0
+    },
+    "witness": {
+      "ppl": 8.237768421559396,
+      "accuracy": 0.5450047249055019,
+      "agreement": 1.0,
+      "errors": 0,
+      "max_abs_nll": 0.0,
+      "max_logit": 0.0,
+      "max_kv": 0.0,
+      "min_guard": 82438056.0,
+      "logit_bits_changed": 0
+    }
+  },
+  "targets": 76217,
+  "text_targets": 76192,
+  "metrics": {
+    "agreement": 1.0,
+    "ppl": 8.237768421559396
+  }
+}

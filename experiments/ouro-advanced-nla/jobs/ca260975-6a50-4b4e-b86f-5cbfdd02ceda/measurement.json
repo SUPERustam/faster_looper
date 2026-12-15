@@ -1,0 +1,56 @@
+{
+  "run": "ca260975-6a50-4b4e-b86f-5cbfdd02ceda",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation",
+    "method": "lazy_trial",
+    "seed": 20261215,
+    "mode": "lazy",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 32,
+    "repeats": 6
+  },
+  "key": "e068e0a3bd1d8d03ceb2f8728fc4eba43d754f74674574f1ffc288aa815a5ab3",
+  "commit": "a6b789e87b0161f4b773f88caad379059c7283d33c8021689eeb4d51953c25bb",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "failed",
+  "test": "Validate a shared suffix witness against each query before refreshing. Measure the extra branch and previous vector load.",
+  "saving": "Skip projected dummy overwrites when the previous witness is still valid.",
+  "hypothesis": "Successive projections can preserve the sign of the preceding separation margin.",
+  "control": [
+    "e0b543eb-a7ab-45f8-a00a-548f68e1c55f",
+    "da566ccc-013b-43ec-93be-69fe880346e7",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 2,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "24d036df-b0f9-48d8-a4a6-13bf77f943bf",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 10.829206228256226,
+  "retry_of": null,
+  "reason": "Aborted before a score. The container and GPU driver used different process identifiers. A retry pinned the single driver process after locking the empty physical device."
+}

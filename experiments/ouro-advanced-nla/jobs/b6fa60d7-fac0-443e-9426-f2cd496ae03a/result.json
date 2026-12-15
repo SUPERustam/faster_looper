@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "batch": 1,
+      "context": 512,
+      "scores": {
+        "native": {
+          "ppl": 9.026773768258531,
+          "accuracy": 0.5234375,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": null,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reusable": {
+          "ppl": 9.026773768258531,
+          "accuracy": 0.5234375,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2957394176.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "anchor128": {
+          "ppl": 9.026773768258531,
+          "accuracy": 0.5234375,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2957394176.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "anchor16": {
+          "ppl": 9.026773768258531,
+          "accuracy": 0.5234375,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 9142437.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "articles": 8,
+      "steps": 16
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "scores": {
+        "native": {
+          "ppl": 9.108701696796837,
+          "accuracy": 0.546875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": null,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reusable": {
+          "ppl": 9.108701696796837,
+          "accuracy": 0.546875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 3033569024.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "anchor128": {
+          "ppl": 9.108701696796837,
+          "accuracy": 0.546875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 3033569280.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "anchor16": {
+          "ppl": 9.108701696796837,
+          "accuracy": 0.546875,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 8625643.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "articles": 8,
+      "steps": 16
+    },
+    {
+      "batch": 4,
+      "context": 512,
+      "scores": {
+        "native": {
+          "ppl": 9.098680699570647,
+          "accuracy": 0.5078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": null,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reusable": {
+          "ppl": 9.098680699570647,
+          "accuracy": 0.5078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2967572224.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "anchor128": {
+          "ppl": 9.098680699570647,
+          "accuracy": 0.5078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 2967572224.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "anchor16": {
+          "ppl": 9.098680699570647,
+          "accuracy": 0.5078125,
+          "agreement": 1.0,
+          "max_logit": 0.0,
+          "max_kv": 0.0,
+          "min_guard": 8734613.0,
+          "nll_gap": 0.0,
+          "nll_ci": [
+            0.0,
+            0.0
+          ],
+          "acc_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "articles": 8,
+      "steps": 16
+    }
+  ],
+  "metrics": {
+    "ppl": 9.098680699570647,
+    "agreement": 1.0
+  }
+}

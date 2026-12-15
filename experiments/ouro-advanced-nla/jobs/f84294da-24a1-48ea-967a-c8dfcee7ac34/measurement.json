@@ -1,0 +1,64 @@
+{
+  "run": "f84294da-24a1-48ea-967a-c8dfcee7ac34",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "fresh J",
+    "method": "isolated_duel",
+    "seed": 8173,
+    "mode": "witness",
+    "source_run": "61194dc2-8b41-4316-b0f6-19090a5b1b22",
+    "steps": 32,
+    "repeats": 16,
+    "requests": 10,
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ]
+  },
+  "key": "9e8ce75025f0e77247a5475fb01b4d47956097e683a1a02dd63c5554bf2a406c",
+  "commit": "0706db57af9c86baf1ddeb94c9db11d18a1d7bb7518a1487cb64b76d95517a31",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "After score parity, measure four engines head to head on a third isolated GPU, balancing order with real prefixes, greedy generation and uninterrupted requests.",
+  "saving": "Measure the incremental saving from a smaller projector separately from removal of an anchor read and rearranged stores.",
+  "hypothesis": "The full-width and 16-coordinate variants may have similar latency once current-key separation and separate stores are held fixed.",
+  "control": [
+    "61194dc2-8b41-4316-b0f6-19090a5b1b22",
+    "de17c372-3fb5-43c1-956f-53d6b7067c74",
+    "a6766603-4cad-4aff-9b45-10050430a69b",
+    "c46e0227-7198-42da-b56b-458f5f25cc59",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": true,
+  "card": 0,
+  "module": "duel",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "f1f781df-9d71-414f-a6f1-9db651edc7cc",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 247.45167922973633,
+  "retry_of": null,
+  "reason": "Independent timing or matched control on a new card with a disjoint panel, including uninterrupted requests.",
+  "worker_peak_allocated_mib": 8940.00732421875,
+  "candidate_sha256": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305",
+  "samples_host_single_process_checks": 51,
+  "requests_host_single_process_checks": 30
+}

@@ -1,0 +1,56 @@
+{
+  "run": "2bed7965-6aef-4a67-975e-d478d946ce5c",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation",
+    "method": "projection_increment",
+    "seed": 20261215,
+    "source_run": "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 32,
+    "repeats": 14
+  },
+  "key": "2cab2c28d7045ad411df64dfaa448424750ce0751134c7143153eb67dfc780ab",
+  "commit": "7b801dda0742747768a0a31c56321d8841a605b67581d46c94299f467198e7ce",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Interleave all three engines on one GPU with gap checks and the extra tail clear. Distinguish narrower support from the choice of witness.",
+  "saving": "Measure the incremental cost of writing 16 rather than 128 ghost coordinates.",
+  "hypothesis": "A smaller coordinate block should help even if both arms use the current live key and identical separate live-row stores.",
+  "control": [
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "cbc0327e-c1ed-4a2c-873e-994dc7a3959c"
+  ],
+  "isolate": false,
+  "card": 0,
+  "module": "attribution",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "123969e2-289e-4574-9b06-43bdb0a38a57",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 69.97546792030334,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 8940.0234375
+}

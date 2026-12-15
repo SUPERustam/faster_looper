@@ -1,0 +1,56 @@
+{
+  "run": "8880dd6a-054b-4afd-aed3-f8b5c33f5658",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation",
+    "method": "projected_trial",
+    "seed": 20261215,
+    "mode": "projected",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 32,
+    "repeats": 6
+  },
+  "key": "618bd4e18f42b97a8435940b0736d4a237d3111ec28a7f6d415cb64337a03fc9",
+  "commit": "d48ee85fb021991c3e1186c92d031af4b198eab1abf6953146171a28efc4213e",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "failed",
+  "test": "In the real decoder, charge the extra clear, full guard, and per-request cost on validation prompts.",
+  "saving": "112 unused key coordinates per head and the anchor load.",
+  "hypothesis": "A fixed 16-coordinate separator avoids all pivot searches and 7/8 of dummy writes.",
+  "control": [
+    "e0b543eb-a7ab-45f8-a00a-548f68e1c55f",
+    "97de9ee0-b97c-4efc-bf55-8c38be81e1f6",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 0,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "af73f0e6-6dc7-417b-82a4-42dab9141081",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 10.609240531921387,
+  "retry_of": null,
+  "reason": "Aborted before a score. The container and GPU driver used different process identifiers. A retry pinned the single driver process after locking the empty physical device."
+}

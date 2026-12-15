@@ -1,0 +1,55 @@
+{
+  "run": "cb8d17a9-8131-4291-bd0d-205f4f5a3a7b",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "fresh J matched cross-device replication",
+    "method": "long_replication",
+    "seed": 921137,
+    "mode": "projected",
+    "source_run": "61194dc2-8b41-4316-b0f6-19090a5b1b22",
+    "steps": 32,
+    "repeats": 16,
+    "requests": 10,
+    "workloads": [
+      [
+        1,
+        8192
+      ]
+    ]
+  },
+  "key": "18e51f86996e02c6b14c7446bfbf2bf3b22afc354e6a533904cec8a706cb6cd1",
+  "commit": "70f5c3592360a4238a9a4bd0930cf5d39e1bf947dcaaee860c2795928e4ea839",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Replicate the sole positive width contrast on GPU 3, using the same J prompts and frozen code with a new balanced order. Primary paired comparison is projected against witness. Also repeat both four-pass baselines and unsplit requests.",
+  "saving": "Separate the cost of 112 inactive coordinates per padded key write from the common current-key bound and write scheduling.",
+  "hypothesis": "The 16-coordinate projection had a small advantage specifically at 8,192 in the first isolated head to head. Does it persist on another card?",
+  "control": [
+    "f84294da-24a1-48ea-967a-c8dfcee7ac34",
+    "61194dc2-8b41-4316-b0f6-19090a5b1b22",
+    "de17c372-3fb5-43c1-956f-53d6b7067c74",
+    "c46e0227-7198-42da-b56b-458f5f25cc59"
+  ],
+  "isolate": true,
+  "card": 3,
+  "module": "duel",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "48c63c19-49ce-4a3e-8137-7b4ce4506368",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 425.0951120853424,
+  "retry_of": null,
+  "reason": "Independent timing or matched control on a new card with a disjoint panel, including uninterrupted requests.",
+  "worker_peak_allocated_mib": 22076.99267578125,
+  "candidate_sha256": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305",
+  "samples_host_single_process_checks": 17,
+  "requests_host_single_process_checks": 10
+}

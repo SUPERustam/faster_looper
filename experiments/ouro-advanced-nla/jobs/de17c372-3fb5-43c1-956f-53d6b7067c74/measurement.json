@@ -1,0 +1,65 @@
+{
+  "run": "de17c372-3fb5-43c1-956f-53d6b7067c74",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "validation",
+    "method": "write_factorial",
+    "seed": 20261215,
+    "mode": "projected",
+    "source_run": "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 32,
+    "repeats": 14,
+    "arms": [
+      "reusable",
+      "anchor128",
+      "anchor16",
+      "witness",
+      "projected"
+    ]
+  },
+  "key": "560d538c976d0cf3eca5bdc4848fb9af919efc31a92071ec42bc4e8ec471bee3",
+  "commit": "510154e1b80e681c3525dd423acd60948e69c345d5004f89ff3f6857f62bbdd7",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Use a balanced two-by-two comparison of first versus current witness and 128 versus 16 coordinates. The released control uses a merged store.",
+  "saving": "Identify the part of the end-to-end gain due to the store schedule alone.",
+  "hypothesis": "The original guarded masking can be written as separate live and inactive stores without changing coordinates or the first-key witness.",
+  "control": [
+    "2bed7965-6aef-4a67-975e-d478d946ce5c",
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 0,
+  "module": "factorial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "a6f64fa7-8fbe-4d9c-ace2-ab74c6faad9f",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 107.08921337127686,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 12972.833984375
+}

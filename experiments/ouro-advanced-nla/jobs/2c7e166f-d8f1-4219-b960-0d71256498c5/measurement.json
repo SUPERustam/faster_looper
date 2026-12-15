@@ -1,0 +1,45 @@
+{
+  "run": "2c7e166f-d8f1-4219-b960-0d71256498c5",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration to validation",
+    "method": "chebyshev_attention",
+    "seed": 20261215,
+    "context": [
+      512,
+      8192
+    ],
+    "streams": 32,
+    "steps": 32
+  },
+  "key": "6bc16ca00da48bf8a5b16d845c1edf53c8f82f3b08f7c9bb0b550d631dfbf91a",
+  "commit": "85d0038d8f724e7c0cae45095438a1a25d6f395d56fb018ecd5d6cb665a702e1",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Check calibration interval, extrapolation, dimensions, real attention error and optimized SDPA costs before kernel work.",
+  "saving": "Replace the per-step query versus cache scan with the evaluation of polynomial summaries.",
+  "hypothesis": "Low-degree Chebyshev expansion of the softmax numerator could permit reusable symmetric moments.",
+  "control": [
+    "aa89c4e1-3260-4d42-9064-6e0eb826d6f9",
+    "549fd380-49c2-4cc8-bbfd-3e5404a8c32c"
+  ],
+  "isolate": false,
+  "card": 2,
+  "module": "chebyshev",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "7997085f-2bdb-496a-b9ec-be9cd7aa6b0a",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 27.318183660507202,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 3292.44873046875
+}

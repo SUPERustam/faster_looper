@@ -1,0 +1,59 @@
+{
+  "run": "4c29a408-54e1-4a41-b020-26a7c8dd5fc8",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "fresh I",
+    "method": "i_quality",
+    "seed": 20261215,
+    "mode": "projected",
+    "workloads": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        512
+      ]
+    ],
+    "steps": 64,
+    "articles": 32,
+    "teacher": true,
+    "partition": 8
+  },
+  "key": "005ea2705a8e66437bb4d9519c07b500d5cf41198125e7181586051c4208c67b",
+  "commit": "925a2fadb37787bc60090c71c4b49ed0a727d7508b0761a8823f2c804ec69037",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Double teacher-forced continuation length to 64 and use the next 32 held-out articles on a second physical GPU.",
+  "saving": "No additional work. Cross-panel verification for the paired timing replication.",
+  "hypothesis": "The selected projected path remains exact over longer suffixes on an independent panel.",
+  "control": [
+    "5627b11f-a586-4ee4-903f-4f9433e5f488",
+    "ac629fa6-ed3a-4d3f-981a-5297ceccd5e4"
+  ],
+  "isolate": false,
+  "card": 3,
+  "module": "trial",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "76803717-c97f-4665-a5d5-19222f708e9f",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 340.86269640922546,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 22073.23095703125,
+  "candidate_sha256": "36dbf54432ee7b69984376b2cb3fb9066df0a88320646c990f1a1d29f9f9e305"
+}

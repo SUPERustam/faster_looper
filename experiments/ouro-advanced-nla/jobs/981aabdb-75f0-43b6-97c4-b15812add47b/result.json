@@ -1,0 +1,267 @@
+{
+  "metrics": {
+    "ppl": 8.909422578616956,
+    "agreement": 0.92333984375,
+    "coverage": 0.2001109148540775,
+    "relative_update_sse": 0.891769023509866
+  },
+  "validation": {
+    "dense4": {
+      "ppl": 8.456289553563298,
+      "accuracy": 0.53955078125,
+      "agreement": 1.0,
+      "energy": 1.0,
+      "nll_gap": 0.0,
+      "nll_ci": [
+        0.0,
+        0.0
+      ],
+      "acc_gap_ci": [
+        0.0,
+        0.0
+      ],
+      "vs3_nll_ci": [
+        -0.07497860102393954,
+        -0.03964157339977314
+      ]
+    },
+    "dense3": {
+      "ppl": 8.954470408941976,
+      "accuracy": 0.53857421875,
+      "agreement": 0.92529296875,
+      "energy": 0.0,
+      "nll_gap": 0.05724240425581684,
+      "nll_ci": [
+        0.039641573399773124,
+        0.07497860102393954
+      ],
+      "acc_gap_ci": [
+        -0.00927734375,
+        0.00732421875
+      ],
+      "vs3_nll_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "krylov_oracle": {
+      "ppl": 8.775342573228155,
+      "accuracy": 0.537109375,
+      "agreement": 0.92041015625,
+      "energy": 0.25665760040283203,
+      "nll_gap": 0.03703531791257575,
+      "nll_ci": [
+        0.02454191371433252,
+        0.04922483981620721
+      ],
+      "acc_gap_ci": [
+        -0.0107421875,
+        0.00537109375
+      ],
+      "vs3_nll_ci": [
+        -0.03268619041033398,
+        -0.007934524073601254
+      ]
+    },
+    "svd_oracle": {
+      "ppl": 8.77433240826392,
+      "accuracy": 0.53515625,
+      "agreement": 0.9189453125,
+      "energy": 0.28453439474105835,
+      "nll_gap": 0.03692019726602069,
+      "nll_ci": [
+        0.024007164941189884,
+        0.04977068085079379
+      ],
+      "acc_gap_ci": [
+        -0.012707519531249989,
+        0.00390625
+      ],
+      "vs3_nll_ci": [
+        -0.033724267525829535,
+        -0.007505880003975387
+      ]
+    },
+    "rrr_oracle": {
+      "ppl": 8.812945408879834,
+      "accuracy": 0.53369140625,
+      "agreement": 0.9228515625,
+      "energy": 0.26842886209487915,
+      "nll_gap": 0.041311219351307216,
+      "nll_ci": [
+        0.028345192841452694,
+        0.05434258988199172
+      ],
+      "acc_gap_ci": [
+        -0.013671875,
+        0.00146484375
+      ],
+      "vs3_nll_ci": [
+        -0.02769782165952357,
+        -0.004888430917606359
+      ]
+    },
+    "krylov": {
+      "ppl": 8.909422578616956,
+      "accuracy": 0.53662109375,
+      "agreement": 0.92333984375,
+      "energy": 0.10817289352416992,
+      "nll_gap": 0.052198943029910794,
+      "nll_ci": [
+        0.03578941811730792,
+        0.06839942388468137
+      ],
+      "acc_gap_ci": [
+        -0.0107421875,
+        0.00390625
+      ],
+      "vs3_nll_ci": [
+        -0.012640131045720792,
+        0.0021976469964461527
+      ]
+    },
+    "svd": {
+      "ppl": 8.897046982429076,
+      "accuracy": 0.53564453125,
+      "agreement": 0.919921875,
+      "energy": 0.11576372385025024,
+      "nll_gap": 0.05080893159187028,
+      "nll_ci": [
+        0.03409727341328681,
+        0.06767547345478783
+      ],
+      "acc_gap_ci": [
+        -0.01220703125,
+        0.00390625
+      ],
+      "vs3_nll_ci": [
+        -0.014187293260416478,
+        0.0007790910103402378
+      ]
+    },
+    "rrr": {
+      "ppl": 8.892209415194863,
+      "accuracy": 0.53564453125,
+      "agreement": 0.92041015625,
+      "energy": 0.1188429594039917,
+      "nll_gap": 0.05026505642976886,
+      "nll_ci": [
+        0.033564884074074985,
+        0.06703824044390902
+      ],
+      "acc_gap_ci": [
+        -0.01220703125,
+        0.00390625
+      ],
+      "vs3_nll_ci": [
+        -0.014341252576878816,
+        -0.00014395539543051144
+      ]
+    },
+    "krylov_shared": {
+      "ppl": 8.972977007755624,
+      "accuracy": 0.5322265625,
+      "agreement": 0.900390625,
+      "energy": 0.06414675712585449,
+      "nll_gap": 0.05930701557022999,
+      "nll_ci": [
+        0.042034236406792755,
+        0.07721307796277248
+      ],
+      "acc_gap_ci": [
+        -0.017578125,
+        0.00244140625
+      ],
+      "vs3_nll_ci": [
+        -0.00776694819281829,
+        0.0116604253137198
+      ]
+    }
+  },
+  "projection": {
+    "krylov": {
+      "centered_coverage": 0.2001109148540775,
+      "oracle_relative_update_sse": 0.7432931571052849
+    },
+    "svd": {
+      "centered_coverage": 0.2301175357742854,
+      "oracle_relative_update_sse": 0.7154096462385576
+    },
+    "rrr": {
+      "centered_coverage": 0.21278969773375533,
+      "oracle_relative_update_sse": 0.731511457954872
+    }
+  },
+  "predictions": {
+    "krylov": {
+      "relative_update_sse": 0.891769023509866,
+      "centered_energy_explained": 0.04032977895995804
+    },
+    "svd": {
+      "relative_update_sse": 0.8841663230375066,
+      "centered_energy_explained": 0.04851136527935496
+    },
+    "rrr": {
+      "relative_update_sse": 0.8811060162851144,
+      "centered_energy_explained": 0.05180469032215529
+    },
+    "krylov_shared": {
+      "relative_update_sse": 0.935803144599227,
+      "centered_energy_explained": -0.0070571941295636265
+    }
+  },
+  "transfer_relative_centered_coordinate_sse": {
+    "shared": {
+      "d2_to_d3": 0.8127036166593405,
+      "d3_to_d4": 1.0194192879223487
+    },
+    "d2_to_d3": {
+      "d2_to_d3": 0.8007269635130634,
+      "d3_to_d4": 1.4890370554088455
+    },
+    "d3_to_d4": {
+      "d2_to_d3": 0.9583749173046076,
+      "d3_to_d4": 0.913336157606183
+    }
+  },
+  "validation_centered_d4_energy_in_common_coordinates": 0.38524304254554986,
+  "arnoldi": {
+    "rank": 64,
+    "block_width": 16,
+    "blocks": 4,
+    "ambient_rank": 256,
+    "block_min_singular_over_input_frobenius": [
+      0.03471302754380879,
+      0.0664135255049518,
+      0.07364329300770003
+    ],
+    "orthogonality_frobenius": 4.07241296163777e-15,
+    "ritz_radius": 0.4342531967812193
+  },
+  "calibration": {
+    "tokens": 16384,
+    "validation_tokens": 2048,
+    "trace_source_run": "07adaebb-4b3a-421b-bd49-1dd0fb613487",
+    "published_commit": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+    "shared_operator_transitions_per_token": 2,
+    "transition_ridge_over_mean_gram_diagonal": 0.01,
+    "readout_transitions_per_token": 1,
+    "readout_ridge": 1218.732050421577,
+    "fit_seconds": 0.4690642759669572
+  },
+  "online_cost": {
+    "scope": "Predictor only. Producing the normalized pass-two and pass-three boundaries and applying the vocabulary head are outside this count.",
+    "multiply_accumulates_per_token": 262144,
+    "fp32_factor_bytes": 1056768,
+    "elementwise_values_per_token": 6144,
+    "extra_passes_or_jvps": 0
+  },
+  "work_targeted": "Replace all fourth-pass layers and their KV updates with a rank-64 correction; fourth-pass KV is unused in an all-three-pass decoder.",
+  "scope": "Trace quality screen using normalized pass boundaries. Generation, cache behavior and complete-decoder latency require separate measurements.",
+  "closest_controls": {
+    "residual_svd": "80a8db52-c013-4981-8b04-ecd02b6ace04",
+    "reduced_rank_regression": "6be1d718-f019-46ff-a2dd-e1f1e03a4214",
+    "delayed_state": "c50ebb1f-2a0f-4225-9d21-eb7e44ab9937",
+    "arnoldi_jvp": "method_loops.py at published_commit"
+  }
+}

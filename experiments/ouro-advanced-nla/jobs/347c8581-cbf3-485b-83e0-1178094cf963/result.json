@@ -1,0 +1,20 @@
+{
+  "validation": {
+    "rank": 128,
+    "threshold": "Full four-pass maximum, supplied as a best-case target. Exact arithmetic relaxation. Actual finite precision requires a conservative rounding allowance.",
+    "basis": "Top centered calibration hidden-state eigenvectors",
+    "median_radius": 53.208242807763185,
+    "median_best_score": 16.25,
+    "survivors_mean": 0.9998561640580494,
+    "median_remaining": 1.0,
+    "mean_fraction_rows_eliminated": 0.0001438359419504805,
+    "ideal_net_matrix_fraction_saved": -0.062356164058049515,
+    "positive_fraction": 0.00048828125,
+    "offline_ms": 132.59939622879028,
+    "goal": "Drop vocabulary rows on intermediate greedy steps only. Exact final logits would still need full readout. Router, gather, bias and guard costs ignored."
+  },
+  "metrics": {
+    "coverage": 0.0001438359419504805,
+    "net_fraction": -0.062356164058049515
+  }
+}

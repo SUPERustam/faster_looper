@@ -1,0 +1,43 @@
+{
+  "run": "ac1a6a4f-80d3-4e21-963d-d6e253be2e98",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration to validation",
+    "method": "oblique_moments",
+    "seed": 20261215,
+    "screen": "compressed",
+    "context": 8192,
+    "streams": 32,
+    "steps": 32
+  },
+  "key": "f097c8bc9819e332ea7b42c51045b98da388bed3ed5155234eaa4d8c700df452",
+  "commit": "612812ffe9bf5b5568f46fb82e40b56eeaa8c08ff1475a066891282df344c318",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Test rank allowed by traffic before forming moments and measure the remaining quadratic error.",
+  "saving": "Read a smaller bank of moments in place of historical KV.",
+  "hypothesis": "A two-sided SVD in the Q and K product metric may concentrate scores enough for moment storage.",
+  "control": [
+    "2c7e166f-d8f1-4219-b960-0d71256498c5",
+    "404dac3d-4caf-43e5-a60b-e427954e5096"
+  ],
+  "isolate": false,
+  "card": 2,
+  "module": "frontier",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "64f2ddee-48cf-4cff-9111-9c32ff1a37c2",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 11.443009614944458,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 4247.03515625
+}

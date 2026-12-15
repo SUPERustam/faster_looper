@@ -1,0 +1,43 @@
+{
+  "run": "ddcc4a35-665b-43a0-8c3b-2533f8914e7a",
+  "config": {
+    "model": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "dataset": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dtype": "bf16",
+    "backend": "sdpa",
+    "split": "calibration to validation",
+    "method": "partial_coordinates",
+    "seed": 20261215,
+    "rank": 64,
+    "calibration": 16384,
+    "validation": 2048
+  },
+  "key": "43c4688fe2204246584c12b8e20a3c7f488ad41d1274bb2d5940cf0a8260a3dd",
+  "commit": "da25ccb9c4f019deaa2bcce3303869b8bec1aeb65b8c3191d854ea14732def41",
+  "base": "f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942",
+  "status": "complete",
+  "test": "Inspect architectural dependencies and test even free exact coordinates with QR in a calibrated POD basis.",
+  "saving": "Most of the fourth pass only if selected coordinates can be produced cheaply.",
+  "hypothesis": "Stable interpolation from selected output coordinates could permit partial pass four.",
+  "control": [
+    "80a8db52-c013-4981-8b04-ecd02b6ace04",
+    "a24b528e-50e7-4038-b3ef-91c7a35a040f",
+    "07adaebb-4b3a-421b-bd49-1dd0fb613487"
+  ],
+  "isolate": false,
+  "card": 3,
+  "module": "coordinate",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.1",
+    "scipy": "1.15.3",
+    "triton": "3.6.0",
+    "numpy": "1.25.2"
+  },
+  "experiment_id": "1624ec86-9c11-4996-af4a-b606a66e4160",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "duration_s": 10.772291660308838,
+  "retry_of": null,
+  "reason": "",
+  "worker_peak_allocated_mib": 4208.3994140625
+}
