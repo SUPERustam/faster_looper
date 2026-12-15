@@ -83,11 +83,10 @@ class Wave:
             g,u=self.linear(self.norm(l.post_attention_layernorm,x),gu).chunk(2,-1)
             x=x+self.norm(l.post_attention_layernorm_2,self.linear(F.silu(g)*u,l.mlp.down_proj.weight))
         h=self.norm(m.model.norm,x)
-        logits=self.linear(h,m.lm_head.weight)
-        draft=logits.argmax(-1)
+        final_logits,draft=self.project(h)
         draft[0].add_(self.recover.long()).remainder_(49152);self.recover.zero_()
         dest=loc[3]+1
-        self.ids[self.r,dest]=draft[3];self.log[self.r,dest]=logits[3]
+        self.ids[self.r,dest]=draft[3];self.log[self.r,dest]=final_logits
         self.done.add_(good[3])
         forced=self.teach[self.r,loc+1]
         draft=torch.where(forced>=0,forced,draft)
@@ -102,6 +101,10 @@ class Wave:
         p[1:].copy_(torch.where(self.depth[:3]>=pick,p[:3],-1))
         p[0].copy_(torch.where((pick>=0)&(nxt<31),nxt,-1))
         return self.done.min()
+    def project(self,h):
+        logits=self.linear(h,self.m.lm_head.weight)
+        return logits[3],logits.argmax(-1)
+
     def capture(self):
         self.graph=torch.cuda.CUDAGraph()
         for _ in range(3):self.tick()
