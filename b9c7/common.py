@@ -10,7 +10,7 @@ work=[(1,512),(1,8192),(4,512)]
 clock=time.perf_counter
 sync=torch.cuda.synchronize
 def report(**kw):print('::orx:: '+json.dumps(kw),flush=True)
-def record(name,**kw):
+def record(name,/,**kw):
     with open(out/(name+'.jsonl'),'a') as f:f.write(json.dumps(kw)+'\n')
 def load():
     global tok

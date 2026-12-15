@@ -2,16 +2,9 @@ from dynamics import *
 @torch.inference_mode()
 def run():
     report(phase='calibrate')
-    m=load();t=data('train');v=data('validation')
-    ts=[53000+21031*j for j in range(4)]
-    vs=[3400+12347*j for j in range(12)]
-    def emit(d,starts,n):
-        return [(s,s+n-1,*np.searchsorted(d[1],[s,s+n-1],side='right').tolist()) for s in starts]
-    record('positions',training=emit(t,ts,8192),validation=emit(v,vs,1024))
-    t0=clock()
-    x=sample(m,t,8192,ts);y=sample(m,v,1024,vs)
-    torch.save(dict(train=x.cpu(),valid=y.cpu()),out/'states.pt')
-    sync();print('traces',clock()-t0)
+    m=load()
+    h=torch.load(base/'dynamics/states.pt',map_location='cuda',weights_only=True)
+    x=h['train'];y=h['valid']
     x=x.float();y=y.float()
     delta=x[1:]-x[:-1];dv=y[1:]-y[:-1]
     gp=grams(x[:3],delta);gd=grams(delta[:2],delta[1:])
