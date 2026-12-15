@@ -1,7 +1,7 @@
 from branch import *
 from branch import _rot
 @triton.jit
-def _append(QKV,POS,COS,SIN,Q,K,V,W:tl.constexpr):
+def _append(QKV,POS,COS,SIN,Q,K,V,SK,SV,W:tl.constexpr):
     bh=tl.program_id(0)
     d=tl.arange(0,128)
     flip=(d+64)%128
@@ -26,13 +26,20 @@ def _append(QKV,POS,COS,SIN,Q,K,V,W:tl.constexpr):
         val=tl.load(QKV+t+4096+d)
         tl.store(Q+(bh*W+a)*128+d,_rot(q,qr,c,s))
         dest=start+a*4096+j*128+d
-        tl.store(K+dest,_rot(k,kr,c,s))
+        rk=_rot(k,kr,c,s)
+        tl.store(K+dest,rk)
         tl.store(V+dest,val)
         if a>0:
+            # The ancestor can still revise this branch up to three
+            # ticks later. Keep its private value even when j-1 is
+            # published to all suffix readers at the next tick.
+            ix=((bh*(W-1)+a-1)*4+j%4)*128+d
+            tl.store(SK+ix,rk,mask=j<31)
+            tl.store(SV+ix,val,mask=j<31)
             tl.store(K+prev+a*4096,u,mask=(j>0)&(j<31))
             tl.store(V+prev+a*4096,v,mask=(j>0)&(j<31))
 @triton.jit
-def _promote(C,POS,LEVEL,WHICH,B:tl.constexpr,W:tl.constexpr):
+def _promote(C,BACKUP,POS,LEVEL,WHICH,B:tl.constexpr,W:tl.constexpr):
     p=tl.program_id(0)
     b=p%B
     i=(p//B)%4
@@ -42,9 +49,10 @@ def _promote(C,POS,LEVEL,WHICH,B:tl.constexpr,W:tl.constexpr):
         v=tl.arange(0,2048)
         row=(((p*16+v//128)*W)*32+j)*128+v%128
         old=tl.load(C+row)
-        other=tl.load(C+row+4096*a)
+        idx=(((p*16+v//128)*(W-1)+a-1)*4+j%4)*128+v%128
+        other=tl.load(BACKUP+idx)
         tl.store(C+row,other)
-        tl.store(C+row+4096*a,old)
+        tl.store(BACKUP+idx,old)
 class Crew(Branch):
     # All siblings start on the same tick. The primary produces the
     # next position. A later pass may request an already-active sibling.
@@ -55,6 +63,7 @@ class Crew(Branch):
         def alloc(*sz):return torch.zeros(*sz,device='cuda',dtype=m.dtype)
         self.kv=alloc(2,24,4,b,16,n,128)
         self.hist=alloc(2,24,4,b,16,w,32,128)
+        self.backup=alloc(2,24,4,b,16,w-1,4,128)
         self.proposals=torch.zeros((4,b,w),device='cuda',dtype=torch.long)
         self.h=alloc(3,b,w,2048)
         self.swaps=torch.zeros_like(self.done)
@@ -79,7 +88,7 @@ class Crew(Branch):
             qkv,gu=self.ws[j]
             u=self.linear(self.norm(l.input_layernorm,x),qkv)
             k,v=self.hist[:,j].unbind(0)
-            _append[(4*b*16,)](u,loc,self.cos,self.sin,q,k,v,w,num_warps=1)
+            _append[(4*b*16,)](u,loc,self.cos,self.sin,q,k,v,self.backup[0,j],self.backup[1,j],w,num_warps=1)
             y=self.part(q,self.kv[0,j],self.kv[1,j],k,v).transpose(2,3).reshape(4,b,w,2048)
             x=x+self.norm(l.input_layernorm_2,self.linear(y,l.self_attn.o_proj.weight))
             g,u=self.linear(self.norm(l.post_attention_layernorm,x),gu).chunk(2,-1)
@@ -105,7 +114,7 @@ class Crew(Branch):
         level=torch.where(promote,source,sel)
         self.swaps.add_(promote)
         self.first_swap.add_(promote&(j==1))
-        _promote[(2*24*4*b,)](self.hist,j,level,chosen,b,w,num_warps=4)
+        _promote[(2*24*4*b,)](self.hist,self.backup,j,level,chosen,b,w,num_warps=4)
         switch=promote&(self.depth[:3]==level)
         perm=torch.where(self.lanes==0,chosen[:,None],torch.where(self.lanes==chosen[:,None],0,self.lanes))
         perm=torch.where(switch[...,None],perm,self.lanes)
