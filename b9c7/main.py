@@ -6,8 +6,11 @@ def run():
     status('cold');m=load();d=data('validation')
     b,n=1,8192
     modes=['native','off','auto','control','local_pair_bound','joint80p4','duplicatejoint80p4','joint96p0','joint0p24','joint48p0']
-    for it,start in enumerate([40203,172945]):
-        x,labels=select(d,[start],n)
+    for it,start in enumerate([40203,172945,112603]):
+        if it==2:
+            b,n=4,512
+            modes=['native','off','control','joint48p4','duplicatejoint48p4','joint64p0','joint0p16','joint48p0']
+        x,labels=select(d,[start+3549*t for t in range(b)],n)
         ref=native(m,x,keep=True)
         t=teacher(m,x,labels)
         report(phase='screen'+str(it),step=0,of=len(modes))
@@ -25,6 +28,13 @@ def run():
             bad=int((ref[0]!=torch.tensor(ids)).sum())
             y=t if mode=='native' else assess(a,x,labels)
             sc=score(y,t,labels);mean=statistics.mean(r['ms'] for r in ts)
+            if isjoint and mode.startswith("duplicate"):
+                same=build_one(m,b,n,mode[9:])
+                main_ids,_,main_log=same(x)
+                a(x)
+                detail['grouped_diff']=int((a.log[:,:32].view(torch.int16)!=main_log.view(torch.int16)).sum())
+                detail['grouped_bad']=int((main_ids!=torch.tensor(ids)).sum())
+                del same,main_ids,main_log,_
             record('pilot',it=it,mode=mode,n=n,b=b,start=start,setup=setup,cold=cold,times=ts,mean_ms=mean,bad=bad,**sc,**detail)
             print(it,mode,round(mean,3),round(ts[0].get('pack_ms',0),2),bad,sum(sc['agree']),round(sc['kl'],6),detail,flush=True)
             del a,z,y

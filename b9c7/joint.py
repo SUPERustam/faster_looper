@@ -75,8 +75,8 @@ def _gather(X0,X1,X2,X3,Z,IX,L,C,N:tl.constexpr,W:tl.constexpr,R:tl.constexpr,EX
     else:
         r=tl.arange(0,R)
         val=tl.load(Z+(bh*N+pos[:,None])*W+r[None,:],mask=r[None,:]<W,other=0.)
-        addr=(((b*(N-EX)+t[:,None]-EX)*16+h)*W+r[None,:])
-        tl.store(L+addr,val,mask=r[None,:]<W)
+        out_addr=(((b*(N-EX)+t[:,None]-EX)*16+h)*W+r[None,:])
+        tl.store(L+out_addr,val,mask=r[None,:]<W)
 
 @triton.jit
 def _latentq(Q,UK,MEAN,Y,M,B:tl.constexpr,W:tl.constexpr,R:tl.constexpr,REP:tl.constexpr):
@@ -126,6 +126,7 @@ class Joint(Local):
         self.repeat=mode.startswith('duplicatejoint')
         self.wide=W=s+4*p;self.P=triton.next_power_of_2(W)
         self.used=priced(n,W)
+        self.split_code=splits(b,(n-self.used)//(2 if W<=64 else 1))
         Fast.__init__(self,m,b,n)
         fac=torch.load(base/'jointfit'/f'f{s}p{p}.pt',map_location='cuda',weights_only=True)
         self.encode,self.restore,self.bias,self.mu=(fac[k] for k in ['encode','restore','bias','mean'])
@@ -168,7 +169,7 @@ class Joint(Local):
         lo=torch.empty((*shape,16,W),device='cuda',dtype=q.dtype)
         bias=torch.empty((4*b*16,),device='cuda')
         _latentq[(b*64,)](q,self.restore[0,j],self.mu[0,j],lo,bias,b,W,P,self.repeat,num_warps=4)
-        z,m=flash_attn_with_kvcache(lo,self.c[0,j],self.c[1,j],cache_batch_idx=self.indices if self.repeat else None,softmax_scale=128**-.5,return_softmax_lse=True)
+        z,m=flash_attn_with_kvcache(lo,self.c[0,j],self.c[1,j],cache_batch_idx=self.indices if self.repeat else None,softmax_scale=128**-.5,num_splits=self.split_code,return_softmax_lse=True)
         o=torch.empty_like(y)
         _latentmerge[(b*64,)](y,l,z,m,bias,self.restore[1,j],self.mu[1,j],o,b,W,P,self.repeat,num_warps=4)
         return o.view(4,b,2048)
