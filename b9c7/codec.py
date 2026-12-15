@@ -2,7 +2,10 @@ from fast import *
 import triton
 import triton.language as tl
 @triton.jit
-def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr,OFF:tl.constexpr):
+def _score(
+    K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,QBAR,LOGITS,
+    N:tl.constexpr,B:tl.constexpr,OFF:tl.constexpr,GATED:tl.constexpr,
+):
     bh=tl.program_id(0)
     h=bh%16
     t=tl.program_id(1)*B+tl.arange(0,B)
@@ -17,6 +20,10 @@ def _score(K0,K1,K2,K3,V0,V1,V2,V3,W,Q,S,N:tl.constexpr,B:tl.constexpr,OFF:tl.co
         v+=tl.load(vs[i]+idx).to(tl.float32)*tl.load(W+64+h*4+i)
     k=k.to(tl.bfloat16).to(tl.float32)
     v=v.to(tl.bfloat16).to(tl.float32)
+    if GATED:
+        qbar=tl.load(QBAR+bh*128+d)
+        logit=tl.sum(k*qbar[None,:],1)*0.08838834764831845
+        tl.store(LOGITS+bh*N+t,logit)
     score=tl.full((B,),0.,tl.float32)
     for i in tl.static_range(OFF,4):
         dk=tl.load(ks[i]+idx).to(tl.float32)-k*tl.load(W+h*4+i)
@@ -80,10 +87,17 @@ class Panel(Fast):
     def pack(self,cache):
         n=self.n;b=self.b;R=self.used
         score=torch.empty((b,16,n),device='cuda',dtype=torch.float32)
+        query=getattr(self,'common_query',None)
+        gated=query is not None
+        logits=torch.empty_like(score) if gated else score
         for j in range(24):
             k=cache.key_cache[j::24];v=cache.value_cache[j::24]
             assert all(x.stride(1)==128 and x.stride(2)==2048 for x in k+v)
-            _score[(b*16,n//8)](*k,*v,self.w[j],self.q2[j],score,n,8,int(self.late))
+            qbar=query[j] if gated else score
+            _score[(b*16,n//8)](*k,*v,self.w[j],self.q2[j],score,qbar,logits,n,8,int(self.late),gated)
+            if gated:
+                centered=logits-logits[...,8:-56].mean(dim=-1,keepdim=True)
+                score.mul_((2*centered).clamp(-math.log(2),math.log(2)).exp())
             ix=torch.argsort(score,dim=-1,descending=True)
             for i,arr in enumerate([k,v]):
                 if self.late:self.first[i,j,:,:n].copy_(arr[0].transpose(1,2))
