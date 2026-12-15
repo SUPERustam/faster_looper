@@ -1,0 +1,5 @@
+version,requests,ids,changed,logit_words,kv_words,rejected,fallback_errors,zero_margin,guard_cases,run
+Fused,105,6720,0,0,0,42,0,42.0,160.0,8c9ee6ee-5da0-4006-be09-dc2b337ea7e2
+Hybrid,105,6720,0,0,0,42,0,42.0,160.0,5fb240c7-80c9-4f0b-b645-1834b32f5b71
+Combined and serial,168,10752,0,0,0,84,0,,,d77bef00-f5be-4c6b-950f-7f91b25f261d
+Earlier pair controls,168,10752,0,0,0,84,0,,,2ed58233-c79d-4ded-baa8-50fbfae0179c

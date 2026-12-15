@@ -1,6 +1,25 @@
 # Ouro anchored low-rank projection pilot
 
-## Ouro-1.4B decoding results
+## Ranked four-pass results on H100
+
+**Fused Hybrid** saved **37.65% per warm decode step** and **35.60% per warm request** against the reusable Ouro-1.4B decoder. It shares weight multiplications across token positions and emits only fourth-pass predictions. On the tested panels, logits, live KV cache entries and generated IDs matched native four-pass Ouro.
+
+The table ranks the six fully evaluated versions by mean decode time saved. The three workload columns show paired decode savings. Each workload has equal weight. Full requests include prefill and 32 generated steps.
+
+| Rank | Decoder | 1×512 | 1×8192 | 4×512 | Mean decode | Mean request |
+|---:|:---|---:|---:|---:|---:|---:|
+| 1 | Fused | 50.62% | 33.82% | 28.52% | **37.65%** | **35.60%** |
+| 2 | Hybrid | 50.07% | 33.31% | 28.66% | 37.35% | 35.20% |
+| 3 | Pooled | 37.67% | 25.81% | 26.87% | 30.12% | 29.69% |
+| 4 | Combined | 37.48% | 25.53% | 27.10% | 30.03% | 29.78% |
+| 5 | Adaptive | 36.75% | 20.09% | 24.50% | 27.11% | 20.73% |
+| 6 | Fixed | 36.95% | 19.44% | 20.78% | 25.73% | 19.56% |
+
+Fused and Hybrid use the same implementation at batch four. The [ranked report](experiments/ouro-depth/README.md) includes native and reusable times, uncertainty, quality, fallback, setup and memory. The [methods report](experiments/ouro-depth/METHODS.md) separates the incremental gains from the two-position baseline and the Richardson and Chebyshev results.
+
+[Ranked CSV](experiments/ouro-depth/ranking.csv) · [40 ranked screens and exclusions](experiments/ouro-depth/SCREENS.md) · [All 121 follow-up runs](experiments/ouro-depth/tables/run-index.csv) · [Offline verification](experiments/ouro-depth/verify.py) · [Earlier advanced NLA report](experiments/ouro-advanced-nla/README.md)
+
+## Earlier reusable decoder results
 
 The [ten leading four-pass implementations](experiments/ouro-nla/README.md) preserved native scores on their matched WikiText-2 panels. The reusable decoder also reproduced all 32 original pilot articles. It reduced warm decode latency by **77.57–84.91%** against native four-pass Ouro across three workloads on two H100s. Including prompt processing and 32 generated steps, the reduction was **65.78–82.87%**. The report separates these measurements from first-use costs.
 

@@ -1,0 +1,122 @@
+rank,screen_rank,category,method,title,result,status,run,source
+1,,Matched timing,Fused,Fused controls on 1 by 512 earlier prompts,1×512 saved 50.619% decode and 52.310% per request vs reusable.,done,764e06e8-3d45-4549-91fc-54787c444b69,0b11ab6
+1,,Matched timing,Fused,Fused controls on 1 by 8192 earlier prompts,1×8192 saved 33.816% decode and 25.393% per request vs reusable.,done,cf497f48-c3b5-4d29-855e-bc638dac2f4f,53d644c
+1,,Matched timing,Fused,Unchanged batch four as matched timing control,4×512 saved 28.516% decode and 29.103% per request vs reusable.,done,c191a29b-a0de-4bbc-99de-8bb539ad0c37,b33de1f
+1,,Quality,Fused,Fused depth routing verified token and cache audit,"3072 teacher positions and 768 greedy tokens. No score, cache or ID drift.",done,f9b33d38-5ef2-466b-8bf8-3483b04ef191,01f233c
+2,,Matched timing,Hybrid,Hybrid matched 1 by 512 with depth verification,1×512 saved 50.065% decode and 50.898% per request vs reusable.,done,3e426369-ea3d-48d6-b8fd-d9bdc090eefd,33b84e5
+2,,Matched timing,Hybrid,Hybrid matched 1 by 8192 with depth verification,1×8192 saved 33.314% decode and 25.520% per request vs reusable.,done,c71f6613-c223-4c8c-b31c-1375cd7397b3,08454d7
+2,,Matched timing,Hybrid,Hybrid matched 4 by 512 with selective row restore,4×512 saved 28.660% decode and 29.182% per request vs reusable.,done,2c6f6b3d-3826-4cbb-b318-b0b8e35bb728,1b1b7f4
+2,,Quality,Hybrid,Hybrid logits KV and free-running verification,"3072 teacher positions and 768 greedy tokens. No score, cache or ID drift.",done,238d2217-56d8-4f00-9f8c-7d26b711a6f6,c565cb9
+3,,Matched timing,Pooled,Shared stream replication on a second card at 1 by 512,1×512 saved 37.666% decode and 39.925% per request vs reusable.,done,06906111-90b3-479e-885a-c56182090f6d,90442a4
+3,,Matched timing,Pooled,Shared stream replication on a second card at 1 by 8192,1×8192 saved 25.814% decode and 21.172% per request vs reusable.,done,01561841-b060-4208-bebc-b2bf9cd816c3,56d2563
+3,,Matched timing,Pooled,Shared stream replication on a second card at 4 by 512,4×512 saved 26.872% decode and 27.972% per request vs reusable.,done,d67eb248-a85b-49e9-bb63-da35f59b607e,ebfe449
+3,,Quality,Pooled,Full scoring audit of the shared-stream decoder,"3072 teacher positions and 768 greedy tokens. No score, cache or ID drift.",done,3f0be21a-b32a-4a81-ac7d-012af6eb094f,70f966a
+4,,Matched timing,Combined,Matched serial versus combined 1 by 512,1×512 saved 37.477% decode and 40.386% per request vs reusable.,done,995e9b16-4972-490c-991e-fa78476598cc,f17d169
+4,,Matched timing,Combined,Matched serial versus combined 4 by 512,4×512 saved 27.096% decode and 27.827% per request vs reusable.,done,2a42b628-620d-4897-8d37-0274d2b5e49d,eddfd72
+4,,Matched timing,Combined,Matched serial versus combined on the original 8192 prompts,1×8192 saved 25.528% decode and 21.138% per request vs reusable.,done,17124f01-cb1b-40ad-89d2-bb2bed204e3b,b67dd6b
+4,,Quality,Combined,Matched serial versus combined new test scores and branch integrity,"3072 teacher positions and 768 greedy tokens. No score, cache or ID drift.",done,fcd12c7e-229c-4627-972e-315fc969f97a,82032f2
+5,,Matched timing,Adaptive,Adaptive vs fixed pairs four short,4×512 saved 24.504% decode and 20.444% per request vs reusable.,done,f8fc06aa-283c-4ced-be27-9f343df36852,36f75b2
+5,,Matched timing,Adaptive,Adaptive vs fixed pairs single long,1×8192 saved 20.086% decode and 10.257% per request vs reusable.,done,e0438808-4f93-41b2-b9d1-7b019a5803c8,806548b
+5,,Matched timing,Adaptive,Adaptive vs fixed pairs single short,1×512 saved 36.750% decode and 31.480% per request vs reusable.,done,7209169b-0d28-4330-8ed8-b9e361ccefe1,9490ee5
+5,,Quality,Adaptive,Test article audit of adaptive depth matching,"3072 teacher positions and 768 greedy tokens. No score, cache or ID drift.",done,34dc116f-eb14-40b9-bd22-80cc41a339ff,5dd9d50
+6,,Matched timing,Fixed,Packed pairs confirmation four short,4×512 saved 20.782% decode and 17.085% per request vs reusable.,done,8a90c963-1146-4acf-914c-562b30546599,622ec15
+6,,Matched timing,Fixed,Packed pairs confirmation single long,1×8192 saved 19.444% decode and 9.981% per request vs reusable.,done,15e46acb-46a1-4e5a-a4de-47b049b6ebcf,aca5207
+6,,Matched timing,Fixed,Packed pairs confirmation single short,1×512 saved 36.953% decode and 31.617% per request vs reusable.,done,5c1bcabb-0ee2-4b94-a1a8-f2a138c8f2fb,8c5d935
+6,,Quality,Fixed,Test article audit of paired loop execution,"3072 teacher positions and 768 greedy tokens. No score, cache or ID drift.",done,213e54c9-f7df-4f5b-8606-7db9eaeea0ff,4127158
+,,Single workload,Chebyshev,Fourth-pass Chebyshev on original matched panel 1 by 8192,1×8192 saved 25.026% decode and 20.902% per request vs reusable. Increment vs pooled -0.053%.,done,dfe0074d-7889-475e-a9f8-e33d77a703e8,dd596c2
+,,Single workload,Combined fresh,Matched serial versus combined 1 by 8192,1×8192 saved 24.523% decode and 20.606% per request vs reusable.,done,540bb41d-32bd-45fd-88df-035ccef7b4c7,1e0e528
+,,Single workload,Richardson,Richardson relaxation on original matched panel 1 by 8192,1×8192 saved 25.256% decode and 20.934% per request vs reusable. Increment vs pooled -0.104%.,done,67dffb5c-9eaa-4459-b809-2e1010338d69,c094b2b
+,1,Exploratory screen,Hybrid with fused routing,Fuse single-request frontier route and feedback,Mean 35.200% decode and 34.160% request savings.,done,4e485483-cea8-44d7-8c11-07118459e4e4,d990f10
+,2,Exploratory screen,Hybrid with selective row restore,Hybrid solver with verified restoration at batch four,Mean 34.974% decode and 34.212% request savings.,done,b9930899-23c0-4451-9ab0-38e4af4e675c,1a549d9
+,3,Exploratory screen,"Four positions, attention in pairs",Four live positions with two-row attention views,Mean 33.717% decode and 32.768% request savings.,done,c33a5546-63e7-411c-af7d-5ea8eac488b6,893902e
+,4,Exploratory screen,"Four positions, separate attention",Separate logical attention for all four positions,Mean 33.201% decode and 32.941% request savings.,done,1eade11f-5904-4ce7-a4f2-d883ddefe8d4,c84719e
+,5,Exploratory screen,"Three positions, attention in pairs",Three live positions with two-row attention views,Mean 32.954% decode and 32.249% request savings.,done,a85c04b4-6fc9-4e16-945f-9d14bc60f05b,eecdd9a
+,6,Exploratory screen,Joint decode with original prefill,Joint decode with unchanged prefix,Mean 29.497% decode and 22.328% request savings.,done,42f8f3fb-7eda-4a0d-9c2b-336a1d1ec4b7,7a8aa58
+,7,Exploratory screen,Restore selected rows with shared streams,Restore selected rows with shared capture streams,Mean 29.488% decode and 29.498% request savings.,done,97ef2c5f-f08e-48fa-a224-7cf64a1b7f12,b3f0a43
+,8,Exploratory screen,Fuse the numerical guard,Fuse pooled adaptive guard reduction,Mean 29.453% decode and 29.515% request savings.,done,b8db305f-ec4e-4c1e-8a70-d9411211973a,642ca0e
+,9,Exploratory screen,Ordered residual reductions in prefill,Combined solver with ordered prefix residuals,Mean 29.447% decode and 29.137% request savings.,done,4f6e3115-1471-4163-ac74-e1f6b5d8030d,f11975b
+,10,Exploratory screen,Attention on emitted prefix banks,Attention directly on emitted prefix banks,Mean 29.312% decode and 29.133% request savings.,done,65f7eff5-dac0-4399-a504-10069babfbbf,42443e0
+,11,Exploratory screen,Joint readout and causal prefix,Full combination with shared readout and causal prefix,Mean 29.270% decode and 29.292% request savings.,done,4ed2c414-8b4b-4496-b316-e8b2d30349a2,fa471a7
+,12,Exploratory screen,One Richardson step on Gram history,One Richardson step on cached Gram columns,Mean 29.262% decode and 29.431% request savings.,done,4545be83-ea9c-40d8-9871-2f4cad1b4a8c,0eaccd0
+,13,Exploratory screen,Pack only prefix QKV projections,Pack only prefix QKV projections,Mean 29.048% decode and 29.322% request savings.,done,522a0a91-0f40-402e-b2b6-6bc282e262b7,7f2df7d
+,14,Exploratory screen,Richardson draft,Richardson relaxation on three live workload screens,Mean 28.933% decode and 29.139% request savings.,done,55da2a92-6cf1-450e-998d-ebf48c733760,10707bb
+,15,Exploratory screen,Finite-target Chebyshev draft,Fourth-pass Chebyshev on three live workload screens,Mean 28.917% decode and 29.233% request savings.,done,203594c5-9979-43b0-8046-ce64218eb135,d0cc0fa
+,16,Exploratory screen,Four Richardson steps on Gram history,Four Richardson steps on cached Gram columns,Mean 28.830% decode and 28.761% request savings.,done,6c86abc2-390a-4e3b-9627-b0595929c888,635c8b6
+,17,Exploratory screen,Equilibrium Chebyshev draft,Equilibrium Chebyshev on three live workload screens,Mean 28.826% decode and 29.070% request savings.,done,02da0e92-e015-4285-b6ab-f8db66e6323e,87d308e
+,18,Exploratory screen,Fourth-degree Chebyshev on Gram history,Chebyshev degree four on cached Gram columns,Mean 28.293% decode and 28.394% request savings.,done,612c5942-7fa1-40cf-b16f-4cd232642d11,bf1cc33
+,19,Exploratory screen,Revised pair with shared readout,Adaptive batched readouts on the accepting path,Mean 26.858% decode and 20.569% request savings.,done,3929550b-c018-47fe-b96b-4996db1466a5,6edef75
+,20,Exploratory screen,Block maxima in the third-pass revision,Block maxima for the pass three revision,Mean 26.743% decode and 20.603% request savings.,done,b3945d29-af37-4090-b906-7a0ca109b83f,9408da9
+,21,Exploratory screen,Restore rows from two guesses,Restore exact shallow rows on adaptive rejection,Mean 26.685% decode and 20.753% request savings.,done,4d68418e-4a0b-49d8-88c8-841a710d3f11,19ee024
+,22,Exploratory screen,Capture existing prefill,Capture the existing prefix writer without arithmetic changes,Mean 26.423% decode and 23.078% request savings.,done,330e0c33-d795-4f69-b1a6-c26685d847e7,18488db
+,23,Exploratory screen,Causal prefill with fused RoPE and cache writes,Causal prefix boundary with fused RoPE and KV scatter,Mean 26.222% decode and 27.175% request savings.,done,103ce584-3fef-47f9-b22f-41a3797bcf33,156b7d1
+,24,Exploratory screen,"Consecutive pass layout 3, 1, 4, 2",Contiguous depth pivots without copying the KV prefix,Mean 26.105% decode and 20.230% request savings.,done,9ff1f77f-cb22-423e-bbc5-a423f784905d,2b38109
+,25,Exploratory screen,Conditional replay,Conditional replay for adaptive Ouro,Mean 26.001% decode and 20.053% request savings.,done,5a40f92a-59fc-41f4-a28c-b5ffed448027,17556ba
+,26,Exploratory screen,Packed prefix with direct KV writes,Panel grouped causal prefix with truncated final block,Mean 25.936% decode and 26.395% request savings.,done,caee1dca-eb25-4a93-99b5-5b3cb1b57291,62f361e
+,27,Exploratory screen,Third-pass Gram correction,Third pass Gram correction for late revisions alone,Mean 25.782% decode and 19.935% request savings.,done,0b4b4277-2169-4e7b-b426-46a0f133268d,d092253
+,28,Exploratory screen,Second-pass extrapolation,Cheap extrapolation at the second recurrent state,Mean 25.616% decode and 19.898% request savings.,done,d09e366a-f885-4476-b1ab-25dcd039506e,b92e4d9
+,29,Exploratory screen,Secant margin on competing tokens,Secant margin on competing tokens,Mean 25.576% decode and 19.774% request savings.,done,3a7b5986-e426-4512-a764-4653a341d75a,adb578e
+,30,Exploratory screen,Gram corrections at both depths,Eight-state Gram correction for both provisional readouts,Mean 25.115% decode and 19.630% request savings.,done,6c25c714-42cd-40a9-bd68-4ce0afe1e48a,0774b2b
+,31,Exploratory screen,Fixed pair with shared readout,Fixed paired head sweep with recovery invalidation,Mean 24.644% decode and 19.109% request savings.,done,addcfada-6786-4adb-96ac-16dda8d7e89f,8bd6f41
+,32,Exploratory screen,Fixed pair with Gram correction,Causal rank-eight correction for fixed paired execution,Mean 24.048% decode and 18.780% request savings.,done,1fc88140-ab7c-4d37-975e-9ede93a56991,ac00889
+,33,Exploratory screen,Speculative alternatives with copied cache border,Speculative alternatives with a replicated KV border,Mean 22.455% decode and 17.944% request savings.,done,a490f87b-4e42-41ec-ae5a-6fae9e5a59a3,ff93d59
+,34,Exploratory screen,Staggered pass pairs with separate attention,Two linked pass pairs with shallow recovery,Mean 21.919% decode and 16.851% request savings.,done,4136dc50-f517-42f1-bf8f-2aa79ed45a36,ba71256
+,35,Exploratory screen,Passes one and four with separate attention,Separate attention in paired passes,Mean 15.238% decode and 11.761% request savings.,done,adc666b6-d0fb-4888-b992-c277a33ca7e4,3e21b8d
+,36,Exploratory screen,Attention tile geometry controls,Six-way fixed horizon attribution,Mean 2.413% decode and 1.910% request savings.,done,231bc905-4b6d-430b-a95a-bc38e4758f96,64b2a2c
+,37,Exploratory screen,Smaller attention slab,Right sized attention slab,Mean 2.279% decode and 1.866% request savings.,done,ffe6cd0b-cd00-41d5-9f80-ef363da175a7,b8af994
+,38,Exploratory screen,BF16 activation displacement table,BF16 activation displacement table,Mean 1.137% decode and 0.898% request savings.,done,642f3231-2e1f-44d4-86e2-692f900c8a98,9f033dc
+,39,Exploratory screen,Rotary diagonal table,Shared rotary diagonal table,Mean 1.066% decode and 0.826% request savings.,done,631c9af3-68fe-4e2c-8d3b-e01cbd37b0fb,9eefe4c
+,40,Exploratory screen,Signed support by phase pair,Phase pair signed support barrier,Mean 0.879% decode and 0.660% request savings.,done,75cf4613-2915-449c-8055-434b8f3182e7,0098144
+,,Earlier timing,Projected,Balanced warm 4x512 disjoint batches,0.994% request savings vs reusable. Earlier panel with a different schedule.,done,88807782-3761-4ef8-ad6c-055756d3d10a,4fb5c1c
+,,Earlier timing,Projected,Warm 1x512 all-order schedule,1.573% request savings vs reusable. Earlier panel with a different schedule.,done,5c18f11a-2de8-4c10-9650-bc755fd1c7fc,ff38de2
+,,Setup and memory,Adaptive,Separate process footprint of adaptive four pass,Nine builds. Peak allocated 9717.32 MiB. No paired speed estimate.,done,dfc00167-8042-499e-b198-3dba60c58604,a676658
+,,Setup and memory,Combined,Standalone memory and rebuild cost for combined pairing,Nine builds. Peak allocated 10183.43 MiB. No paired speed estimate.,done,3f853ae6-406a-4e81-ab04-64372573389a,528e6ec
+,,Setup and memory,Fixed,Separate process footprint of fixed four pass,Nine builds. Peak allocated 9717.21 MiB. No paired speed estimate.,done,847f2cfc-ad84-4855-9e7f-80bfd9eaf287,79e02f9
+,,Setup and memory,Fused,Fused schedule memory and setup in isolation,Nine builds. Peak allocated 9640.94 MiB. No paired speed estimate.,done,34b669be-39db-4be8-86fa-222f1db37fbf,9198d77
+,,Setup and memory,Hybrid,Standalone allocator audit of depth-adaptive decoder,Nine builds. Peak allocated 9640.94 MiB. No paired speed estimate.,done,0c331c15-c538-414b-9bcc-6fcc1b3b4e83,cd9c4ff
+,,Setup and memory,Native,Separate process footprint of native four pass,Nine builds. Peak allocated 9404.87 MiB. No paired speed estimate.,done,2dcc4bc2-2fb2-40f9-a187-e2a9a0818a61,100c0be
+,,Setup and memory,Pooled,One capture stream per model across repeated builds,Nine builds. Peak allocated 9639.43 MiB. No paired speed estimate.,done,40f16538-ac8b-4046-8700-2b41ca32f77f,3f7fb7f
+,,Setup and memory,Reusable,Separate process footprint of reusable four pass,Nine builds. Peak allocated 9789.10 MiB. No paired speed estimate.,done,60ef1add-5997-4f86-b02e-eeba77190a02,5635505
+,,Setup and memory,Serial,Standalone memory and rebuild cost for matched serial,Nine builds. Peak allocated 10183.15 MiB. No paired speed estimate.,done,06c89371-2cdb-4bbc-96e0-6022e8bdecbc,7f1cd3b
+,,Stress,Combined and serial,Adversarial cache and guard tests of the combined decoder,168 requests and 84 deliberate restarts. No ID or KV changes.,done,d77bef00-f5be-4c6b-950f-7f91b25f261d,93291ed
+,,Stress,Earlier pair controls,Late rejection alternating repairs and stale-row stress,168 requests and 84 deliberate restarts. No ID or KV changes.,done,2ed58233-c79d-4ded-baa8-50fbfae0179c,448ed14
+,,Stress,Fused,Late rejection and poisoning at fused feedback,105 requests and 42 deliberate restarts. No ID or KV changes.,done,8c9ee6ee-5da0-4006-be09-dc2b337ea7e2,3478f4f
+,,Stress,Hybrid,Hybrid cache poisoning and real late guard faults,105 requests and 42 deliberate restarts. No ID or KV changes.,done,5fb240c7-80c9-4f0b-b645-1834b32f5b71,fc68e55
+,,Count model,affine,Affine multisecant depth prediction,"Extra sweeps saved for front, front, restore in workload order +5, +2, -1.",done,bceb3fd4-51f4-4004-888b-9c2a2a3f6b1d,6a8b455
+,,Count model,deflate,Spectral deflation of the output weight matrix,"Extra sweeps saved for front, front, restore in workload order -4, +7, -7.",done,880c78e2-7639-4b5d-a161-a2ce747be544,44f0d6a
+,,Count model,equilibrium,Chebyshev iteration to the equilibrium,"Extra sweeps saved for paired in workload order -4, -3, +0.",done,441b4ee4-e636-4e57-a9c9-5a679cc372f4,13caadf
+,,Count model,finite,Finite pass Chebyshev predictor,"Extra sweeps saved for paired in workload order -2, +3, -1.",done,077f7d18-f96a-4e2c-8588-e73ae48c7ca0,fde9053
+,,Count model,gram,Richardson and Chebyshev on causal ridge corrections,"Extra sweeps saved for paired in workload order +1, +12, -9.",done,ae4154a3-4059-497e-8151-51b62fb00fbd,a1d644f
+,,Count model,richardson,Richardson relaxation and depth extrapolation,"Extra sweeps saved for paired in workload order -3, +8, +0.",done,d20f2a67-4155-4bbc-b3bf-96f37d1d789a,7d89fb7
+,,Count model,secant,Recycled difference map and vector Aitken,"Extra sweeps saved for front, front, restore in workload order -6, -2, +0.",done,5e3d77dd-a841-4c19-98af-4c827840e84e,a72f003
+,,Count model,triangle,Causal triangular depth increments,"Extra sweeps saved for front, front, restore in workload order -4, -4, +4.",done,5dd4533f-15fa-4b0f-9ab1-bd94bd3ae8cf,f1a9404
+,,Diagnostic,,Causal depth snapshot bank on the original trajectories,"11,904 original intermediate and final IDs matched offline replay.",done,d0c68bbb-9a6a-4a3b-9105-74664a15b76c,924505e
+,,Diagnostic,,Exact B4 to B8 linear compatibility,11 component cases were both bitwise equal and faster.,done,2d4caded-3d4f-4b56-a891-56ce3fb10e23,d7c50eb
+,,Diagnostic,,Exact first-layer QKV token lookup,First-layer token lookup cost 576 MiB and gave no single-row speedup.,done,8c8a7c1a-ff11-4938-a79c-07858150a03f,d38edbc
+,,Diagnostic,,Fuse exact greedy replay state updates,Fused greedy updates ranged from −0.22% to +0.02% savings.,done,87a4bbd1-3eba-438a-8727-bef2c88428ae,926b0ed
+,,Diagnostic,,Fuse ordered RMS at pass boundaries,Boundary normalization ranged from −0.19% to +0.06% savings.,done,c1b2f126-5281-4c95-847b-cdf1eeb3b7aa,2cec6c7
+,,Diagnostic,,Live exact two-token verifier with suffix drafts,Live suffix proposals lost 10.45% and 16.11% at batch one. Acceptance was below 24%.,done,f57655e4-45f2-4905-b638-383321e048ba,a0e32ca
+,,Diagnostic,,Lossless KV exponent windows in a fused dot product,"The corrected lossless KV probe checked 35,651,584 words. Component only.",done,78ac091d-9439-4cbb-b612-f5fd9ddb09f7,d794002
+,,Diagnostic,,Online loop extrapolants and finite-memory secant maps,Finite-history predictions were screened by correction count only.,done,b8023541-9ea2-4e5e-b40b-3aceeed56c3d,ab44dbd
+,,Diagnostic,,Persist one down projection in L2,Pinning one down projection in L2 increased request latency by 1.60%.,done,8fa60284-8f49-4119-890d-d208d9535a9e,d4e4b1a
+,,Diagnostic,,Preserve attention reduction across simultaneous rows,Attention dispatch depended on batch and context. Retain the logical reduction shape.,done,72db1bed-d55e-481e-8ff2-276663302db7,fc571e8
+,,Diagnostic,,Residual recycling acceptance gate,The diagnostic measured 61.33% joint acceptance. No end-to-end timing.,done,3bb3204c-7e59-4049-897b-6b85a9a810ec,933d4b3
+,,Diagnostic,,Split-K online softmax attention,"Split-K changed logits, live KV and generated tokens. Excluded.",done,dbaeabbc-7281-46ef-aa25-d1a44a1d598c,de82f32
+,,Diagnostic,,Three and four depth batch equivariance,All 57 checks passed for both three and four simultaneous depth rows.,done,224ace9c-6dee-47d9-a727-57a72d746621,922e8cc
+,,Diagnostic,,Two RHS with identical reduction fingerprints,Best component kernels for two right-hand sides gave a 1.82× ratio across four families.,done,fa2aa11d-9820-4da5-81be-9b165b41c612,77a44de
+,,Diagnostic,,Two-token shared-weight causal verifier,Providing correct future tokens saved 25.02% and 10.26% of batch-one request time.,done,339786ee-82c0-47a3-8608-d14010adef1a,3fb87ce
+,,Unranked screen,Cache-bank adjacency control,Physical bank adjacency at matched arithmetic,No reusable reference,done,85d89b3d-b776-4026-a167-cfa2550e93a4,b25f064
+,,Unranked screen,Delay the first correction,Defer the earliest contradiction to the third pass,1×512 parity failure,done,e05369a1-2433-444f-9d79-0b7f26fe1b40,0e41376
+,,Unranked screen,Interleaved passes one and four,Staggered pass pairing with exact rollback,"1×8192 parity failure, 4×512 parity failure",done,d8d1b05f-e1de-4e51-9458-8c2a0974327f,3ada2a3
+,,Unranked screen,Packed pairing at batch four,Pack both linear panels at batch four,"1×512 absent, 1×8192 absent",done,2d38ec27-d3ec-4a2c-ade4-b5a19057ff44,8de1d80
+,,Unranked screen,Parallel attention at original shapes,Overlap independent attention rows at original shapes,1×512 absent,done,215fb6e4-a91f-41a0-8c90-a5c4c972b2d2,a0dc0bf
+,,Unranked screen,Unrestricted joint attention,Four-position correction with trace-selected KV placement,1×512 parity failure,done,05cf13c5-69ec-43f7-85f8-c24e080a5637,c83b328
+,,Incomplete,,Balanced warm 4x512 disjoint batches,Missing job reservation before setup.,failed,6c54bed6-ae9e-43ea-a62c-5cb94ea803a7,4fb5c1c
+,,Incomplete,,Fuse exact greedy replay state updates,Forced fallback assertion failed. Repaired run counted independently.,failed,7940d879-d77a-40fd-bbc9-9cc1a2eadfeb,69ba1ce
+,,Incomplete,,Lossless KV exponent windows in a fused dot product,Compressed dot product failed bitwise equality. Corrected probe recorded separately.,failed,16431be0-5da9-4c4d-8d14-ab48dd51d70a,5356a39
+,,Incomplete,,Matched serial versus combined 1 by 512,Only 19 fresh groups available. Replaced with the original prompt panel.,failed,41024580-15a8-4a4b-a967-d121e10cf951,4a5ce9a
+,,Incomplete,,Matched serial versus combined 4 by 512,Only 11 fresh groups available. Replaced with the original prompt panel.,failed,9658135d-0aa9-430b-81b4-825e5080ff68,01cb2ec
+,,Incomplete,,Residual recycling acceptance gate,Source checksum preflight failed before model evaluation.,failed,b7c0f3f9-c90c-4f81-bf8d-1f0d7ba34af8,2b2053a
+,,Incomplete,,Split-K online softmax attention,Missing worker PID in the measurement environment. Rerun recorded separately.,failed,b6291e59-28ac-406b-b057-b9a716f46894,ee1102a
+,,Incomplete,,Two-token shared-weight causal verifier,Device assertion during the two-token verification check.,failed,4f04dd01-194b-4c0c-922a-c495bea7665d,a06874e
+,,Incomplete,,Warm 1x512 all-order schedule,Missing job reservation before setup.,failed,3b67588f-b9a2-462f-a40b-70397108d35c,ff38de2
+,,Incomplete,,Warm balanced 1x8192,Only 11 disjoint long prompts met the token requirement.,failed,673c9d4d-8a67-450f-9c04-432ac48b16c6,57d727e

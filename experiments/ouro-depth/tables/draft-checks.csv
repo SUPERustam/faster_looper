@@ -1,0 +1,37 @@
+schedule,shape,family,raw_sweeps,selected_sweeps,sweeps_saved,check_groups,rule,run
+front,1×512,affine,289,284,5,16,center0_16_1.0_0.25 | center1_16_1.0_0.25 | center0_8_1.0_0.5,bceb3fd4-51f4-4004-888b-9c2a2a3f6b1d
+front,1×512,gram,289,286,3,16,two_ridge | three_d4,ae4154a3-4059-497e-8151-51b62fb00fbd
+front,1×512,deflate,289,293,-4,16,diag_-0.125 | diag_-0.125 | raw,880c78e2-7639-4b5d-a161-a2ce747be544
+front,1×512,triangle,289,293,-4,16,solve_4_0.5 | solve_8_0.5 | mean_4_1.0,5dd4533f-15fa-4b0f-9ab1-bd94bd3ae8cf
+front,1×512,finite,289,295,-6,16,two_m0.125r0.125 | three_raw,077f7d18-f96a-4e2c-8588-e73ae48c7ca0
+front,1×512,richardson,289,295,-6,16,two_omega1.1875 | three_omega0.96875,d20f2a67-4155-4bbc-b3bf-96f37d1d789a
+front,1×512,secant,289,295,-6,16,difference_4_0.1_0.25 | enriched_8_0.1_0.125 | enriched_8_0.1_0.5,5e3d77dd-a841-4c19-98af-4c827840e84e
+front,1×512,equilibrium,289,297,-8,16,two_m0.125r0.125 | three_m-0.125r0.5,441b4ee4-e636-4e57-a9c9-5a679cc372f4
+front,1×8192,gram,372,359,13,16,two_d4 | three_c4,ae4154a3-4059-497e-8151-51b62fb00fbd
+front,1×8192,richardson,372,363,9,16,two_omega0.96875 | three_omega0.96875,d20f2a67-4155-4bbc-b3bf-96f37d1d789a
+front,1×8192,deflate,372,365,7,16,diag_-0.5 | raw | raw,880c78e2-7639-4b5d-a161-a2ce747be544
+front,1×8192,affine,372,370,2,16,center0_16_0.05_0.25 | center0_16_0.05_0.25 | center0_2_0.05_0.25,bceb3fd4-51f4-4004-888b-9c2a2a3f6b1d
+front,1×8192,equilibrium,372,374,-2,16,two_m-0.0625r0.125 | three_m0.03125r0.125,441b4ee4-e636-4e57-a9c9-5a679cc372f4
+front,1×8192,finite,372,374,-2,16,two_m-0.0625r0.125 | three_m0.0r0.25,077f7d18-f96a-4e2c-8588-e73ae48c7ca0
+front,1×8192,secant,372,374,-2,16,difference_8_0.1_0.25 | difference_4_0.1_0.25 | enriched_4_1.0_0.125,5e3d77dd-a841-4c19-98af-4c827840e84e
+front,1×8192,triangle,372,376,-4,16,solve_8_0.5 | solve_8_0.125 | mean_4_0.125,5dd4533f-15fa-4b0f-9ab1-bd94bd3ae8cf
+front,4×512,equilibrium,191,191,0,4,two_m-0.0625r0.125 | three_raw,441b4ee4-e636-4e57-a9c9-5a679cc372f4
+front,4×512,richardson,191,191,0,4,two_omega0.9375 | three_omega1.09375,d20f2a67-4155-4bbc-b3bf-96f37d1d789a
+front,4×512,finite,191,192,-1,4,two_raw | three_m0.03125r0.125,077f7d18-f96a-4e2c-8588-e73ae48c7ca0
+front,4×512,gram,191,201,-10,4,two_c4 | three_c3,ae4154a3-4059-497e-8151-51b62fb00fbd
+paired,1×512,gram,100,99,1,16,two_ridge | three_c2,ae4154a3-4059-497e-8151-51b62fb00fbd
+paired,1×512,finite,100,102,-2,16,two_m0.125r0.125 | three_raw,077f7d18-f96a-4e2c-8588-e73ae48c7ca0
+paired,1×512,richardson,100,103,-3,16,two_omega1.1875 | three_omega0.96875,d20f2a67-4155-4bbc-b3bf-96f37d1d789a
+paired,1×512,equilibrium,100,104,-4,16,two_m0.125r0.125 | three_m-0.125r0.5,441b4ee4-e636-4e57-a9c9-5a679cc372f4
+paired,1×8192,gram,158,146,12,16,two_d4 | three_c4,ae4154a3-4059-497e-8151-51b62fb00fbd
+paired,1×8192,richardson,158,150,8,16,two_depth4 | three_omega0.96875,d20f2a67-4155-4bbc-b3bf-96f37d1d789a
+paired,1×8192,finite,158,155,3,16,two_m-0.1875r0.5 | three_m0.0r0.25,077f7d18-f96a-4e2c-8588-e73ae48c7ca0
+paired,1×8192,equilibrium,158,161,-3,16,two_m-0.0625r0.125 | three_m0.03125r0.125,441b4ee4-e636-4e57-a9c9-5a679cc372f4
+paired,4×512,equilibrium,86,86,0,4,two_m-0.0625r0.125 | three_raw,441b4ee4-e636-4e57-a9c9-5a679cc372f4
+paired,4×512,richardson,86,86,0,4,two_omega0.9375 | three_omega1.09375,d20f2a67-4155-4bbc-b3bf-96f37d1d789a
+paired,4×512,finite,86,87,-1,4,two_raw | three_m0.03125r0.125,077f7d18-f96a-4e2c-8588-e73ae48c7ca0
+paired,4×512,gram,86,95,-9,4,two_c4 | three_c3,ae4154a3-4059-497e-8151-51b62fb00fbd
+restore,4×512,triangle,80,76,4,4,raw | solve_4_0.5 | solve_4_1.0,5dd4533f-15fa-4b0f-9ab1-bd94bd3ae8cf
+restore,4×512,secant,80,80,0,4,raw | enriched_4_0.1_0.5 | difference_4_0.1_1.0,5e3d77dd-a841-4c19-98af-4c827840e84e
+restore,4×512,affine,80,81,-1,4,raw | center0_4_1.0_0.5 | center0_8_1.0_1.0,bceb3fd4-51f4-4004-888b-9c2a2a3f6b1d
+restore,4×512,deflate,80,87,-7,4,raw | diag_-0.125 | diag_-0.125,880c78e2-7639-4b5d-a161-a2ce747be544
