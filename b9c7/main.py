@@ -1,21 +1,20 @@
-from wave import *
+from fast import *
 @torch.inference_mode()
 def run():
     m=load();d=data('train')
     report(phase='audit',step=0,of=3,unit='shapes')
     for i,(b,n) in enumerate(work):
         x=prompts(d,b,n,28610)[0][:,:n].cuda()
-        t=clock()
-        a=Wave(m,b,n);a.capture();sync()
-        print('capture',b,n,clock()-t)
         ref=native(m,x,keep=True)
-        for mode in ['aligned','forced','auto']:
-            if mode=='auto':a.sp=0;a.capture()
-            force=mode=='forced'
-            q=timed(lambda x:a(x,force),x)
+        a=Fast(m,b,n)
+        for mode in ['separate','dense','sparse']:
+            a.split=mode=='separate';a.sparse=mode!='dense'
+            t=clock();a.capture();sync();setup=clock()-t
+            a(x)
+            times=[timed(a,x)['ms'] for _ in range(3)]
             z=a.audit(*ref)
-            z.update(mode=mode,sp=a.sp,b=b,n=n,forced=force,ms=q['ms'],prefill=q['pref_ms'],decode=q['decode_ms'])
+            z.update(mode=mode,sp=a.sp,b=b,n=n,times=times,setup=setup)
             print(z);record('audit',**z)
-        report(step=i+1,m={'request_ms':q['ms']})
+        report(step=i+1,m={'request_ms':statistics.median(times)})
         del a,ref
 run()

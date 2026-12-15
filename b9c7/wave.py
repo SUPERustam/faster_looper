@@ -11,6 +11,7 @@ def splits(b,n):
         eff[i]=waves/math.ceil(waves)
     return next(i for i,e in eff.items() if e>=.85*max(eff.values()))
 class Wave:
+    sparse=False
     def norm(self,module,x):
         return torch.stack([module(a) for a in x])
 
@@ -48,6 +49,7 @@ class Wave:
         x=torch.cat([m.model.embed_tokens(tok[:1]),self.h])
         good=p>=0;loc=torch.where(good,p,31)
         lens=(loc+n+1).flatten().int()
+        if self.sparse:lens=torch.where(good.flatten(),lens,1)
         c=self.cos[loc][:,:,None,:];s=self.sin[loc][:,:,None,:]
 
         def rot(v):return v*c+torch.cat([-v[...,64:],v[...,:64]],-1)*s
