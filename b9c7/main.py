@@ -3,7 +3,7 @@ from common import *
 def read(label):
     v=torch.load(base/'traces'/(label+'.pt'),mmap=True,weights_only=True)
     return {k:v[k].cuda().float() for k in ['q','y','k','v']}|dict(slots=v['slots'],n=v['prompt'].size(1))
-def gram(x):return x.transpose(1,3)@x.transpose(1,3).mT
+def gram(x):return x.permute(0,3,1,2)@x.permute(0,3,1,2).mT
 def dom(g):
     # four columns, power iteration initialized in common mode
     q=torch.ones_like(g[...,0:1])/2
