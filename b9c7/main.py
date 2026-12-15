@@ -1,27 +1,13 @@
-from paths import *
+from bench import *
 @torch.inference_mode()
 def run():
+    status('cold')
     m=load();d=data('validation')
-    b,n=1,8192
-    report(phase='audit',step=0,of=6)
-    names=['off','auto','pair','local_pair_bound','local_pair_mass','local_pair_fast','local_mean_bound','local_anchor_bound']
-    paths={name:build(m,b,n,name) for name in names}
-    rng=random.Random(78)
-    for j in range(6):
-        xx,s=prompts(d,b,n,33000*j+10400)
-        x=xx[:,:n].cuda();y=xx[:,n:].cuda()
-        ref=teacher(m,x,y)
-        ids,c,logs=native(m,x,keep=True)
-        record('reference',j=j,starts=s,ids=ids.tolist(),**score(ref,ref,y))
-        rng.shuffle(names)
-        for name in names:
-            a=paths[name]
-            z=assess(a,x,y);sc=score(z,ref,y)
-            q=timed(a,x);q['ticks']=a.ticks;q['pack_ms']=a.prepared.elapsed_time(pref)
-            bad=int((torch.tensor(q['ids'])!=ids).sum())
-            print(j,name,round(q['ms'],2),a.ticks,'gen_bad',bad,'teacher_bad',32-sum(sc['agree']),'kl',round(sc['kl'],4),'pack',round(q['pack_ms'],3))
-            record('eval',j=j,mode=name,bad=bad,**q,**sc)
-            if name=='off':print('audit',a.audit(ids,c,logs))
-        del c,logs
-        report(step=j+1,m={'request_ms':q['ms']})
+    report(phase='audit',step=0,of=12)
+    names=['native','off','auto','local_pair_bound','local_pair_mass','local_mean_bound']
+    rng=random.Random(31013)
+    step=(len(d[0])-8192-33)//12
+    starts=[[step*j+rng.randrange(step)] for j in range(12)]
+    print('validation starts',starts,len(d[0]),len(d[1]))
+    bench(m,d,1,8192,names,starts,[9008],seed=24210)
 run()

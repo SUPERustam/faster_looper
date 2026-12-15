@@ -121,7 +121,7 @@ class Wave:
     def audit(self,ids,c,logs):
         mism=[]
         for i,arr in enumerate([c.key_cache,c.value_cache]):
-            mism.append(torch.stack([(self.kv[i,k%24,k//24,:,:t.shape[2]]!=t.transpose(1,2)).sum() for k,t in enumerate(arr)]))
+            mism.append(torch.stack([(self.kv[i,k%24,k//24,:,:t.shape[2]].view(torch.int16)!=t.transpose(1,2).view(torch.int16)).sum() for k,t in enumerate(arr)]))
         diff=torch.stack(mism)
         delta=self.log[:,:32].float()-torch.stack(logs,1).float()
-        return dict(ticks=self.ticks,ids_bad=int((self.ids[:,:32].cpu()!=ids).sum()),logit_bad=int((delta!=0).sum()),maxerr=float(delta.abs().max()),kv_bad=int(diff.sum()),first_kv=diff.sum(0).nonzero().flatten().tolist()[:6])
+        return dict(ticks=self.ticks,ids_bad=int((self.ids[:,:32].cpu()!=ids).sum()),logit_bad=int((self.log[:,:32].view(torch.int16)!=torch.stack(logs,1).view(torch.int16)).sum()),maxerr=float(delta.abs().max()),kv_bad=int(diff.sum()),first_kv=diff.sum(0).nonzero().flatten().tolist()[:6])
