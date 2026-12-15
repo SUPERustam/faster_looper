@@ -15,10 +15,4 @@ cp *.py round run.sh "$OUT/"
 if [ ! -d "$PYTHONPATH/transformers" ]; then
  python -m pip install -q --target "$PYTHONPATH" --no-deps transformers==4.56.2 tokenizers==0.22.1 huggingface-hub==0.35.3 safetensors==0.6.2 regex==2025.9.18
 fi
-export CUBLAS_WORKSPACE_CONFIG=:4096:8
-echo '::orx:: {"phase":"diagnose"}'
-pids=()
-for j in 0 1 2 3; do CUDA_VISIBLE_DEVICES=$j python -u main.py "$j" & pids+=("$!"); done
-waitall=0
-for p in "${pids[@]}"; do wait "$p" || waitall=1; done
-exit "$waitall"
+python -u main.py
