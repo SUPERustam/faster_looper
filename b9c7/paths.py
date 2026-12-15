@@ -36,7 +36,11 @@ class Serial(Fast):
         self.ticks=31
         return self.ids[:,:32].cpu(),self.kv,self.log[:,:32]
 def build(m,b,n,mode):
-    if mode.startswith(('crew','rep')):
+    if mode.startswith(('control','reduce','repeat','layout')):
+        from ordered import ControlledSolo,Ordered
+        if mode=='control':a=ControlledSolo(m,b,n)
+        else:a=Ordered(m,b,n,int(mode[-1]),not mode.startswith('repeat'),not mode.startswith('layout'))
+    elif mode.startswith(('crew','rep')):
         from crew import Crew
         a=Crew(m,b,n,int(mode[-1]),mode.startswith('crew'))
     elif mode in ['siblings','duplicate','wide','wide_dup','solo']:

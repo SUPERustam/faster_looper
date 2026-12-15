@@ -43,11 +43,17 @@ static Params config(void* q,void* k,void* v,void* o,float* accum,float* lse,flo
     return p;
 }
 extern "C" int sibling(void* q,void* k,void* v,void* kt,void* vt,void* o,float* acc,float* lse,float* stats,
-                       int* head_lens,int* tail_lens,int* addr,int rows,int width,int n,int splits,cudaStream_t stream) {
+                       int* head_lens,int* tail_lens,int* addr,int rows,int width,int n,int splits,int layout,cudaStream_t stream) {
     // All full splits contain the same number of 128-row KV tiles.
     int before=splits-1;
     if(n%128 || n%(128*before) || rows%width || (splits!=3 && splits!=5 && splits!=33)) return -1;
     auto p=config(q,k,v,o,acc,lse,stats,head_lens,addr,rows,width,n,before);
+    if (layout) {
+        // addr stores offsets in units of one head vector. A request
+        // occupies 16 interleaved heads per token in the native cache.
+        p.k_batch_stride=p.v_batch_stride=128;
+        p.k_row_stride=p.v_row_stride=16*128;
+    }
     void* args[]={&p};
     auto err=cudaLaunchKernel(partial,dim3(1,before,rows/width),128,args,shared_bytes,stream);
     if(err!=cudaSuccess)return err;
@@ -55,6 +61,14 @@ extern "C" int sibling(void* q,void* k,void* v,void* kt,void* vt,void* o,float* 
     err=cudaLaunchKernel(partial,dim3(1,1,rows),128,args,shared_bytes,stream);
     if(err!=cudaSuccess)return err;
     p.num_splits=splits; p.oaccum_ptr=acc; p.softmax_lseaccum_ptr=stats;
+    if (layout) {
+        // Native combine flattens b,h,q. Only change the destination
+        // strides to emit b,q,h in place, avoiding a separate transpose.
+        p.b=rows/(16*layout); p.h=16; p.seqlen_q=layout;
+        p.o_batch_stride=layout*16*128;
+        p.o_head_stride=128;
+        p.o_row_stride=16*128;
+    }
     const void* combine= (splits==33 ? (const void*)flash::flash_fwd_splitkv_combine_kernel<Traits,4,6,true>
                         : splits==5 ? (const void*)flash::flash_fwd_splitkv_combine_kernel<Traits,4,3,true>
                         : (const void*)flash::flash_fwd_splitkv_combine_kernel<Traits,4,2,true>);

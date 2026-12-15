@@ -89,11 +89,16 @@ class Crew(Branch):
             u=self.linear(self.norm(l.input_layernorm,x),qkv)
             k,v=self.hist[:,j].unbind(0)
             _append[(4*b*16,)](u,loc,self.cos,self.sin,q,k,v,self.backup[0,j],self.backup[1,j],w,num_warps=1)
-            y=self.part(q,self.kv[0,j],self.kv[1,j],k,v).transpose(2,3).reshape(4,b,w,2048)
+            y=self.part(q,self.kv[0,j],self.kv[1,j],k,v)
+            if not self.part.layout:y=y.transpose(2,3)
+            y=y.reshape(4,b,w,2048)
             x=x+self.norm(l.input_layernorm_2,self.linear(y,l.self_attn.o_proj.weight))
             g,u=self.linear(self.norm(l.post_attention_layernorm,x),gu).chunk(2,-1)
             x=x+self.norm(l.post_attention_layernorm_2,self.linear(F.silu(g)*u,l.mlp.down_proj.weight))
         h=self.norm(m.model.norm,x)
+        return self.advance(h,p,tok,loc,good)
+    def advance(self,h,p,tok,loc,good):
+        m=self.m;w=self.w;b=self.b
         logits=self.linear(h,m.lm_head.weight)
         draft=logits.argmax(-1)
         dest=loc[3]+1

@@ -58,7 +58,7 @@ def verify_one(m,paths,x,labels,key,times,do_force=False,inspect=False):
         obs=torch.tensor(times[name]['ids'])
         checks=dict(mode=name,greedy_bad=int((obs!=ids).sum()),first_bad=[int(row.nonzero()[0])+1 if row.any() else 0 for row in obs!=ids],**key)
         if name!='native':
-            exact=name.startswith(('crew','rep')) or name in ['siblings','duplicate','solo','wide','wide_dup','off','serial','separate','dense','packed','padded','delta_gate','projection_gate']
+            exact=name.startswith(('crew','rep','control','reduce','layout')) or name in ['siblings','duplicate','solo','wide','wide_dup','off','serial','separate','dense','packed','padded','delta_gate','projection_gate']
             if exact or name=='auto':
                 checks['audit']=a.audit(*ref)
                 if do_force and name!='serial':

@@ -2,9 +2,10 @@ from fast import *
 import flash_attn
 assert flash_attn.__version__.startswith('2.8.3')
 kern=ctypes.CDLL('/tmp/b9c7/'+out.name+'_sib.so')
-kern.sibling.argtypes=[ctypes.c_void_p]*12+[ctypes.c_int]*4+[ctypes.c_void_p]
+kern.sibling.argtypes=[ctypes.c_void_p]*12+[ctypes.c_int]*5+[ctypes.c_void_p]
 assert kern.prepare()==0
 class Partials:
+    layout=0
     def __init__(self,b,n,w,share=True):
         self.b=b;self.n=n;self.w=w;self.share=share
         self.width=w if share else 1
@@ -24,6 +25,6 @@ class Partials:
         assert all(t.is_contiguous() for t in args if t is not None)
         assert k.numel()==self.rows//self.w*self.n*128 and v.shape==k.shape and kt.numel()==self.rows*32*128 and vt.shape==kt.shape
         assert q.numel()==self.rows*128 and q.dtype==k.dtype==v.dtype==kt.dtype==vt.dtype==torch.bfloat16
-        code=kern.sibling(*(t.data_ptr() if t is not None else None for t in args),self.rows,self.width,self.n,self.sp,torch.cuda.current_stream().cuda_stream)
+        code=kern.sibling(*(t.data_ptr() if t is not None else None for t in args),self.rows,self.width,self.n,self.sp,self.layout,torch.cuda.current_stream().cuda_stream)
         assert code==0,code
         return o
