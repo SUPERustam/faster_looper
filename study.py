@@ -1,10 +1,12 @@
-"""Isolate which recurrent passes tolerate an anchored PCA correction."""
+"""Compare uniform and validation-selected ranks under a fixed correction budget."""
 from argparse import Namespace
 from contextlib import nullcontext
 from copy import copy
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
+
+import csv
 
 import numpy as np
 import torch
@@ -20,7 +22,7 @@ from pilot import (
 
 MODEL = Path("/tmp/Ouro-1.4B")
 DEVICE = "cuda:0"
-SCHEDULES = (("pass-4", (4,)), ("pass-2", (2,)), ("pass-3", (3,)), ("passes-2-4", (2, 3, 4)))
+RANKS = tuple(range(32, 257, 32))
 TIMING_CONTEXT = 512
 TIMING_STEPS = 32
 
@@ -39,7 +41,7 @@ def timing(model, tokenizer, layers, variants):
         for name, arm, rank, factors in order:
             intervention = (
                 nullcontext() if arm == "dense"
-                else DecodeIntervention(model, layers, arm, dict(SCHEDULES)[name], rank, factors, round_deltas=True)
+                else DecodeIntervention(model, layers, arm, (4,), rank, factors, round_deltas=True)
             )
             with intervention as patch:
                 prefill_ms, times, peak = timed_replay(
@@ -78,23 +80,47 @@ def compare(model, tokenizer, dtype, run):
     print("Tracing held-out and calibration prompts", flush=True)
     capture(args, model, tokenizer)
     args.objective = args.fit_name = "pca"
-    args.ranks = (32, 128, 256)
+    args.ranks = RANKS
     calibrate(args, model)
-    copyfile(run / "pca" / "projection.csv", "projection-pca.csv")
-    args.ranks = (32,)
+    projection_csv = run / "pca" / "projection.csv"
+    copyfile(projection_csv, "projection-pca.csv")
+    with projection_csv.open() as handle:
+        error = {(int(row["layer"]), int(row["rank"])): float(row["relative_rms"]) ** 2
+                 for row in csv.DictReader(handle)
+                 if row["split"] == "validation" and row["pass"] == "4"
+                 and row["arm"] in ("anchor", "anchored")}
+    selected = allocate(error, layers, increments=len(layers))
+    write_csv(Path("layer-ranks.csv"), [dict(layer=layer, uniform_rank=32, selected_rank=selected[layer])
+                                        for layer in layers])
+    args.ranks = (256,)
+    full = next(f for arm, _, f in configurations(args, model, layers) if arm == "anchored")
     variants = [("dense", "dense", 0, None)]
-    factors = next(f for arm, _, f in configurations(args, model, layers) if arm == "anchored")
-    for name, selected in SCHEDULES:
+    for name, ranks in (("uniform", dict.fromkeys(layers, 32)), ("selected", selected)):
+        compact = {layer: (left[:, :ranks[layer]].contiguous(), right[:ranks[layer]].contiguous())
+                   for layer, (left, right) in full.items()}
         config = copy(args)
-        config.passes = selected
+        config.passes = (4,)
+        config.split = "test"
         config.label = f"quality-{name}"
-        rollout(config, model)
+        rollout(config, model, variants=[("dense", 0, None), ("anchored", 256, compact)])
         for suffix in (".csv", "-paired.csv", ".json"):
             filename = config.label + suffix
             copyfile(run / filename, filename)
-        variants.append((name, "anchored", 32, factors))
+        variants.append((name, "anchored", 256, compact))
     copyfile(run / "traces.json", "traces.json")
     timing(model, tokenizer, layers, variants)
+
+
+def allocate(error, layers, increments):
+    """Add equal-cost rank increments by validation relative squared-error reduction."""
+    ranks = dict.fromkeys(layers, 0)
+    for _ in range(increments):
+        eligible = (layer for layer in layers if ranks[layer] < RANKS[-1])
+        layer = max(eligible, key=lambda layer: (
+            error[layer, ranks[layer]] - error[layer, ranks[layer]+32], -layer
+        ))
+        ranks[layer] += 32
+    return ranks
 
 
 @torch.inference_mode()
@@ -117,8 +143,9 @@ def main():
     model, tokenizer = load_model(MODEL, DEVICE, dtype)
     with TemporaryDirectory() as temp:
         compare(model, tokenizer, dtype, Path(temp) / "trace")
-    from charts import pass_comparison
-    pass_comparison([name for name, _ in SCHEDULES])
+    from charts import pass_comparison, layer_allocation
+    pass_comparison(["uniform", "selected"], ["Dense", "Uniform", "Selected"], "Held-out")
+    layer_allocation()
 
 
 if __name__ == "__main__":

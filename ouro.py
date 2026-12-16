@@ -141,7 +141,7 @@ class DecodeIntervention:
             if self.arm == "exact":
                 delta = x - anchor
                 gate, up = gate + mlp.gate_proj(delta), up + mlp.up_proj(delta)
-            if self.arm == "anchored" and self.rank > 0:
+            if self.arm == "anchored" and self.rank > 0 and self.factors[layer][1].shape[0]:
                 delta = rounded_delta(x, anchor) if self.round_deltas else x - anchor
                 delta_gate, delta_up = project(delta, self.factors[layer], self.rank).chunk(2, dim=-1)
                 gate, up = gate + delta_gate, up + delta_up

@@ -65,7 +65,7 @@ def anchored_comparison(methods):
     save(fig, "anchored-comparison")
 
 
-def pass_comparison(schedules):
+def pass_comparison(schedules, labels, split):
     import csv
 
     def rows(filename):
@@ -83,13 +83,25 @@ def pass_comparison(schedules):
             elif row["arm"] == "anchored":
                 quality[schedule] = float(row["perplexity"])
     fig, (a,b) = plt.subplots(1,2,figsize=(TEXT,2.45),layout="constrained")
-    colors = ["0.45", *[PALETTE["blue"]]*3, PALETTE["orange"]]
-    labels = ["Dense","Pass 4","Pass 2","Pass 3","Passes 2–4"]
+    colors = ["0.45", *[PALETTE["blue"]]*(len(schedules)-1), PALETTE["orange"]]
     a.barh(labels,[quality[name] for name in names],color=colors)
-    a.set(xlabel="Validation perplexity")
+    a.set(xlabel=f"{split} perplexity")
     a.invert_yaxis()
     b.barh(labels,[timing[name] for name in names],color=colors)
     b.set(xlabel="Median decode time (ms/token)")
     b.invert_yaxis()
     b.tick_params(labelleft=False)
-    save(fig, "pass-comparison")
+    save(fig, "allocation-comparison")
+
+def layer_allocation():
+    import csv
+    with Path("layer-ranks.csv").open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    use_style()
+    fig, ax = plt.subplots(figsize=(TEXT,2.3),layout="constrained")
+    ax.bar([int(row["layer"]) for row in rows], [int(row["selected_rank"]) for row in rows],
+           color=PALETTE["blue"],label="Validation allocation")
+    ax.axhline(32,color="0.4",linestyle="--",label="Uniform allocation")
+    ax.set(xlabel="Physical layer (zero-based)",ylabel="Correction rank")
+    ax.legend()
+    save(fig, "layer-ranks")

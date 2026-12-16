@@ -36,3 +36,13 @@ Keep the pooled residual PCA fit and its rank-32 prefix fixed. Apply it to
 pass 2, 3 or 4 individually and to all three together. Compare with dense
 decoding in the same timing rounds. Report validation perplexity because the
 test-panel result from the previous screen informed the choice of rank.
+
+## E09 matched-budget allocation
+
+Apply the pooled PCA residual correction to pass four. Compare uniform rank
+32 with a greedy allocation of the same 768 total rank units. Choose
+32-unit increments by the reduction in validation relative squared projection
+error, breaking ties by physical layer index. Rank zero uses anchor reuse
+for that layer. Evaluate on a separate test split and pair both timing arms
+with dense decoding. The rank column for allocated runs records the cap of
+256. The actual per-layer ranks are in the exported allocation CSV.

@@ -194,7 +194,7 @@ def logits_replay(model, ids, context, steps, intervention=None):
     return torch.stack(outputs, dim=1)
 
 
-def rollout(args, model):
+def rollout(args, model, variants=None):
     meta = open_run(args.run)
     layers = args.layers or meta["layers"]
     if not set(layers) <= set(meta["layers"]):
@@ -203,7 +203,8 @@ def rollout(args, model):
     if args.limit:
         prompts = prompts[:args.limit]
     context, steps = meta["context"], meta["steps"]
-    variants = list(configurations(args, model, layers))
+    if variants is None:
+        variants = list(configurations(args, model, layers))
     scores = {(arm, rank): [] for arm, rank, _ in variants}
     paired_rows = []
     for start in range(0, len(prompts), args.batch_size):
