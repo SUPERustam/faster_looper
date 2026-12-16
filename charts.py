@@ -63,3 +63,33 @@ def anchored_comparison(methods):
     projection.legend()
     rollout.legend()
     save(fig, "anchored-comparison")
+
+
+def pass_comparison(schedules):
+    import csv
+
+    def rows(filename):
+        with Path(filename).open(newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    use_style()
+    timing = {row["arm"]: float(row["median_ms_per_step"]) for row in rows("timing.csv")}
+    names = ["dense", *schedules]
+    quality = {}
+    for schedule in schedules:
+        for row in rows(f"quality-{schedule}.csv"):
+            if row["arm"] == "dense":
+                quality["dense"] = float(row["perplexity"])
+            elif row["arm"] == "anchored":
+                quality[schedule] = float(row["perplexity"])
+    fig, (a,b) = plt.subplots(1,2,figsize=(TEXT,2.45),layout="constrained")
+    colors = ["0.45", *[PALETTE["blue"]]*3, PALETTE["orange"]]
+    labels = ["Dense","Pass 4","Pass 2","Pass 3","Passes 2–4"]
+    a.barh(labels,[quality[name] for name in names],color=colors)
+    a.set(xlabel="Validation perplexity")
+    a.invert_yaxis()
+    b.barh(labels,[timing[name] for name in names],color=colors)
+    b.set(xlabel="Median decode time (ms/token)")
+    b.invert_yaxis()
+    b.tick_params(labelleft=False)
+    save(fig, "pass-comparison")

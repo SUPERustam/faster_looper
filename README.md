@@ -29,3 +29,10 @@ tokens, with 32 decode steps, two warm-up rounds, and five measured rounds.
 Each arm receives a fresh cache. The run exports the validation and held-out
 projection errors, held-out next-token KL and perplexity, synchronized decode
 timing, and a paired quality and latency figure.
+
+## E08 pass sensitivity
+
+Keep the pooled residual PCA fit and its rank-32 prefix fixed. Apply it to
+pass 2, 3 or 4 individually and to all three together. Compare with dense
+decoding in the same timing rounds. Report validation perplexity because the
+test-panel result from the previous screen informed the choice of rank.
