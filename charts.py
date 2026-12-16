@@ -32,3 +32,34 @@ def baseline():
 
 if __name__=='__main__':
     baseline()
+
+
+def anchored_comparison(methods):
+    import csv
+
+    def read(path):
+        with Path(path).open(newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    use_style()
+    timing = {(row["arm"], row["rank"]): float(row["median_ms_per_step"])
+              for row in read("timing.csv")}
+    labels = {"pca": "Input PCA", "weighted": "Output-weighted", "skeleton": "Skeleton"}
+    fig, (projection, rollout) = plt.subplots(1, 2, figsize=(TEXT, 2.65), layout="constrained")
+    for method, color in zip(methods, (PALETTE["blue"], PALETTE["orange"], PALETTE["green"])):
+        local = read(f"projection-{method}.csv")
+        quality = [row for row in read(f"quality-{method}.csv") if row["arm"] == "anchored"]
+        ranks = [row["rank"] for row in quality]
+        error = [np.median([float(row["relative_rms"]) for row in local
+                            if row["split"] == "test" and row["arm"] == "anchored"
+                            and row["rank"] == rank]) for rank in ranks]
+        projection.plot([int(rank) for rank in ranks], error, "o-", color=color,
+                        label=labels[method])
+        rollout.plot([timing[method, rank] for rank in ranks],
+                     [float(row["mean_kl"]) for row in quality], "o-", color=color)
+    rollout.axvline(timing["dense", "0"], color="0.4", linestyle="--", label="Dense latency")
+    projection.set(xlabel="Rank", ylabel="Median relative projection RMS")
+    rollout.set(xlabel="Median decode time (ms/token)", ylabel="Mean next-token KL")
+    projection.legend()
+    rollout.legend()
+    save(fig, "anchored-comparison")
