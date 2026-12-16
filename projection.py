@@ -3,6 +3,51 @@ import torch
 import torch.nn.functional as F
 
 
+def rounded_delta(current, anchor):
+    delta = current - anchor
+    scale = delta.abs().amax(dim=-1, keepdim=True)
+    safe_scale = torch.where(scale == 0, 1, scale)
+    normalized = delta / safe_scale
+    cutoff = normalized.square().mean(dim=-1, keepdim=True).sqrt() * torch.finfo(delta.dtype).eps
+    return delta.masked_fill(normalized.abs() <= cutoff, 0)
+
+
+def orthogonalize(samples, rank, pivot=False):
+    """Two-pass Gram–Schmidt with factors and updates in the sample dtype."""
+    work = samples.clone()
+    basis = work.new_zeros((work.shape[0], rank))
+    for index in range(rank):
+        column = torch.argmax(work.norm(dim=0)) if pivot else index
+        vector = work[:, column].clone()
+        previous = basis[:, :index]
+        if index:
+            vector = vector - previous @ (previous.T @ vector)
+        norm = vector.norm()
+        vector = vector / torch.where(norm == 0, 1, norm)
+        basis[:, index] = vector
+        if index + 1 < rank:
+            remaining = work if pivot else work[:, index + 1:]
+            remaining.sub_(vector[:, None] * (vector @ remaining)[None, :])
+        if pivot:
+            work[:, column] = 0
+    return basis
+
+
+def power_basis(samples, rank):
+    """Approximate ordered singular directions using two subspace iterations."""
+    scale = samples.abs().amax()
+    scaled = samples / torch.where(scale == 0, 1, scale)
+    # Normalize both products to limit FP16 overflow, including on wide layers.
+    scaled = scaled / scaled.shape[1] ** 0.5
+    start = torch.randn(scaled.shape[1], rank, dtype=scaled.dtype, device=scaled.device)
+    basis = orthogonalize(scaled @ start, rank)
+    for _ in range(2):
+        right = orthogonalize(scaled.T @ basis, rank)
+        basis = orthogonalize(scaled @ right, rank)
+    order = (basis.T @ scaled).norm(dim=1).argsort(descending=True)
+    return basis[:, order]
+
+
 def stacked_weight(mlp):
     return torch.cat((mlp.gate_proj.weight.float(), mlp.up_proj.weight.float()))
 
@@ -54,22 +99,47 @@ def fit_factors(weight, covariance, max_rank, objective, rcond):
     return left.contiguous(), right.contiguous()
 
 
-def projection_errors(weight, values, factors, ranks, device, block_size):
+def fit_model_dtype(weight, samples, max_rank, objective):
+    """Fit factors in the model dtype using reduced-precision tensor operations."""
+    if objective == "pca":
+        basis = power_basis(samples.T, max_rank)
+        return (weight @ basis).contiguous(), basis.T.contiguous()
+    outputs = weight @ samples.T
+    if objective == "skeleton":
+        scale = outputs.abs().amax()
+        basis = orthogonalize(outputs / torch.where(scale == 0, 1, scale), max_rank, pivot=True)
+    elif objective == "weighted":
+        basis = power_basis(outputs, max_rank)
+    else:
+        raise ValueError(f"Unknown calibration objective: {objective}")
+    return basis.contiguous(), (basis.T @ weight).contiguous()
+
+
+def trace_tensor(values, device, dtype):
+    rows = torch.from_numpy(values.copy()).to(device)
+    if rows.dtype == torch.uint16:
+        return rows.view(dtype)
+    return rows.to(dtype)
+
+
+def projection_errors(weight, values, factors, ranks, device, block_size, round_deltas=False):
     observations = {}
     for start in range(0, len(values), block_size):
-        x = torch.from_numpy(values[start:start + block_size].copy()).to(device, dtype=torch.float32)
+        x = trace_tensor(values[start:start + block_size], device, weight.dtype)
         anchor_x = x[:, 0]
         anchor_y = F.linear(anchor_x, weight)
         for pass_index in range(1, x.shape[1]):
             actual_x = x[:, pass_index]
             truth = F.linear(actual_x, weight)
-            signal = truth.square().sum(-1)
+            signal = truth.float().square().sum(-1)
             approximations = [
                 ("dense", 0, truth),
                 ("anchor", 0, anchor_y),
             ]
             for name in ("direct", "anchored"):
-                z = actual_x if name == "direct" else actual_x - anchor_x
+                z = actual_x
+                if name == "anchored":
+                    z = rounded_delta(actual_x, anchor_x) if round_deltas else actual_x - anchor_x
                 left, right = factors[name]
                 coefficients = F.linear(z, right)
                 support_rank = right.shape[0]
@@ -80,7 +150,7 @@ def projection_errors(weight, values, factors, ranks, device, block_size):
                         estimate = anchor_y + estimate
                     approximations.append((name, rank, estimate))
             for arm, rank, estimate in approximations:
-                residual = (estimate - truth).square().sum(-1)
+                residual = (estimate.float() - truth.float()).square().sum(-1)
                 observations.setdefault((pass_index + 1, arm, rank), []).append(
                     torch.stack((residual, signal), dim=1)
                 )

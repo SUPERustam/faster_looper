@@ -19,7 +19,7 @@ import torch
 
 import data
 from ouro import DecodeIntervention, MODEL_REVISION, dense_depth, forward, load_model
-from projection import fit_factors, moment, projection_errors, stacked_weight, transformed_rows
+from projection import fit_factors, fit_model_dtype, moment, projection_errors, rounded_delta, stacked_weight, trace_tensor, transformed_rows
 
 
 def numbers(value):
@@ -81,11 +81,12 @@ def capture(args, model, tokenizer):
         counts = {split: len(rows) for split, rows in prompts.items()}
     layers_dir = args.run / "traces"
     layers_dir.mkdir()
+    model_dtype_trace = getattr(args, "model_dtype_calibration", False)
     with DecodeIntervention(model, args.layers, trace=True) as intervention:
         for split, rows in prompts.items():
             arrays = [
                 np.lib.format.open_memmap(
-                    layers_dir / f"{split}-{layer:02}.npy", mode="w+", dtype=np.float32,
+                    layers_dir / f"{split}-{layer:02}.npy", mode="w+", dtype=np.uint16 if model_dtype_trace else np.float32,
                     shape=(len(rows) * args.steps, 4, model.config.hidden_size),
                 )
                 for layer in args.layers
@@ -96,8 +97,13 @@ def capture(args, model, tokenizer):
                 for step in range(args.steps):
                     pos = args.context + step
                     _, inputs = intervention.decode(tokens[:, pos:pos + 1], cache)
-                    for array, states in zip(arrays, inputs[:, 0].float().cpu().numpy()):
-                        array[prompt_index * args.steps + step] = states
+                    states = inputs[:, 0].contiguous()
+                    if model_dtype_trace:
+                        states = states.view(torch.uint16)
+                    else:
+                        states = states.float()
+                    for array, layer_states in zip(arrays, states.cpu().numpy()):
+                        array[prompt_index * args.steps + step] = layer_states
                 del cache
                 if (prompt_index + 1) % 16 == 0 or prompt_index + 1 == len(rows):
                     print(f"Traced {split}: {prompt_index + 1}/{len(rows)} articles", flush=True)
@@ -120,24 +126,37 @@ def calibrate(args, model):
     output = args.run / args.fit_name
     output.mkdir()
     all_rows = []
+    model_dtype_fit = getattr(args, "model_dtype_calibration", False)
     for layer in meta["layers"]:
-        weight = stacked_weight(model.model.layers[layer].mlp)
+        mlp = model.model.layers[layer].mlp
+        weight = (torch.cat((mlp.gate_proj.weight, mlp.up_proj.weight))
+                  if model_dtype_fit else stacked_weight(mlp))
         train = np.load(args.run / "traces" / f"calibration-{layer:02}.npy", mmap_mode="r")
         factors = {}
         for arm in ("direct", "anchored"):
             transform = partial(transformed_rows, arm=arm, passes=args.fit_passes)
-            covariance = moment(train, transform, weight.device, args.block_size)
-            factors[arm] = fit_factors(weight, covariance, max(args.ranks), args.objective, args.rcond)
+            if model_dtype_fit:
+                traced = trace_tensor(train, weight.device, weight.dtype)
+                samples = traced[:, [number - 1 for number in args.fit_passes]]
+                if arm == "anchored":
+                    samples = rounded_delta(samples, traced[:, :1])
+                objective = "pca" if arm == "direct" else args.objective
+                factors[arm] = fit_model_dtype(weight, samples.flatten(0, 1), max(args.ranks), objective)
+            else:
+                covariance = moment(train, transform, weight.device, args.block_size)
+                factors[arm] = fit_factors(weight, covariance, max(args.ranks), args.objective, args.rcond)
         torch.save({k: tuple(t.cpu() for t in v) for k, v in factors.items()}, output / f"{layer:02}.pt")
         for split in ("validation", "test"):
             values = np.load(args.run / "traces" / f"{split}-{layer:02}.npy", mmap_mode="r")
-            for row in projection_errors(weight, values, factors, args.ranks, weight.device, args.block_size):
+            for row in projection_errors(
+                weight, values, factors, args.ranks, weight.device, args.block_size, model_dtype_fit
+            ):
                 all_rows.append(dict(split=split, layer=layer, **row))
         print(f"Fit and scored layer {layer}", flush=True)
 
     write_csv(output / "projection.csv", all_rows)
     write_json(output / "fit.json", {
-        "objective": args.objective, "rcond": args.rcond, "fit_passes": args.fit_passes,
+        "objective": args.objective, "rcond": None if model_dtype_fit else args.rcond, "fit_passes": args.fit_passes,
         "ranks": args.ranks, "rows_per_pass": meta["rows_per_pass"]["calibration"],
     })
 
@@ -152,7 +171,7 @@ def configurations(args, model, layers):
         for layer in layers
     }
     dtype = model.model.embed_tokens.weight.dtype
-    for arm in ("direct", "anchored"):
+    for arm in getattr(args, "projection_arms", ("direct", "anchored")):
         if any(rank not in meta["ranks"] for rank in args.ranks):
             raise ValueError("Requested rollout or timing ranks must have been included in fit")
         for rank in args.ranks:
@@ -197,7 +216,10 @@ def rollout(args, model):
             if arm == "dense":
                 logits = reference
             else:
-                with DecodeIntervention(model, layers, arm, args.passes, rank, factors) as patch:
+                with DecodeIntervention(
+                    model, layers, arm, args.passes, rank, factors,
+                    round_deltas=getattr(args, "model_dtype_calibration", False)
+                ) as patch:
                     logits = logits_replay(model, ids, context, steps, patch)
             log_prob = logits.log_softmax(-1)
             kl = (log_ref.exp() * (log_ref - log_prob)).sum(-1).clamp_min(0)

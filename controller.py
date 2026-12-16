@@ -50,7 +50,7 @@ def main():
                 raise RuntimeError(getattr(response, 'error', 'Submission failed'))
             print('https://www.kaggle.com/code/' + kernel, flush=True)
         run.step(1)
-        with run.phase('kaggle', total=75, unit='replays') as progress:
+        with run.phase('kaggle', total=7, unit='paired rounds') as progress:
             done = 0
             while True:
                 time.sleep(30)
@@ -68,7 +68,7 @@ def main():
                 except Exception as exc:
                     print('Log unavailable:', type(exc).__name__, flush=True)
                 if status.status.name == 'COMPLETE':
-                    progress.step(75)
+                    progress.step(7)
                     break
                 if status.status.name not in ('QUEUED', 'RUNNING', 'NEW_SCRIPT'):
                     raise RuntimeError(status.failure_message or status.status.name)
@@ -81,7 +81,7 @@ def main():
                 rows = list(csv.DictReader(f))
             for row in rows:
                 print(json.dumps(row))
-                phase.row('timing', case=f"{row['arm']} {row['context']} × {row['batch']}",
+                phase.row('timing', case=f"{row['arm']} rank {row['rank']}",
                           median_ms=float(row['median_ms_per_step']), p95_ms=float(row['p95_ms_per_step']))
             phase.step(1, median_ms=float(rows[0]['median_ms_per_step']))
 
