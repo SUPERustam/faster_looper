@@ -1,4 +1,4 @@
-"""Early matched comparison of three first-pass-anchored factors on Kaggle."""
+"""Matched direct-input factorization control on Kaggle."""
 from argparse import Namespace
 from contextlib import nullcontext
 from copy import copy
@@ -20,7 +20,8 @@ from pilot import (
 
 MODEL = Path("/tmp/Ouro-1.4B")
 DEVICE = "cuda:0"
-METHODS = ("pca", "weighted", "skeleton")
+METHODS = ("pca",)
+ARM = "direct"
 TIMING_CONTEXT = 512
 TIMING_STEPS = 32
 
@@ -72,12 +73,12 @@ def compare(model, tokenizer, dtype, run):
         run=run, device=DEVICE, dtype=str(dtype), layers=layers, data=DATA_DIR,
         calibration=16, validation=8, test=8, steps=16, context=128,
         seed=7, shard=0, shards=1, fit_passes=passes, passes=passes,
-        ranks=(32, 128, 256), rcond=1e-6, block_size=128, projection_arms=("anchored",),
+        ranks=(32, 128, 256), rcond=1e-6, block_size=128, projection_arms=(ARM,),
         limit=None, batch_size=1, split="test", model_dtype_calibration=True,
     )
     print("Tracing held-out and calibration prompts", flush=True)
     capture(args, model, tokenizer)
-    variants = [("dense", "dense", 0, None), ("anchor", "anchor", 0, None)]
+    variants = [("dense", "dense", 0, None)]
     for method in METHODS:
         config = copy(args)
         config.objective = config.fit_name = method
@@ -92,7 +93,7 @@ def compare(model, tokenizer, dtype, run):
             copyfile(run / filename, filename)
         variants.extend((method, arm, rank, factors)
                         for arm, rank, factors in configurations(config, model, layers)
-                        if arm == "anchored")
+                        if arm == ARM)
     copyfile(run / "traces.json", "traces.json")
     timing(model, tokenizer, layers, passes, variants)
 
@@ -106,7 +107,7 @@ def main():
     write_json(Path("environment.json"), dict(
         gpu=torch.cuda.get_device_name(), dtype=str(dtype), torch=torch.__version__,
         transformers=transformers.__version__, revision=MODEL_REVISION, data=data.REVISION, seed=7,
-        calibration_dtype=str(dtype), delta_threshold="dtype epsilon times delta RMS",
+        calibration_dtype=str(dtype), arm=ARM,
     ))
     check_projection()
     snapshot_download("ByteDance/Ouro-1.4B", revision=MODEL_REVISION, local_dir=MODEL,
@@ -118,7 +119,7 @@ def main():
     with TemporaryDirectory() as temp:
         compare(model, tokenizer, dtype, Path(temp) / "trace")
     from charts import anchored_comparison
-    anchored_comparison(METHODS)
+    anchored_comparison(METHODS, ARM)
 
 
 if __name__ == "__main__":

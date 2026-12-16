@@ -140,7 +140,7 @@ def calibrate(args, model):
                 samples = traced[:, [number - 1 for number in args.fit_passes]]
                 if arm == "anchored":
                     samples = rounded_delta(samples, traced[:, :1])
-                objective = "pca" if arm == "direct" else args.objective
+                objective = args.objective if arm in args.projection_arms else "pca"
                 factors[arm] = fit_model_dtype(weight, samples.flatten(0, 1), max(args.ranks), objective)
             else:
                 covariance = moment(train, transform, weight.device, args.block_size)
