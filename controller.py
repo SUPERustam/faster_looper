@@ -57,7 +57,7 @@ def main():
                 status = api.kernels_status(kernel)
                 print(status.status.name, flush=True)
                 try:
-                    lines = json.loads(api.kernels_logs(kernel))
+                    lines = json.loads(api.kernels_logs(kernel) or '[]')
                     for line in lines:
                         msg = line['data'].strip()
                         if msg.startswith('REPLAY ') and int(msg[7:]) > done:

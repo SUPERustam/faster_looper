@@ -17,3 +17,7 @@ Local projection error uses a fixed dense input. Rollout KL compares dense and m
 ## Provenance
 
 The checkpoint, data and projection utilities derive from the existing project pilot at commit f2e1c3dc66b68dfcb924d7417e7110484bde9d648af48a728b1ebbb1eea94942 (see source history for the exact revision). Earlier hardware timings are excluded. Regenerate the schematics with Python and Graphviz using `python guide.py` in the guide folder.
+
+## E00b · Fitting the long prompt
+
+Split only the prefill into consecutive chunks of at most 512 tokens. Carry every layer and pass cache across chunks. An 8,192-token prompt still leaves 8,192 positions in each cache. This bounds the number of simultaneous attention queries while retaining the history. Compare time to first logits separately because chunking changes prefill cost. Keep this policy identical within each paired decode comparison.

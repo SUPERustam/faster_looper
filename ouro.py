@@ -51,10 +51,10 @@ def load_model(path, device, dtype):
     return model, tokenizer
 
 
-def forward(model, ids, cache=None, readout_depth=4):
+def forward(model, ids, cache=None, readout_depth=4, attention_mask=None):
     return model(
         input_ids=ids, past_key_values=cache, use_cache=True, logits_to_keep=1,
-        exit_at_step=readout_depth - 1, use_weighted_exit=False,
+        attention_mask=attention_mask, exit_at_step=readout_depth - 1, use_weighted_exit=False,
     )
 
 

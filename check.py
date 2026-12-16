@@ -2,8 +2,8 @@
 import argparse
 from pathlib import Path
 
-from pilot import logits_replay
-from ouro import DecodeIntervention, load_model
+from pilot import logits_replay, prefill
+from ouro import DecodeIntervention, load_model, forward
 from projection import fit_factors, project
 import torch
 from torch import nn
@@ -52,8 +52,14 @@ def check_model(path, device, dtype=torch.bfloat16):
     ids = torch.tensor(rows, device=device)
     context, steps = 7, 3
     dense = logits_replay(model, ids, context, steps)
+    chunked = prefill(model, ids[:, :context], chunk_size=3)
+    logits = forward(model, ids[:, context:context+1], chunked).logits[:, -1].float()
+    relative = ((logits - dense[:, 0]).norm(dim=-1) / dense[:, 0].norm(dim=-1)).max().item()
+    if not relative <= 0.06:
+        raise AssertionError(f"Chunked prefill relative logit error {relative:.3%}")
+    print(f"Chunked prefill relative logit error {relative:.3%}", flush=True)
+    del chunked
     with DecodeIntervention(model, (0, 23), trace=True) as patch:
-        from pilot import prefill
         cache = prefill(model, ids[:, :context])
         outputs = []
         for pos in range(context, context + steps):

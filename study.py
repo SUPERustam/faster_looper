@@ -68,6 +68,7 @@ def timing(model, tokenizer, variants):
                              p95_ms_per_step=np.quantile(t,.95),tokens_per_second=batch*1000/t.mean(),
                              median_prefill_ms=np.median([r['prefill_ms'] for r in samples]),
                              peak_mib=max(r['peak_mib'] for r in samples)))
+        print('MEASURED', rows[-1], flush=True)
         write_csv(Path('timing.csv'),rows)
         write_json(Path('timing-raw.json'),raw)
     profile(model, ids[:1])
@@ -84,7 +85,7 @@ def main():
     torch.set_float32_matmul_precision('highest')
     write_json(Path('environment.json'),dict(gpu=torch.cuda.get_device_name(), dtype=str(dtype),
                torch=torch.__version__, transformers=transformers.__version__, revision=MODEL_REVISION,
-               data=data.REVISION, seed=7))
+               data=data.REVISION, seed=7, prefill_chunk=512))
     check_projection()
     snapshot_download('ByteDance/Ouro-1.4B',revision=MODEL_REVISION,local_dir=MODEL,
                       allow_patterns=[*CODE_BLOBS,'model.safetensors'])

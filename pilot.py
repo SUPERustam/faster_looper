@@ -51,9 +51,16 @@ def open_run(path):
     return metadata
 
 
-def prefill(model, ids, depth=4):
-    result = forward(model, ids, readout_depth=depth)
-    cache = result.past_key_values
+def prefill(model, ids, depth=4, chunk_size=512):
+    cache = None
+    for chunk in ids.split(chunk_size, dim=1):
+        mask = None
+        if cache is not None and chunk.shape[1] > 1:
+            # Ouro stores history outside Cache.layers, so infer causal offsets from the actual KV length.
+            start = cache.get_seq_length()
+            keys = torch.arange(start + chunk.shape[1], device=ids.device)
+            mask = {"full_attention": (keys[None, :] <= keys[start:, None])[None, None]}
+        cache = forward(model, chunk, cache, readout_depth=depth, attention_mask=mask).past_key_values
     if cache.get_seq_length() != ids.shape[1] or len(cache.key_cache) != depth * len(model.model.layers):
         raise RuntimeError("Unexpected prefill cache size or loop layout")
     return cache
