@@ -38,6 +38,21 @@ with tempfile.TemporaryDirectory() as source:
         dataset_sources=[], competition_sources=[], kernel_sources=[])))
 
 
+def submit_when_available(api, folder, attempts=120):
+    """Let Kaggle enforce the account's batch-GPU concurrency limit."""
+    for attempt in range(attempts):
+        response = api.kernels_push(folder)
+        if response and not response.error:
+            return
+        reason = getattr(response, 'error', 'Submission failed') or 'Submission failed'
+        if 'Maximum batch GPU session count' not in reason:
+            raise RuntimeError(reason)
+        if attempt + 1 < attempts:
+            print('Waiting for an available Kaggle GPU notebook slot', flush=True)
+            time.sleep(60)
+    raise TimeoutError('Kaggle GPU notebook capacity did not free within two hours')
+
+
 def main():
     from kaggle import api
     slug = 'ouro-decode-' + uuid.uuid4().hex[:10]
@@ -45,9 +60,7 @@ def main():
     with orx.progress(phase='submit', total=1, unit='script') as run:
         with tempfile.TemporaryDirectory() as tmp:
             package(Path(tmp), kernel)
-            response = api.kernels_push(tmp)
-            if not response or response.error:
-                raise RuntimeError(getattr(response, 'error', 'Submission failed'))
+            submit_when_available(api, tmp)
             print('https://www.kaggle.com/code/' + kernel, flush=True)
         run.step(1)
         with run.phase('kaggle', total=7, unit='paired rounds') as progress:
