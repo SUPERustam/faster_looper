@@ -20,7 +20,7 @@ except Exception:
 
 def package(folder, kernel):
     sources = {name: Path(name).read_text() for name in
-               ('check.py','data.py','ouro.py','projection.py','pilot.py','study.py','charts.py','orx_figstyle.py')}
+               ('check.py','data.py','ouro.py','projection.py','pilot.py','study.py','activation.py','charts.py','orx_figstyle.py')}
     code = f"""import sys, subprocess, runpy, tempfile
 from pathlib import Path
 subprocess.check_call([sys.executable,'-m','pip','install','-q','transformers==4.56.2'])
@@ -50,7 +50,7 @@ def main():
                 raise RuntimeError(getattr(response, 'error', 'Submission failed'))
             print('https://www.kaggle.com/code/' + kernel, flush=True)
         run.step(1)
-        with run.phase('kaggle', total=75, unit='replays') as progress:
+        with run.phase('kaggle', total=64, unit='articles') as progress:
             done = 0
             while True:
                 time.sleep(30)
@@ -68,7 +68,7 @@ def main():
                 except Exception as exc:
                     print('Log unavailable:', type(exc).__name__, flush=True)
                 if status.status.name == 'COMPLETE':
-                    progress.step(75)
+                    progress.step(64)
                     break
                 if status.status.name not in ('QUEUED', 'RUNNING', 'NEW_SCRIPT'):
                     raise RuntimeError(status.failure_message or status.status.name)
@@ -77,13 +77,16 @@ def main():
             out.mkdir(parents=True)
             api.kernels_output(kernel, path=str(out))
             print('Evidence', out)
-            with (out/'timing.csv').open() as f:
-                rows = list(csv.DictReader(f))
-            for row in rows:
-                print(json.dumps(row))
-                phase.row('timing', case=f"{row['arm']} {row['context']} × {row['batch']}",
-                          median_ms=float(row['median_ms_per_step']), p95_ms=float(row['p95_ms_per_step']))
-            phase.step(1, median_ms=float(rows[0]['median_ms_per_step']))
+            from statistics import median
+            with (out/'activation.csv').open() as f:
+                rows = [row for row in csv.DictReader(f) if row['split']=='test']
+            for recurrent_pass in ('2','3','4'):
+                selected = [row for row in rows if row['recurrent_pass']==recurrent_pass]
+                relative = median(float(row['median_rel']) for row in selected)
+                cosine = median(float(row['median_cos']) for row in selected)
+                print(f'Test pass {recurrent_pass}: median relative change={relative:.6f}, cosine={cosine:.6f}')
+                phase.row('changes', recurrent_pass=int(recurrent_pass), relative=relative, cosine=cosine)
+            phase.step(1, pass_four_relative=relative)
 
 
 if __name__ == '__main__':

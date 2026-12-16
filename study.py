@@ -78,7 +78,6 @@ def timing(model, tokenizer, variants):
 
 @torch.inference_mode()
 def main():
-    from contextlib import nullcontext
     assert torch.cuda.is_available(), 'Kaggle GPU required'
     dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
     torch.manual_seed(7)
@@ -93,7 +92,8 @@ def main():
     check_model(MODEL,DEVICE,dtype)
     torch.cuda.empty_cache()
     model,tokenizer = load_model(MODEL,DEVICE,dtype)
-    timing(model,tokenizer,[('dense', nullcontext)])
+    from activation import measure
+    measure(model, tokenizer)
 
 
 if __name__ == '__main__':

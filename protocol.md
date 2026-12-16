@@ -21,3 +21,7 @@ The checkpoint, data and projection utilities derive from the existing project p
 ## E00b · Fitting the long prompt
 
 Split only the prefill into consecutive chunks of at most 512 tokens. Carry every layer and pass cache across chunks. An 8,192-token prompt still leaves 8,192 positions in each cache. This bounds the number of simultaneous attention queries while retaining the history. Compare time to first logits separately because chunking changes prefill cost. Keep this policy identical within each paired decode comparison.
+
+## E01 · Activation changes
+
+Use a smaller descriptive panel of 32 train, 16 validation and 16 test articles, sampled deterministically from separate splits. For each layer and later pass, record per-article median and p95 relative change and median cosine across 64 consecutive teacher-forced steps. Heatmaps show the median of the 16 test article medians. A later rank-fitting experiment uses its own calibration panel. These measurements do not use timing hooks or change the model projections.
