@@ -1,0 +1,60 @@
+[{"stream_name":"stderr","time":17.848480264,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":17.848520874,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.848526878,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.848530806,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.848534548,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":29.181635236,"data":"Verified weighted optimum, FP32 full-rank recovery and exact rank-zero reuse.\n"}
+,{"stream_name":"stderr","time":37.126119366,"data":"\rFetching 9 files:   0%|          | 0/9 [00:00\u003c?, ?it/s]\rFetching 9 files:  11%|█         | 1/9 [00:00\u003c00:02,  3.97it/s]\rFetching 9 files:  44%|████▍     | 4/9 [00:07\u003c00:10,  2.08s/it]\rFetching 9 files: 100%|██████████| 9/9 [00:07\u003c00:00,  1.16it/s]\n"}
+,{"stream_name":"stdout","time":37.617522671,"data":"Verified /tmp/ouro-anchored-low-rank/data/train-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":38.007714737,"data":"Verified /tmp/ouro-anchored-low-rank/data/validation-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":38.321470685,"data":"Verified /tmp/ouro-anchored-low-rank/data/test-00000-of-00001.parquet\n"}
+,{"stream_name":"stderr","time":77.57115771,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":77.57119738,"data":"I0000 00:00:1797437012.883045       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":86.916094701,"data":"Chunked prefill relative logit error 1.414%\n"}
+,{"stream_name":"stdout","time":90.367564231,"data":"Verified native logits, four-pass trace layout and batched anchor isolation (0.974% max relative logit difference).\n"}
+,{"stream_name":"stdout","time":99.127488724,"data":"Tracing held-out and calibration prompts\n"}
+,{"stream_name":"stdout","time":140.890909095,"data":"Traced calibration: 16/16 articles\n"}
+,{"stream_name":"stdout","time":161.737519068,"data":"Traced validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":182.575622697,"data":"Traced test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":182.910361053,"data":"Fitting weighted\n"}
+,{"stream_name":"stdout","time":183.888072648,"data":"Fit and scored layer 0\n"}
+,{"stream_name":"stdout","time":184.615023755,"data":"Fit and scored layer 1\n"}
+,{"stream_name":"stdout","time":185.331845063,"data":"Fit and scored layer 2\n"}
+,{"stream_name":"stdout","time":186.043167326,"data":"Fit and scored layer 3\n"}
+,{"stream_name":"stdout","time":186.776078877,"data":"Fit and scored layer 4\n"}
+,{"stream_name":"stdout","time":187.503750671,"data":"Fit and scored layer 5\n"}
+,{"stream_name":"stdout","time":188.214309664,"data":"Fit and scored layer 6\n"}
+,{"stream_name":"stdout","time":188.916278873,"data":"Fit and scored layer 7\n"}
+,{"stream_name":"stdout","time":189.627897546,"data":"Fit and scored layer 8\n"}
+,{"stream_name":"stdout","time":190.348040004,"data":"Fit and scored layer 9\n"}
+,{"stream_name":"stdout","time":191.100485221,"data":"Fit and scored layer 10\n"}
+,{"stream_name":"stdout","time":191.815091591,"data":"Fit and scored layer 11\n"}
+,{"stream_name":"stdout","time":192.529211256,"data":"Fit and scored layer 12\n"}
+,{"stream_name":"stdout","time":193.248491085,"data":"Fit and scored layer 13\n"}
+,{"stream_name":"stdout","time":193.966508034,"data":"Fit and scored layer 14\n"}
+,{"stream_name":"stdout","time":194.688242358,"data":"Fit and scored layer 15\n"}
+,{"stream_name":"stdout","time":195.410841866,"data":"Fit and scored layer 16\n"}
+,{"stream_name":"stdout","time":196.121072542,"data":"Fit and scored layer 17\n"}
+,{"stream_name":"stdout","time":196.834933321,"data":"Fit and scored layer 18\n"}
+,{"stream_name":"stdout","time":197.549728736,"data":"Fit and scored layer 19\n"}
+,{"stream_name":"stdout","time":198.261273603,"data":"Fit and scored layer 20\n"}
+,{"stream_name":"stdout","time":198.974595759,"data":"Fit and scored layer 21\n"}
+,{"stream_name":"stdout","time":199.69038583,"data":"Fit and scored layer 22\n"}
+,{"stream_name":"stdout","time":200.412645966,"data":"Fit and scored layer 23\n"}
+,{"stream_name":"stdout","time":200.422741347,"data":"Evaluating weighted\n"}
+,{"stream_name":"stdout","time":300.457040343,"data":"Replayed test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":325.940019205,"data":"REPLAY 1\n"}
+,{"stream_name":"stdout","time":351.135665124,"data":"REPLAY 2\n"}
+,{"stream_name":"stdout","time":376.199268051,"data":"REPLAY 3\n"}
+,{"stream_name":"stdout","time":401.308208082,"data":"REPLAY 4\n"}
+,{"stream_name":"stdout","time":426.307373697,"data":"REPLAY 5\n"}
+,{"stream_name":"stdout","time":451.477574337,"data":"REPLAY 6\n"}
+,{"stream_name":"stdout","time":476.650466942,"data":"REPLAY 7\n"}
+,{"stream_name":"stderr","time":478.062163894,"data":"figure audit direct-comparison: clean\n"}
+,{"stream_name":"stderr","time":484.7386481,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":484.738703533,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":484.984016189,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":484.984040868,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":485.810802099,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":486.325347745,"data":"[NbConvertApp] Writing 428940 bytes to __results__.html\n"}
+]

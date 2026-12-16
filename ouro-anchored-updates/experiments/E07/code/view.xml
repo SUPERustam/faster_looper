@@ -1,0 +1,2 @@
+<signal name="median_ms" label="Dense 512, batch 1" unit="ms" digits="2" better="lower"/>
+<view headline="median_ms"><cells from="timing"/></view>

@@ -1,0 +1,100 @@
+[{"stream_name":"stderr","time":19.733768341,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":19.733812256,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.73381664,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.733819262,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.733821783,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":32.566066506,"data":"Verified weighted optimum, FP32 full-rank recovery and exact rank-zero reuse.\n"}
+,{"stream_name":"stderr","time":43.575478992,"data":"\rFetching 9 files:   0%|          | 0/9 [00:00\u003c?, ?it/s]\rFetching 9 files:  11%|█         | 1/9 [00:00\u003c00:03,  2.65it/s]\rFetching 9 files:  44%|████▍     | 4/9 [00:10\u003c00:14,  2.90s/it]\rFetching 9 files: 100%|██████████| 9/9 [00:10\u003c00:00,  1.20s/it]\n"}
+,{"stream_name":"stdout","time":44.122810312,"data":"Verified /tmp/ouro-anchored-low-rank/data/train-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":44.520746059,"data":"Verified /tmp/ouro-anchored-low-rank/data/validation-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":45.076246233,"data":"Verified /tmp/ouro-anchored-low-rank/data/test-00000-of-00001.parquet\n"}
+,{"stream_name":"stderr","time":82.495590597,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":82.495628886,"data":"I0000 00:00:1797432528.378053       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":92.375527198,"data":"Chunked prefill relative logit error 1.414%\n"}
+,{"stream_name":"stdout","time":95.608146235,"data":"Verified native logits, four-pass trace layout and batched anchor isolation (0.974% max relative logit difference).\n"}
+,{"stream_name":"stdout","time":114.610335214,"data":"REPLAY 1\n"}
+,{"stream_name":"stdout","time":124.145719643,"data":"REPLAY 2\n"}
+,{"stream_name":"stdout","time":133.658896627,"data":"REPLAY 3\n"}
+,{"stream_name":"stdout","time":143.172380143,"data":"REPLAY 4\n"}
+,{"stream_name":"stdout","time":152.751333481,"data":"REPLAY 5\n"}
+,{"stream_name":"stdout","time":162.312862757,"data":"REPLAY 6\n"}
+,{"stream_name":"stdout","time":171.914336168,"data":"REPLAY 7\n"}
+,{"stream_name":"stdout","time":181.933999669,"data":"REPLAY 8\n"}
+,{"stream_name":"stdout","time":191.513712439,"data":"REPLAY 9\n"}
+,{"stream_name":"stdout","time":201.078343109,"data":"REPLAY 10\n"}
+,{"stream_name":"stdout","time":210.821486943,"data":"REPLAY 11\n"}
+,{"stream_name":"stdout","time":220.491212597,"data":"REPLAY 12\n"}
+,{"stream_name":"stdout","time":230.123321387,"data":"REPLAY 13\n"}
+,{"stream_name":"stdout","time":239.736761719,"data":"REPLAY 14\n"}
+,{"stream_name":"stdout","time":249.408069977,"data":"REPLAY 15\n"}
+,{"stream_name":"stdout","time":259.065686895,"data":"REPLAY 16\n"}
+,{"stream_name":"stdout","time":268.705404234,"data":"REPLAY 17\n"}
+,{"stream_name":"stdout","time":278.481575848,"data":"REPLAY 18\n"}
+,{"stream_name":"stdout","time":288.200724374,"data":"REPLAY 19\n"}
+,{"stream_name":"stdout","time":297.871888365,"data":"REPLAY 20\n"}
+,{"stream_name":"stdout","time":307.915844781,"data":"REPLAY 21\n"}
+,{"stream_name":"stdout","time":317.617299745,"data":"REPLAY 22\n"}
+,{"stream_name":"stdout","time":327.314033418,"data":"REPLAY 23\n"}
+,{"stream_name":"stdout","time":337.041090829,"data":"REPLAY 24\n"}
+,{"stream_name":"stdout","time":346.8385068,"data":"REPLAY 25\n"}
+,{"stream_name":"stdout","time":346.845042817,"data":"MEASURED {'arm': 'dense', 'batch': 1, 'context': 512, 'median_ms_per_step': np.float64(117.28679499998407), 'p95_ms_per_step': np.float64(125.71958770001004), 'tokens_per_second': np.float64(8.438576575921024), 'median_prefill_ms': np.float64(2130.420946000015), 'peak_mib': 3195.7783203125}\n"}
+,{"stream_name":"stdout","time":419.77095353,"data":"REPLAY 26\n"}
+,{"stream_name":"stdout","time":492.981407609,"data":"REPLAY 27\n"}
+,{"stream_name":"stdout","time":566.202818384,"data":"REPLAY 28\n"}
+,{"stream_name":"stdout","time":639.531317443,"data":"REPLAY 29\n"}
+,{"stream_name":"stdout","time":712.958639394,"data":"REPLAY 30\n"}
+,{"stream_name":"stdout","time":786.420315547,"data":"REPLAY 31\n"}
+,{"stream_name":"stdout","time":859.896203539,"data":"REPLAY 32\n"}
+,{"stream_name":"stdout","time":933.279545439,"data":"REPLAY 33\n"}
+,{"stream_name":"stdout","time":1006.461956907,"data":"REPLAY 34\n"}
+,{"stream_name":"stdout","time":1079.821231116,"data":"REPLAY 35\n"}
+,{"stream_name":"stdout","time":1153.268112175,"data":"REPLAY 36\n"}
+,{"stream_name":"stdout","time":1226.693787859,"data":"REPLAY 37\n"}
+,{"stream_name":"stdout","time":1300.112109441,"data":"REPLAY 38\n"}
+,{"stream_name":"stdout","time":1373.521745849,"data":"REPLAY 39\n"}
+,{"stream_name":"stdout","time":1446.959906843,"data":"REPLAY 40\n"}
+,{"stream_name":"stdout","time":1520.366066699,"data":"REPLAY 41\n"}
+,{"stream_name":"stdout","time":1593.597949056,"data":"REPLAY 42\n"}
+,{"stream_name":"stdout","time":1666.748252403,"data":"REPLAY 43\n"}
+,{"stream_name":"stdout","time":1739.9534306,"data":"REPLAY 44\n"}
+,{"stream_name":"stdout","time":1813.14668915,"data":"REPLAY 45\n"}
+,{"stream_name":"stdout","time":1886.437965991,"data":"REPLAY 46\n"}
+,{"stream_name":"stdout","time":1959.825255977,"data":"REPLAY 47\n"}
+,{"stream_name":"stdout","time":2033.250237315,"data":"REPLAY 48\n"}
+,{"stream_name":"stdout","time":2106.702941232,"data":"REPLAY 49\n"}
+,{"stream_name":"stdout","time":2180.003258757,"data":"REPLAY 50\n"}
+,{"stream_name":"stdout","time":2180.004495124,"data":"MEASURED {'arm': 'dense', 'batch': 1, 'context': 8192, 'median_ms_per_step': np.float64(315.9670529998948), 'p95_ms_per_step': np.float64(317.3940944999913), 'tokens_per_second': np.float64(3.1645017080322964), 'median_prefill_ms': np.float64(53170.14926449997), 'peak_mib': 9626.8994140625}\n"}
+,{"stream_name":"stdout","time":2211.601233842,"data":"REPLAY 51\n"}
+,{"stream_name":"stdout","time":2243.212457728,"data":"REPLAY 52\n"}
+,{"stream_name":"stdout","time":2274.819233568,"data":"REPLAY 53\n"}
+,{"stream_name":"stdout","time":2306.408692626,"data":"REPLAY 54\n"}
+,{"stream_name":"stdout","time":2337.980960237,"data":"REPLAY 55\n"}
+,{"stream_name":"stdout","time":2369.548020971,"data":"REPLAY 56\n"}
+,{"stream_name":"stdout","time":2401.139825571,"data":"REPLAY 57\n"}
+,{"stream_name":"stdout","time":2432.725621953,"data":"REPLAY 58\n"}
+,{"stream_name":"stdout","time":2464.309200043,"data":"REPLAY 59\n"}
+,{"stream_name":"stdout","time":2495.894170577,"data":"REPLAY 60\n"}
+,{"stream_name":"stdout","time":2527.483850469,"data":"REPLAY 61\n"}
+,{"stream_name":"stdout","time":2559.079420057,"data":"REPLAY 62\n"}
+,{"stream_name":"stdout","time":2590.658792463,"data":"REPLAY 63\n"}
+,{"stream_name":"stdout","time":2622.245172315,"data":"REPLAY 64\n"}
+,{"stream_name":"stdout","time":2653.831010358,"data":"REPLAY 65\n"}
+,{"stream_name":"stdout","time":2685.406599056,"data":"REPLAY 66\n"}
+,{"stream_name":"stdout","time":2716.9883253469998,"data":"REPLAY 67\n"}
+,{"stream_name":"stdout","time":2748.559624865,"data":"REPLAY 68\n"}
+,{"stream_name":"stdout","time":2780.137613369,"data":"REPLAY 69\n"}
+,{"stream_name":"stdout","time":2811.715584027,"data":"REPLAY 70\n"}
+,{"stream_name":"stdout","time":2843.284682152,"data":"REPLAY 71\n"}
+,{"stream_name":"stdout","time":2874.858697205,"data":"REPLAY 72\n"}
+,{"stream_name":"stdout","time":2906.43289459,"data":"REPLAY 73\n"}
+,{"stream_name":"stdout","time":2937.997995052,"data":"REPLAY 74\n"}
+,{"stream_name":"stdout","time":2969.567020532,"data":"REPLAY 75\n"}
+,{"stream_name":"stdout","time":2969.567891673,"data":"MEASURED {'arm': 'dense', 'batch': 4, 'context': 512, 'median_ms_per_step': np.float64(351.59755249992486), 'p95_ms_per_step': np.float64(355.80043079974075), 'tokens_per_second': np.float64(11.366086103444648), 'median_prefill_ms': np.float64(9053.798069999857), 'peak_mib': 4545.82373046875}\n"}
+,{"stream_name":"stderr","time":2974.22661794,"data":"figure audit baseline: clean\n"}
+,{"stream_name":"stderr","time":2981.748185143,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2981.74823758,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2982.01233048,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2982.012364623,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2982.82877991,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2983.334483297,"data":"[NbConvertApp] Writing 416942 bytes to __results__.html\n"}
+]

@@ -1,0 +1,114 @@
+[{"stream_name":"stderr","time":17.672260744,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":17.672308421,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.672313608,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.672316367,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.672319119,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":28.554260355,"data":"Verified weighted optimum, FP32 full-rank recovery and exact rank-zero reuse.\n"}
+,{"stream_name":"stderr","time":36.679207262,"data":"\rFetching 9 files:   0%|          | 0/9 [00:00\u003c?, ?it/s]\rFetching 9 files:  11%|█         | 1/9 [00:00\u003c00:01,  5.90it/s]\rFetching 9 files:  22%|██▏       | 2/9 [00:00\u003c00:01,  4.97it/s]\rFetching 9 files:  44%|████▍     | 4/9 [00:07\u003c00:12,  2.44s/it]\rFetching 9 files: 100%|██████████| 9/9 [00:07\u003c00:00,  1.13it/s]\n"}
+,{"stream_name":"stdout","time":37.112588856,"data":"Verified /tmp/ouro-anchored-low-rank/data/train-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":37.423882624,"data":"Verified /tmp/ouro-anchored-low-rank/data/validation-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":37.712726009,"data":"Verified /tmp/ouro-anchored-low-rank/data/test-00000-of-00001.parquet\n"}
+,{"stream_name":"stderr","time":77.525557285,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":77.525607748,"data":"I0000 00:00:1797435828.856239       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":86.926234198,"data":"Chunked prefill relative logit error 1.414%\n"}
+,{"stream_name":"stdout","time":90.437348062,"data":"Verified native logits, four-pass trace layout and batched anchor isolation (0.974% max relative logit difference).\n"}
+,{"stream_name":"stdout","time":99.380727688,"data":"Tracing held-out and calibration prompts\n"}
+,{"stream_name":"stdout","time":143.853809879,"data":"Traced calibration: 16/16 articles\n"}
+,{"stream_name":"stdout","time":165.974375835,"data":"Traced validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":188.437632572,"data":"Traced test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":188.765463835,"data":"Fitting pca\n"}
+,{"stream_name":"stdout","time":189.837727035,"data":"Fit and scored layer 0\n"}
+,{"stream_name":"stdout","time":190.668625196,"data":"Fit and scored layer 1\n"}
+,{"stream_name":"stdout","time":191.507910292,"data":"Fit and scored layer 2\n"}
+,{"stream_name":"stdout","time":192.308411441,"data":"Fit and scored layer 3\n"}
+,{"stream_name":"stdout","time":193.107277411,"data":"Fit and scored layer 4\n"}
+,{"stream_name":"stdout","time":193.917615643,"data":"Fit and scored layer 5\n"}
+,{"stream_name":"stdout","time":194.738060307,"data":"Fit and scored layer 6\n"}
+,{"stream_name":"stdout","time":195.540021621,"data":"Fit and scored layer 7\n"}
+,{"stream_name":"stdout","time":196.332816975,"data":"Fit and scored layer 8\n"}
+,{"stream_name":"stdout","time":197.11405334,"data":"Fit and scored layer 9\n"}
+,{"stream_name":"stdout","time":197.951355787,"data":"Fit and scored layer 10\n"}
+,{"stream_name":"stdout","time":198.748705686,"data":"Fit and scored layer 11\n"}
+,{"stream_name":"stdout","time":199.544397268,"data":"Fit and scored layer 12\n"}
+,{"stream_name":"stdout","time":200.337603181,"data":"Fit and scored layer 13\n"}
+,{"stream_name":"stdout","time":201.19870481,"data":"Fit and scored layer 14\n"}
+,{"stream_name":"stdout","time":201.991177484,"data":"Fit and scored layer 15\n"}
+,{"stream_name":"stdout","time":202.764451223,"data":"Fit and scored layer 16\n"}
+,{"stream_name":"stdout","time":203.536569392,"data":"Fit and scored layer 17\n"}
+,{"stream_name":"stdout","time":204.342324343,"data":"Fit and scored layer 18\n"}
+,{"stream_name":"stdout","time":205.150898527,"data":"Fit and scored layer 19\n"}
+,{"stream_name":"stdout","time":205.945311893,"data":"Fit and scored layer 20\n"}
+,{"stream_name":"stdout","time":206.744571644,"data":"Fit and scored layer 21\n"}
+,{"stream_name":"stdout","time":207.560416282,"data":"Fit and scored layer 22\n"}
+,{"stream_name":"stdout","time":208.352800987,"data":"Fit and scored layer 23\n"}
+,{"stream_name":"stdout","time":208.364378919,"data":"Evaluating pca\n"}
+,{"stream_name":"stdout","time":323.071506253,"data":"Replayed test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":323.393529994,"data":"Fitting weighted\n"}
+,{"stream_name":"stdout","time":324.193173882,"data":"Fit and scored layer 0\n"}
+,{"stream_name":"stdout","time":324.942514653,"data":"Fit and scored layer 1\n"}
+,{"stream_name":"stdout","time":325.699599693,"data":"Fit and scored layer 2\n"}
+,{"stream_name":"stdout","time":326.448604465,"data":"Fit and scored layer 3\n"}
+,{"stream_name":"stdout","time":327.209777485,"data":"Fit and scored layer 4\n"}
+,{"stream_name":"stdout","time":327.975843292,"data":"Fit and scored layer 5\n"}
+,{"stream_name":"stdout","time":328.72328514,"data":"Fit and scored layer 6\n"}
+,{"stream_name":"stdout","time":329.468844714,"data":"Fit and scored layer 7\n"}
+,{"stream_name":"stdout","time":330.228012057,"data":"Fit and scored layer 8\n"}
+,{"stream_name":"stdout","time":331.023320569,"data":"Fit and scored layer 9\n"}
+,{"stream_name":"stdout","time":331.790751858,"data":"Fit and scored layer 10\n"}
+,{"stream_name":"stdout","time":332.556716326,"data":"Fit and scored layer 11\n"}
+,{"stream_name":"stdout","time":333.307226802,"data":"Fit and scored layer 12\n"}
+,{"stream_name":"stdout","time":334.058807911,"data":"Fit and scored layer 13\n"}
+,{"stream_name":"stdout","time":334.820532039,"data":"Fit and scored layer 14\n"}
+,{"stream_name":"stdout","time":335.551733619,"data":"Fit and scored layer 15\n"}
+,{"stream_name":"stdout","time":336.297302018,"data":"Fit and scored layer 16\n"}
+,{"stream_name":"stdout","time":337.055533149,"data":"Fit and scored layer 17\n"}
+,{"stream_name":"stdout","time":337.809297228,"data":"Fit and scored layer 18\n"}
+,{"stream_name":"stdout","time":338.569934423,"data":"Fit and scored layer 19\n"}
+,{"stream_name":"stdout","time":339.322845683,"data":"Fit and scored layer 20\n"}
+,{"stream_name":"stdout","time":340.082936872,"data":"Fit and scored layer 21\n"}
+,{"stream_name":"stdout","time":340.830633381,"data":"Fit and scored layer 22\n"}
+,{"stream_name":"stdout","time":341.608702573,"data":"Fit and scored layer 23\n"}
+,{"stream_name":"stdout","time":341.619323598,"data":"Evaluating weighted\n"}
+,{"stream_name":"stdout","time":453.933386151,"data":"Replayed test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":454.245554642,"data":"Fitting skeleton\n"}
+,{"stream_name":"stdout","time":454.922598238,"data":"Fit and scored layer 0\n"}
+,{"stream_name":"stdout","time":455.569326629,"data":"Fit and scored layer 1\n"}
+,{"stream_name":"stdout","time":456.214376497,"data":"Fit and scored layer 2\n"}
+,{"stream_name":"stdout","time":456.860027624,"data":"Fit and scored layer 3\n"}
+,{"stream_name":"stdout","time":457.507709287,"data":"Fit and scored layer 4\n"}
+,{"stream_name":"stdout","time":458.160927877,"data":"Fit and scored layer 5\n"}
+,{"stream_name":"stdout","time":458.813428167,"data":"Fit and scored layer 6\n"}
+,{"stream_name":"stdout","time":459.465611868,"data":"Fit and scored layer 7\n"}
+,{"stream_name":"stdout","time":460.117460158,"data":"Fit and scored layer 8\n"}
+,{"stream_name":"stdout","time":460.781259299,"data":"Fit and scored layer 9\n"}
+,{"stream_name":"stdout","time":461.471559299,"data":"Fit and scored layer 10\n"}
+,{"stream_name":"stdout","time":462.121251149,"data":"Fit and scored layer 11\n"}
+,{"stream_name":"stdout","time":462.764710361,"data":"Fit and scored layer 12\n"}
+,{"stream_name":"stdout","time":463.415526547,"data":"Fit and scored layer 13\n"}
+,{"stream_name":"stdout","time":464.058048063,"data":"Fit and scored layer 14\n"}
+,{"stream_name":"stdout","time":464.697158613,"data":"Fit and scored layer 15\n"}
+,{"stream_name":"stdout","time":465.342060959,"data":"Fit and scored layer 16\n"}
+,{"stream_name":"stdout","time":465.990091964,"data":"Fit and scored layer 17\n"}
+,{"stream_name":"stdout","time":466.63947529,"data":"Fit and scored layer 18\n"}
+,{"stream_name":"stdout","time":467.292311223,"data":"Fit and scored layer 19\n"}
+,{"stream_name":"stdout","time":467.940937294,"data":"Fit and scored layer 20\n"}
+,{"stream_name":"stdout","time":468.593910192,"data":"Fit and scored layer 21\n"}
+,{"stream_name":"stdout","time":469.245829386,"data":"Fit and scored layer 22\n"}
+,{"stream_name":"stdout","time":469.896470392,"data":"Fit and scored layer 23\n"}
+,{"stream_name":"stdout","time":469.905966265,"data":"Evaluating skeleton\n"}
+,{"stream_name":"stdout","time":582.419352203,"data":"Replayed test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":659.429595378,"data":"REPLAY 1\n"}
+,{"stream_name":"stdout","time":735.93797467,"data":"REPLAY 2\n"}
+,{"stream_name":"stdout","time":812.57770536,"data":"REPLAY 3\n"}
+,{"stream_name":"stdout","time":889.175412683,"data":"REPLAY 4\n"}
+,{"stream_name":"stdout","time":965.690192871,"data":"REPLAY 5\n"}
+,{"stream_name":"stdout","time":1042.158876112,"data":"REPLAY 6\n"}
+,{"stream_name":"stdout","time":1118.528477806,"data":"REPLAY 7\n"}
+,{"stream_name":"stderr","time":1120.038468408,"data":"figure audit anchored-comparison: clean\n"}
+,{"stream_name":"stderr","time":1126.747190458,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1126.747219398,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1126.994766365,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1126.994797187,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1127.788800494,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1128.293326352,"data":"[NbConvertApp] Writing 428933 bytes to __results__.html\n"}
+]

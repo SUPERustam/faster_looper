@@ -1,0 +1,2 @@
+arm,batch,context,median_ms_per_step,p95_ms_per_step,tokens_per_second,median_prefill_ms,peak_mib
+dense,1,512,120.56059900001515,125.31034449998515,8.258531410976852,2553.7876569999867,3195.7783203125

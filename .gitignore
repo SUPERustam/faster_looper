@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Study logs are part of the published record on this branch.
+!ouro-anchored-updates/**/*.log

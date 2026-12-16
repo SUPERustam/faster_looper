@@ -1,0 +1,129 @@
+[{"stream_name":"stderr","time":17.342661066,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":17.342698816,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.342704997,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.342709489,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.342713691,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":27.712493969,"data":"Verified weighted optimum, FP32 full-rank recovery and exact rank-zero reuse.\n"}
+,{"stream_name":"stderr","time":36.372617118,"data":"\rFetching 9 files:   0%|          | 0/9 [00:00\u003c?, ?it/s]\rFetching 9 files:  11%|█         | 1/9 [00:00\u003c00:03,  2.08it/s]\rFetching 9 files:  44%|████▍     | 4/9 [00:08\u003c00:11,  2.22s/it]\rFetching 9 files: 100%|██████████| 9/9 [00:08\u003c00:00,  1.08it/s]\n"}
+,{"stream_name":"stdout","time":37.105376982,"data":"Verified /tmp/ouro-anchored-low-rank/data/train-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":37.732709935,"data":"Verified /tmp/ouro-anchored-low-rank/data/validation-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":47.538927615,"data":"Verified /tmp/ouro-anchored-low-rank/data/test-00000-of-00001.parquet\n"}
+,{"stream_name":"stderr","time":75.410339158,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":75.410368882,"data":"I0000 00:00:1797431946.355231       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":86.862244642,"data":"Verified native logits, four-pass trace layout and batched anchor isolation (0.974% max relative logit difference).\n"}
+,{"stream_name":"stdout","time":106.598160367,"data":"REPLAY 1\n"}
+,{"stream_name":"stdout","time":117.045920882,"data":"REPLAY 2\n"}
+,{"stream_name":"stdout","time":127.766199056,"data":"REPLAY 3\n"}
+,{"stream_name":"stdout","time":138.556532365,"data":"REPLAY 4\n"}
+,{"stream_name":"stdout","time":149.094913494,"data":"REPLAY 5\n"}
+,{"stream_name":"stdout","time":159.424271114,"data":"REPLAY 6\n"}
+,{"stream_name":"stdout","time":169.693925486,"data":"REPLAY 7\n"}
+,{"stream_name":"stdout","time":179.775010843,"data":"REPLAY 8\n"}
+,{"stream_name":"stdout","time":190.054000436,"data":"REPLAY 9\n"}
+,{"stream_name":"stdout","time":200.363394434,"data":"REPLAY 10\n"}
+,{"stream_name":"stdout","time":210.776195434,"data":"REPLAY 11\n"}
+,{"stream_name":"stdout","time":221.160327684,"data":"REPLAY 12\n"}
+,{"stream_name":"stdout","time":231.556465366,"data":"REPLAY 13\n"}
+,{"stream_name":"stdout","time":241.869621909,"data":"REPLAY 14\n"}
+,{"stream_name":"stdout","time":252.098940947,"data":"REPLAY 15\n"}
+,{"stream_name":"stdout","time":262.314689872,"data":"REPLAY 16\n"}
+,{"stream_name":"stdout","time":272.511605387,"data":"REPLAY 17\n"}
+,{"stream_name":"stdout","time":282.735363011,"data":"REPLAY 18\n"}
+,{"stream_name":"stdout","time":292.982241112,"data":"REPLAY 19\n"}
+,{"stream_name":"stdout","time":303.360600226,"data":"REPLAY 20\n"}
+,{"stream_name":"stdout","time":313.718301717,"data":"REPLAY 21\n"}
+,{"stream_name":"stdout","time":324.108594289,"data":"REPLAY 22\n"}
+,{"stream_name":"stdout","time":334.496652165,"data":"REPLAY 23\n"}
+,{"stream_name":"stdout","time":344.850918498,"data":"REPLAY 24\n"}
+,{"stream_name":"stdout","time":355.125194822,"data":"REPLAY 25\n"}
+,{"stream_name":"stderr","time":370.381198598,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":370.383546096,"data":"  File \"/kaggle/src/script.py\", line 8, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":370.383567198,"data":"    runpy.run_module('study',run_name='__main__')\n"}
+,{"stream_name":"stderr","time":370.383572408,"data":"    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383576913,"data":"  File \"\u003cfrozen runpy\u003e\", line 234, in run_module\n"}
+,{"stream_name":"stderr","time":370.383581986,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":370.383586283,"data":"  File \"/tmp/tmpl29goe79/study.py\", line 99, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":370.383590613,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stderr","time":370.383595091,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.38359935,"data":"  File \"/tmp/tmpl29goe79/study.py\", line 95, in main\n"}
+,{"stream_name":"stderr","time":370.38360314,"data":"  File \"/tmp/tmpl29goe79/study.py\", line 59, in timing\n"}
+,{"stream_name":"stderr","time":370.383607196,"data":"  File \"/tmp/tmpl29goe79/pilot.py\", line 232, in timed_replay\n"}
+,{"stream_name":"stderr","time":370.383611165,"data":"  File \"/tmp/tmpl29goe79/pilot.py\", line 55, in prefill\n"}
+,{"stream_name":"stderr","time":370.383616002,"data":"  File \"/tmp/tmpl29goe79/ouro.py\", line 55, in forward\n"}
+,{"stream_name":"stderr","time":370.383620059,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":370.383624304,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383628714,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383633032,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":370.383636973,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383641965,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 940, in wrapper\n"}
+,{"stream_name":"stderr","time":370.383646403,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383650838,"data":"  File \"/root/.cache/huggingface/modules/transformers_modules/Ouro-1.4B/modeling_ouro.py\", line 696, in forward\n"}
+,{"stream_name":"stderr","time":370.383655104,"data":"    outputs, hidden_states_list, gate_list = self.model(\n"}
+,{"stream_name":"stderr","time":370.383659336,"data":"                                             ~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":370.383663297,"data":"        input_ids=input_ids,\n"}
+,{"stream_name":"stderr","time":370.383667069,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383671248,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":370.383675888,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":370.383679868,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383683731,"data":"    )\n"}
+,{"stream_name":"stderr","time":370.383697875,"data":"    ^\n"}
+,{"stream_name":"stderr","time":370.38370163,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":370.383705528,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383708887,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383712362,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":370.383716061,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383719603,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1064, in wrapper\n"}
+,{"stream_name":"stderr","time":370.383723283,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383727845,"data":"  File \"/root/.cache/huggingface/modules/transformers_modules/Ouro-1.4B/modeling_ouro.py\", line 594, in forward\n"}
+,{"stream_name":"stderr","time":370.383731335,"data":"    hidden_states = decoder_layer(\n"}
+,{"stream_name":"stderr","time":370.383734441,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":370.383737457,"data":"    ...\u003c7 lines\u003e...\n"}
+,{"stream_name":"stderr","time":370.38374065,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":370.383743963,"data":"    )\n"}
+,{"stream_name":"stderr","time":370.383747618,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 94, in __call__\n"}
+,{"stream_name":"stderr","time":370.383751842,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383755311,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.38375851,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":370.383762049,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383765514,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383769041,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":370.383772435,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383795784,"data":"  File \"/root/.cache/huggingface/modules/transformers_modules/Ouro-1.4B/modeling_ouro.py\", line 404, in forward\n"}
+,{"stream_name":"stderr","time":370.383802327,"data":"    hidden_states, _ = self.self_attn(\n"}
+,{"stream_name":"stderr","time":370.383805852,"data":"                       ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":370.383809654,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":370.383812514,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383823977,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":370.383827356,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":370.383830349,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383833792,"data":"    )\n"}
+,{"stream_name":"stderr","time":370.383837049,"data":"    ^\n"}
+,{"stream_name":"stderr","time":370.383840092,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":370.383843939,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383853695,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383857041,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":370.383860759,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":370.383863885,"data":"  File \"/root/.cache/huggingface/modules/transformers_modules/Ouro-1.4B/modeling_ouro.py\", line 330, in forward\n"}
+,{"stream_name":"stderr","time":370.383867376,"data":"    attn_output, attn_weights = attention_interface(\n"}
+,{"stream_name":"stderr","time":370.383870796,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":370.383874329,"data":"        self,\n"}
+,{"stream_name":"stderr","time":370.383878243,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":370.383882321,"data":"    ...\u003c7 lines\u003e...\n"}
+,{"stream_name":"stderr","time":370.383885793,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":370.383889276,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":370.383892387,"data":"    )\n"}
+,{"stream_name":"stderr","time":370.383895253,"data":"    ^\n"}
+,{"stream_name":"stderr","time":370.383898887,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 83, in sdpa_attention_forward\n"}
+,{"stream_name":"stderr","time":370.383902811,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
+,{"stream_name":"stderr","time":370.383906244,"data":"        query,\n"}
+,{"stream_name":"stderr","time":370.383909262,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":370.383912428,"data":"        **sdpa_kwargs,\n"}
+,{"stream_name":"stderr","time":370.383915536,"data":"    )\n"}
+,{"stream_name":"stderr","time":370.383926167,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 662.81 MiB is free. Including non-PyTorch memory, this process has 13.91 GiB memory in use. Of the allocated memory 12.43 GiB is allocated by PyTorch, and 1.35 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":376.349584778,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":376.349613644,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":376.544059359,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":376.544082924,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":377.283730772,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":377.760963389,"data":"[NbConvertApp] Writing 415021 bytes to __results__.html\n"}
+]

@@ -1,0 +1,8 @@
+[project]
+name = "ouro-kaggle"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "kaggle==2.2.4",
+    "six>=1.17.0",
+]

@@ -1,0 +1,4 @@
+branch: orx/e01-activation-changes-across-recurrent-passes
+commit: 64732fff2e39b419e2f26a95b990d6f7bc5c5fb63f1a90bab7654d18d7044d70
+tree: https://github.com/SUPERustam/faster_looper/tree/64732fff2e39b419e2f26a95b990d6f7bc5c5fb63f1a90bab7654d18d7044d70
+run: not measured

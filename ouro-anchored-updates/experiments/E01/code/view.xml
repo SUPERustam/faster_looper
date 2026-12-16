@@ -1,0 +1,2 @@
+<signal name="pass_four_relative" label="Pass 4 relative FFN input change" digits="3"/>
+<view headline="pass_four_relative"><cells from="changes"/></view>

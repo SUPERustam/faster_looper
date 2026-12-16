@@ -1,0 +1,61 @@
+[{"stream_name":"stderr","time":17.456551855,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":17.456631916,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.4566382,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.45664232,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.456647898,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":28.455788641,"data":"Verified weighted optimum, FP32 full-rank recovery and exact rank-zero reuse.\n"}
+,{"stream_name":"stderr","time":47.202794094,"data":"\rFetching 9 files:   0%|          | 0/9 [00:00\u003c?, ?it/s]\rFetching 9 files:  11%|█         | 1/9 [00:00\u003c00:02,  2.97it/s]\rFetching 9 files:  44%|████▍     | 4/9 [00:18\u003c00:24,  5.00s/it]\rFetching 9 files: 100%|██████████| 9/9 [00:18\u003c00:00,  2.07s/it]\n"}
+,{"stream_name":"stdout","time":47.634332041,"data":"Verified /tmp/ouro-anchored-low-rank/data/train-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":47.922367588,"data":"Verified /tmp/ouro-anchored-low-rank/data/validation-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":48.233367789,"data":"Verified /tmp/ouro-anchored-low-rank/data/test-00000-of-00001.parquet\n"}
+,{"stream_name":"stderr","time":76.78270778,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":76.782740424,"data":"I0000 00:00:1797437666.201755       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":86.086302606,"data":"Chunked prefill relative logit error 1.414%\n"}
+,{"stream_name":"stdout","time":89.451539506,"data":"Verified native logits, four-pass trace layout and batched anchor isolation (0.974% max relative logit difference).\n"}
+,{"stream_name":"stdout","time":98.153862004,"data":"Tracing held-out and calibration prompts\n"}
+,{"stream_name":"stdout","time":139.409819722,"data":"Traced calibration: 16/16 articles\n"}
+,{"stream_name":"stdout","time":160.054843138,"data":"Traced validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":180.429570648,"data":"Traced test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":181.798680757,"data":"Fit and scored layer 0\n"}
+,{"stream_name":"stdout","time":182.585163897,"data":"Fit and scored layer 1\n"}
+,{"stream_name":"stdout","time":183.381493989,"data":"Fit and scored layer 2\n"}
+,{"stream_name":"stdout","time":184.146065512,"data":"Fit and scored layer 3\n"}
+,{"stream_name":"stdout","time":184.913497748,"data":"Fit and scored layer 4\n"}
+,{"stream_name":"stdout","time":185.694376893,"data":"Fit and scored layer 5\n"}
+,{"stream_name":"stdout","time":186.47613248,"data":"Fit and scored layer 6\n"}
+,{"stream_name":"stdout","time":187.240216761,"data":"Fit and scored layer 7\n"}
+,{"stream_name":"stdout","time":188.002607571,"data":"Fit and scored layer 8\n"}
+,{"stream_name":"stdout","time":188.763650837,"data":"Fit and scored layer 9\n"}
+,{"stream_name":"stdout","time":189.527956019,"data":"Fit and scored layer 10\n"}
+,{"stream_name":"stdout","time":190.291073445,"data":"Fit and scored layer 11\n"}
+,{"stream_name":"stdout","time":191.082784105,"data":"Fit and scored layer 12\n"}
+,{"stream_name":"stdout","time":191.855675444,"data":"Fit and scored layer 13\n"}
+,{"stream_name":"stdout","time":192.614898283,"data":"Fit and scored layer 14\n"}
+,{"stream_name":"stdout","time":193.379477734,"data":"Fit and scored layer 15\n"}
+,{"stream_name":"stdout","time":194.147592902,"data":"Fit and scored layer 16\n"}
+,{"stream_name":"stdout","time":194.906489596,"data":"Fit and scored layer 17\n"}
+,{"stream_name":"stdout","time":195.671637525,"data":"Fit and scored layer 18\n"}
+,{"stream_name":"stdout","time":196.432565972,"data":"Fit and scored layer 19\n"}
+,{"stream_name":"stdout","time":197.192614658,"data":"Fit and scored layer 20\n"}
+,{"stream_name":"stdout","time":197.964436453,"data":"Fit and scored layer 21\n"}
+,{"stream_name":"stdout","time":198.730899278,"data":"Fit and scored layer 22\n"}
+,{"stream_name":"stdout","time":199.488096173,"data":"Fit and scored layer 23\n"}
+,{"stream_name":"stdout","time":240.384322149,"data":"Replayed test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":280.587861087,"data":"Replayed test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":299.226535947,"data":"REPLAY 1\n"}
+,{"stream_name":"stdout","time":317.976977347,"data":"REPLAY 2\n"}
+,{"stream_name":"stdout","time":336.79171245,"data":"REPLAY 3\n"}
+,{"stream_name":"stdout","time":355.529837508,"data":"REPLAY 4\n"}
+,{"stream_name":"stdout","time":374.195128906,"data":"REPLAY 5\n"}
+,{"stream_name":"stdout","time":392.900629478,"data":"REPLAY 6\n"}
+,{"stream_name":"stdout","time":411.610334055,"data":"REPLAY 7\n"}
+,{"stream_name":"stderr","time":412.746424751,"data":"FIGURE AUDIT allocation-comparison: 1 problem(s) — fix before using\n"}
+,{"stream_name":"stderr","time":412.746450948,"data":"  - an axes has no y label\n"}
+,{"stream_name":"stderr","time":413.108848592,"data":"figure audit layer-ranks: clean\n"}
+,{"stream_name":"stderr","time":419.44500401,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":419.445042991,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":419.65442376,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":419.654449065,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":420.419052461,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":420.968526269,"data":"[NbConvertApp] Writing 435072 bytes to __results__.html\n"}
+]

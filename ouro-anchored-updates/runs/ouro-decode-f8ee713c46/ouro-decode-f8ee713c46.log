@@ -1,0 +1,75 @@
+[{"stream_name":"stderr","time":17.427235157,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":17.427299732,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.42730717,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.42731171,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.427315493,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":28.139363058,"data":"Verified weighted optimum, FP32 full-rank recovery and exact rank-zero reuse.\n"}
+,{"stream_name":"stderr","time":36.721021974,"data":"\rFetching 9 files:   0%|          | 0/9 [00:00\u003c?, ?it/s]\rFetching 9 files:  11%|█         | 1/9 [00:00\u003c00:02,  2.92it/s]\rFetching 9 files:  44%|████▍     | 4/9 [00:08\u003c00:11,  2.24s/it]\rFetching 9 files: 100%|██████████| 9/9 [00:08\u003c00:00,  1.07it/s]\n"}
+,{"stream_name":"stdout","time":37.429123865,"data":"Verified /tmp/ouro-anchored-low-rank/data/train-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":37.838694287,"data":"Verified /tmp/ouro-anchored-low-rank/data/validation-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":38.231099766,"data":"Verified /tmp/ouro-anchored-low-rank/data/test-00000-of-00001.parquet\n"}
+,{"stream_name":"stderr","time":74.998411803,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":74.998442677,"data":"I0000 00:00:1797437988.841409       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":83.944115158,"data":"Chunked prefill relative logit error 1.414%\n"}
+,{"stream_name":"stdout","time":87.267730459,"data":"Verified native logits, four-pass trace layout and batched anchor isolation (0.974% max relative logit difference).\n"}
+,{"stream_name":"stdout","time":96.118169194,"data":"Tracing held-out and calibration prompts\n"}
+,{"stream_name":"stdout","time":138.020470226,"data":"Traced calibration: 16/16 articles\n"}
+,{"stream_name":"stdout","time":158.635502707,"data":"Traced validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":179.176765568,"data":"Traced test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":180.459619329,"data":"Fit and scored layer 0\n"}
+,{"stream_name":"stdout","time":181.193672428,"data":"Fit and scored layer 1\n"}
+,{"stream_name":"stdout","time":181.92201969,"data":"Fit and scored layer 2\n"}
+,{"stream_name":"stdout","time":182.654889057,"data":"Fit and scored layer 3\n"}
+,{"stream_name":"stdout","time":183.39684427,"data":"Fit and scored layer 4\n"}
+,{"stream_name":"stdout","time":184.183016019,"data":"Fit and scored layer 5\n"}
+,{"stream_name":"stdout","time":184.905576518,"data":"Fit and scored layer 6\n"}
+,{"stream_name":"stdout","time":185.642513477,"data":"Fit and scored layer 7\n"}
+,{"stream_name":"stdout","time":186.372059153,"data":"Fit and scored layer 8\n"}
+,{"stream_name":"stdout","time":187.095439206,"data":"Fit and scored layer 9\n"}
+,{"stream_name":"stdout","time":187.808731087,"data":"Fit and scored layer 10\n"}
+,{"stream_name":"stdout","time":188.515665886,"data":"Fit and scored layer 11\n"}
+,{"stream_name":"stdout","time":189.23163784,"data":"Fit and scored layer 12\n"}
+,{"stream_name":"stdout","time":189.95790885,"data":"Fit and scored layer 13\n"}
+,{"stream_name":"stdout","time":190.698557941,"data":"Fit and scored layer 14\n"}
+,{"stream_name":"stdout","time":191.428559629,"data":"Fit and scored layer 15\n"}
+,{"stream_name":"stdout","time":192.140599613,"data":"Fit and scored layer 16\n"}
+,{"stream_name":"stdout","time":192.875094678,"data":"Fit and scored layer 17\n"}
+,{"stream_name":"stdout","time":193.633684264,"data":"Fit and scored layer 18\n"}
+,{"stream_name":"stdout","time":194.397597752,"data":"Fit and scored layer 19\n"}
+,{"stream_name":"stdout","time":195.115775166,"data":"Fit and scored layer 20\n"}
+,{"stream_name":"stdout","time":195.832947596,"data":"Fit and scored layer 21\n"}
+,{"stream_name":"stdout","time":196.560051132,"data":"Fit and scored layer 22\n"}
+,{"stream_name":"stdout","time":197.284483554,"data":"Fit and scored layer 23\n"}
+,{"stream_name":"stdout","time":259.582513379,"data":"Replayed test: 8/32 articles\n"}
+,{"stream_name":"stdout","time":320.088716525,"data":"Replayed test: 16/32 articles\n"}
+,{"stream_name":"stdout","time":380.325221275,"data":"Replayed test: 24/32 articles\n"}
+,{"stream_name":"stdout","time":440.685765261,"data":"Replayed test: 32/32 articles\n"}
+,{"stream_name":"stdout","time":459.66597776,"data":"REPLAY 1\n"}
+,{"stream_name":"stdout","time":478.277599621,"data":"REPLAY 2\n"}
+,{"stream_name":"stdout","time":497.057224539,"data":"REPLAY 3\n"}
+,{"stream_name":"stdout","time":515.637641561,"data":"REPLAY 4\n"}
+,{"stream_name":"stdout","time":534.302534314,"data":"REPLAY 5\n"}
+,{"stream_name":"stdout","time":552.940550719,"data":"REPLAY 6\n"}
+,{"stream_name":"stdout","time":571.654039427,"data":"REPLAY 7\n"}
+,{"stream_name":"stdout","time":764.400884144,"data":"REPLAY 8\n"}
+,{"stream_name":"stdout","time":957.370240725,"data":"REPLAY 9\n"}
+,{"stream_name":"stdout","time":1150.327337817,"data":"REPLAY 10\n"}
+,{"stream_name":"stdout","time":1343.055600293,"data":"REPLAY 11\n"}
+,{"stream_name":"stdout","time":1535.959149037,"data":"REPLAY 12\n"}
+,{"stream_name":"stdout","time":1729.032576552,"data":"REPLAY 13\n"}
+,{"stream_name":"stdout","time":1921.548635464,"data":"REPLAY 14\n"}
+,{"stream_name":"stdout","time":1982.130130357,"data":"REPLAY 15\n"}
+,{"stream_name":"stdout","time":2042.430598572,"data":"REPLAY 16\n"}
+,{"stream_name":"stdout","time":2102.70342327,"data":"REPLAY 17\n"}
+,{"stream_name":"stdout","time":2162.940521859,"data":"REPLAY 18\n"}
+,{"stream_name":"stdout","time":2223.190062637,"data":"REPLAY 19\n"}
+,{"stream_name":"stdout","time":2283.622940718,"data":"REPLAY 20\n"}
+,{"stream_name":"stdout","time":2344.169133125,"data":"REPLAY 21\n"}
+,{"stream_name":"stderr","time":2345.330538382,"data":"figure audit confirmation: clean\n"}
+,{"stream_name":"stderr","time":2351.226371011,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2351.226418052,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2351.427030795,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2351.427057023,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2352.171733564,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2352.656533833,"data":"[NbConvertApp] Writing 433439 bytes to __results__.html\n"}
+]

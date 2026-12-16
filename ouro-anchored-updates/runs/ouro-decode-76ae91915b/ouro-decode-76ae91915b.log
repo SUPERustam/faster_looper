@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":20.74398933,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":20.744039802,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.744047398,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.744052348,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.744056558,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":34.835589775,"data":"Verified weighted optimum, FP32 full-rank recovery and exact rank-zero reuse.\n"}
+,{"stream_name":"stderr","time":54.434502261,"data":"\rFetching 9 files:   0%|          | 0/9 [00:00\u003c?, ?it/s]\rFetching 9 files:  11%|█         | 1/9 [00:00\u003c00:03,  2.16it/s]\rFetching 9 files:  44%|████▍     | 4/9 [00:19\u003c00:25,  5.17s/it]\rFetching 9 files: 100%|██████████| 9/9 [00:19\u003c00:00,  2.14s/it]\n"}
+,{"stream_name":"stdout","time":55.295610895,"data":"Verified /tmp/ouro-anchored-low-rank/data/train-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":55.9375755,"data":"Verified /tmp/ouro-anchored-low-rank/data/validation-00000-of-00001.parquet\n"}
+,{"stream_name":"stdout","time":56.652095927,"data":"Verified /tmp/ouro-anchored-low-rank/data/test-00000-of-00001.parquet\n"}
+,{"stream_name":"stderr","time":89.467103018,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":89.467132816,"data":"I0000 00:00:1797437125.718333       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":100.415511236,"data":"Chunked prefill relative logit error 1.414%\n"}
+,{"stream_name":"stdout","time":103.830325267,"data":"Verified native logits, four-pass trace layout and batched anchor isolation (0.974% max relative logit difference).\n"}
+,{"stream_name":"stdout","time":112.713030881,"data":"Tracing held-out and calibration prompts\n"}
+,{"stream_name":"stdout","time":154.870231477,"data":"Traced calibration: 16/16 articles\n"}
+,{"stream_name":"stdout","time":175.573243791,"data":"Traced validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":196.493667228,"data":"Traced test: 8/8 articles\n"}
+,{"stream_name":"stdout","time":197.839069238,"data":"Fit and scored layer 0\n"}
+,{"stream_name":"stdout","time":198.58320588,"data":"Fit and scored layer 1\n"}
+,{"stream_name":"stdout","time":199.316911011,"data":"Fit and scored layer 2\n"}
+,{"stream_name":"stdout","time":200.062293112,"data":"Fit and scored layer 3\n"}
+,{"stream_name":"stdout","time":200.798357477,"data":"Fit and scored layer 4\n"}
+,{"stream_name":"stdout","time":201.526914429,"data":"Fit and scored layer 5\n"}
+,{"stream_name":"stdout","time":202.261261154,"data":"Fit and scored layer 6\n"}
+,{"stream_name":"stdout","time":202.991983888,"data":"Fit and scored layer 7\n"}
+,{"stream_name":"stdout","time":203.772146191,"data":"Fit and scored layer 8\n"}
+,{"stream_name":"stdout","time":204.492457201,"data":"Fit and scored layer 9\n"}
+,{"stream_name":"stdout","time":205.203644199,"data":"Fit and scored layer 10\n"}
+,{"stream_name":"stdout","time":205.924389,"data":"Fit and scored layer 11\n"}
+,{"stream_name":"stdout","time":206.652911488,"data":"Fit and scored layer 12\n"}
+,{"stream_name":"stdout","time":207.385953676,"data":"Fit and scored layer 13\n"}
+,{"stream_name":"stdout","time":208.116896302,"data":"Fit and scored layer 14\n"}
+,{"stream_name":"stdout","time":208.838044945,"data":"Fit and scored layer 15\n"}
+,{"stream_name":"stdout","time":209.565568566,"data":"Fit and scored layer 16\n"}
+,{"stream_name":"stdout","time":210.291608951,"data":"Fit and scored layer 17\n"}
+,{"stream_name":"stdout","time":211.016048596,"data":"Fit and scored layer 18\n"}
+,{"stream_name":"stdout","time":211.738241166,"data":"Fit and scored layer 19\n"}
+,{"stream_name":"stdout","time":212.469400484,"data":"Fit and scored layer 20\n"}
+,{"stream_name":"stdout","time":213.204242167,"data":"Fit and scored layer 21\n"}
+,{"stream_name":"stdout","time":213.96959332,"data":"Fit and scored layer 22\n"}
+,{"stream_name":"stdout","time":214.689190282,"data":"Fit and scored layer 23\n"}
+,{"stream_name":"stdout","time":276.778001487,"data":"Replayed validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":338.045351221,"data":"Replayed validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":399.943175869,"data":"Replayed validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":463.042089089,"data":"Replayed validation: 8/8 articles\n"}
+,{"stream_name":"stdout","time":496.407647986,"data":"REPLAY 1\n"}
+,{"stream_name":"stdout","time":529.353175888,"data":"REPLAY 2\n"}
+,{"stream_name":"stdout","time":562.563969235,"data":"REPLAY 3\n"}
+,{"stream_name":"stdout","time":595.556972248,"data":"REPLAY 4\n"}
+,{"stream_name":"stdout","time":629.076058217,"data":"REPLAY 5\n"}
+,{"stream_name":"stdout","time":662.605277626,"data":"REPLAY 6\n"}
+,{"stream_name":"stdout","time":696.148483509,"data":"REPLAY 7\n"}
+,{"stream_name":"stderr","time":697.473289121,"data":"FIGURE AUDIT pass-comparison: 1 problem(s) — fix before using\n"}
+,{"stream_name":"stderr","time":697.473358027,"data":"  - an axes has no y label\n"}
+,{"stream_name":"stderr","time":705.731918305,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":705.7319471,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":706.005235141,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":706.005262871,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":706.868069369,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":707.401768631,"data":"[NbConvertApp] Writing 431271 bytes to __results__.html\n"}
+]

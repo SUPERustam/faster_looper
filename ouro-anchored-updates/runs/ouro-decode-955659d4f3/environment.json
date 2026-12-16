@@ -1,0 +1,9 @@
+{
+  "gpu": "Tesla T4",
+  "dtype": "torch.bfloat16",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.56.2",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "data": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 7
+}
