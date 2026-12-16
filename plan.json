@@ -1,1 +1,1 @@
-{"plan":[{"phase":"submit"},{"phase":"kaggle"},{"phase":"collect","of":1,"unit":"bundle"}]}
+{"plan":[{"phase":"submit","of":1,"unit":"script"},{"phase":"kaggle","of":75,"unit":"replays"},{"phase":"collect","of":1,"unit":"bundle"}]}

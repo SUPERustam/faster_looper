@@ -11,7 +11,7 @@ try:
 except Exception:
     from contextlib import nullcontext
     class Silent:
-        def progress(self): return nullcontext(self)
+        def progress(self, **kwargs): return nullcontext(self)
         def phase(self, *args, **kwargs): return nullcontext(self)
         def row(self, *args, **kwargs): pass
         def step(self, *args, **kwargs): pass
@@ -23,7 +23,7 @@ def package(folder, kernel):
                ('check.py','data.py','ouro.py','projection.py','pilot.py','study.py','charts.py','orx_figstyle.py')}
     code = f"""import sys, subprocess, runpy, tempfile
 from pathlib import Path
-subprocess.check_call([sys.executable,'-m','pip','install','-q','transformers==4.57.3'])
+subprocess.check_call([sys.executable,'-m','pip','install','-q','transformers==4.56.2'])
 with tempfile.TemporaryDirectory() as source:
     for name, body in {sources!r}.items():
         (Path(source)/name).write_text(body)
@@ -42,19 +42,33 @@ def main():
     from kaggle import api
     slug = 'ouro-decode-' + uuid.uuid4().hex[:10]
     kernel = api.config_values['username'] + '/' + slug
-    with orx.progress() as run:
-        with run.phase('submit'), tempfile.TemporaryDirectory() as tmp:
+    with orx.progress(phase='submit', total=1, unit='script') as run:
+        with tempfile.TemporaryDirectory() as tmp:
             package(Path(tmp), kernel)
             response = api.kernels_push(tmp)
             if not response or response.error:
                 raise RuntimeError(getattr(response, 'error', 'Submission failed'))
             print('https://www.kaggle.com/code/' + kernel, flush=True)
-        with run.phase('kaggle'):
+        run.step(1)
+        with run.phase('kaggle', total=75, unit='replays') as progress:
+            done = 0
             while True:
                 time.sleep(30)
                 status = api.kernels_status(kernel)
                 print(status.status.name, flush=True)
+                try:
+                    lines = json.loads(api.kernels_logs(kernel))
+                    for line in lines:
+                        msg = line['data'].strip()
+                        if msg.startswith('REPLAY ') and int(msg[7:]) > done:
+                            done = int(msg[7:])
+                            progress.step(done)
+                    if status.status.name == 'ERROR':
+                        print(''.join(line['data'] for line in lines[-35:]), flush=True)
+                except Exception as exc:
+                    print('Log unavailable:', type(exc).__name__, flush=True)
                 if status.status.name == 'COMPLETE':
+                    progress.step(75)
                     break
                 if status.status.name not in ('QUEUED', 'RUNNING', 'NEW_SCRIPT'):
                     raise RuntimeError(status.failure_message or status.status.name)

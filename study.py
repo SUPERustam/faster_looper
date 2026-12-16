@@ -51,7 +51,7 @@ def timing(model, tokenizer, variants):
         if len(tokens) >= 8256:
             break
     rows, raw = [], []
-    for batch, context in [(1,512), (1,8192), (4,512)]:
+    for case, (batch, context) in enumerate([(1,512), (1,8192), (4,512)]):
         ids = torch.tensor(tokens[:batch*(context+64)], device=DEVICE).reshape(batch,-1)
         for repeat in range(-5,20):
             for name, factory in (variants if repeat%2==0 else variants[::-1]):
@@ -60,7 +60,7 @@ def timing(model, tokenizer, variants):
                 if repeat >= 0:
                     raw.append(dict(arm=name, batch=batch, context=context, repeat=repeat,
                                     prefill_ms=pre, token_ms=times, peak_mib=peak))
-            print(batch, context, repeat, flush=True)
+            print(f'REPLAY {case*25+repeat+6}', flush=True)
         for name,_ in variants:
             samples = [r for r in raw if (r['arm'],r['batch'],r['context'])==(name,batch,context)]
             t = np.array([r['token_ms'] for r in samples])
