@@ -16,7 +16,7 @@ Hold rank and targeted layers fixed. Test pass four, two and three individually.
 
 Compare the combined error to the individual errors. Interactions can make a schedule perform differently from the sum of its parts.
 
-## Evidence
+## Tesla T4 screen
 
 On a Tesla T4 in BF16, every single-pass correction was slower than dense decoding. Pass two was least sensitive on this 128-token validation panel.
 
@@ -36,6 +36,12 @@ In this panel, pass-two reuse alone scored 9.99 perplexity, compared with 10.73 
 
 [Raw timings](../../runs/ouro-decode-76ae91915b/timing-raw.json) · [Pass-two quality](../../runs/ouro-decode-76ae91915b/quality-pass-2.csv) · [Pass-three quality](../../runs/ouro-decode-76ae91915b/quality-pass-3.csv) · [Pass-four quality](../../runs/ouro-decode-76ae91915b/quality-pass-4.csv) · [Combined quality](../../runs/ouro-decode-76ae91915b/quality-passes-2-4.csv) · [PDF](../../runs/ouro-decode-76ae91915b/pass-comparison.pdf)
 
-[Study index](../../README.md) · [Shared protocol](../../protocol.md)
+## Evidence from two H100s on JH
 
-Code that ran is in [code/](code/). The recorded commit is in [SOURCE.md](SOURCE.md).
+At rank 256, correcting only pass 2 gave the lowest validation perplexity among the seven schedules, 11.24. Pass 3 alone gave 12.15, pass 4 alone 30.32 and all three later passes 5,408.41. All 36 alternatives missed the 1% limit. The pass-2 candidate advanced to E10 under the exploratory minimum-KL rule.
+
+[Local projection errors](../../runs/e05-e10-d60g2mcf/validation-local.csv) · [Validation quality](../../runs/e05-e10-d60g2mcf/validation-quality.csv) · [Validation timing](../../runs/e05-e10-d60g2mcf/validation-timing.csv) · [Held-out comparison](../E10/README.md)
+
+[T4 code](code/) · [T4 commit](SOURCE.md) · [Shared H100 commit and run](../../commits.md)
+
+[Study index](../../README.md) · [Shared protocol](../../protocol.md)

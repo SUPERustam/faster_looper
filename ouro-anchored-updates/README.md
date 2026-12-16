@@ -1,6 +1,6 @@
 # Can Ouro reuse the first pass?
 
-Follow a single token through four visits to the same stack. After the dense baseline, the next experiment round starts at E05. E01–E04 are skipped. The Kaggle benchmark round is complete. [Conclusions](conclusions.md) · [Final comparison CSV](comparison.csv) · [Commit index](commits.md)
+Follow a single token through four visits to the same stack. E01–E04 are skipped. The Tesla T4 chapters and the two-H100 screen are both in this record. [Conclusions](conclusions.md) · [T4 comparison](comparison.csv) · [Commits](commits.md) · [Two-H100 comparison](experiments/E10/README.md)
 
 [Research note](https://chatgpt.com/share/6b167b77-c460-83ed-92e7-22d682313dd1) · [Pinned model](https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1) · [Protocol](protocol.md)
 

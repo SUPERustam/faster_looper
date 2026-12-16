@@ -1,0 +1,13 @@
+{
+  "reason": "no candidate within +1% perplexity, exploratory minimum validation KL",
+  "selected": {
+    "name": "passes-2",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      2
+    ],
+    "allocation": [],
+    "depth": 4
+  }
+}

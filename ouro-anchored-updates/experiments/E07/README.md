@@ -18,31 +18,9 @@ The diagram shows the covariance-based derivation of the output-weighted objecti
 
 Compare input PCA, output-weighted fitting, and the skeleton variant at matched ranks on identical held-out tokens. Measure local projection error, next-token KL and perplexity after rollout, and paired decode latency.
 
-## First Kaggle screen
+## Tesla T4 screen
 
-Two Kaggle jobs compare direct and anchored output-weighted factors. The anchored job also tests a skeleton basis built from projected calibration columns. Compare latency against the dense control within each notebook. The shared screen uses 16 calibration, 8 validation and 8 test articles and times 32 decoded steps at batch one after 512 prompt tokens.
-
-## Evidence
-
-The first screen used one Tesla T4 in BF16. Dense median decode time was 125.95 ms/token at batch one after 512 cached tokens. Quality was evaluated on 128 held-out WikiText-2 tokens. Latency came from five matched 32-token rounds after two warm-ups.
-
-| Candidate | Rank | Median decode (ms/token) | Held-out perplexity |
-|---|---:|---:|---:|
-| Dense | — | 125.95 | 11.59 |
-| Anchor only | 0 | 122.03 | 107.51 |
-| Anchored PCA | 32 | 148.55 | 474.38 |
-| Anchored output weighting | 32 | 148.13 | 1,180.92 |
-| Anchored skeleton | 32 | 149.10 | 837.66 |
-
-![Projection error and quality versus latency](../../runs/ouro-decode-0c32aac3ef/anchored-comparison.svg)
-
-*Left shows median relative RMS across 72 layer/pass cells at each rank. Right shows mean next-token KL over 128 held-out tokens. The dashed line marks dense latency. This is one GPU session and one seed.*
-
-Across ranks 32, 128 and 256, all nine corrections ran 17.2–18.6% slower than the dense control. The output-weighted rank-256 fit had the lowest median local projection error (0.465). Rank-32 PCA gave the lowest end-to-end perplexity among the corrections. A dense-state projection error cannot account for changes that accumulate during autoregressive decoding. This benchmark does not isolate the runtime cost of the residual threshold or any other single operation.
-
-[Raw timing](../../runs/ouro-decode-0c32aac3ef/timing-raw.json) · [Summary CSV](../../runs/ouro-decode-0c32aac3ef/timing.csv) · [PCA quality](../../runs/ouro-decode-0c32aac3ef/quality-pca.csv) · [Weighted quality](../../runs/ouro-decode-0c32aac3ef/quality-weighted.csv) · [Skeleton quality](../../runs/ouro-decode-0c32aac3ef/quality-skeleton.csv) · [PDF](../../runs/ouro-decode-0c32aac3ef/anchored-comparison.pdf)
-
-## Direct output-weighted control
+The anchored comparison shared with E06 is reported in [that chapter](../E06/README.md). This chapter adds the separate direct output-weighted control.
 
 | Rank | Median decode (ms/token) | Latency vs. dense | Median local relative RMS | Held-out perplexity |
 |---:|---:|---:|---:|---:|
@@ -59,6 +37,14 @@ At every rank, direct weighting reduced local error relative to direct PCA while
 
 [Raw timing](../../runs/ouro-decode-9f4d22340a/timing-raw.json) · [Quality CSV](../../runs/ouro-decode-9f4d22340a/quality-weighted.csv) · [Projection errors](../../runs/ouro-decode-9f4d22340a/projection-weighted.csv)
 
-[Study index](../../README.md) · [Shared protocol](../../protocol.md)
+## Evidence from two H100s on JH
 
-Code that ran is in [code/](code/). The recorded commit is in [SOURCE.md](SOURCE.md).
+Output weighting reached 46.20% pooled validation projection error at rank 64, close to the 46.36% of direct compression at rank 128. This is a local rank advantage at one error level. In the full validation rollout, even rank 1,024 gave perplexity of 680.68 with output weighting and 2,628.70 with skeleton selection. The dense reference was 8.60.
+
+The local percentages use the square root of total squared error divided by total dense output energy, pooled over 24 layers and passes 2–4.
+
+[Local projection errors](../../runs/e05-e10-d60g2mcf/validation-local.csv) · [Validation quality](../../runs/e05-e10-d60g2mcf/validation-quality.csv) · [Validation timing](../../runs/e05-e10-d60g2mcf/validation-timing.csv) · [Held-out comparison](../E10/README.md)
+
+[T4 code](code/) · [T4 commit](SOURCE.md) · [Shared H100 commit and run](../../commits.md)
+
+[Study index](../../README.md) · [Shared protocol](../../protocol.md)

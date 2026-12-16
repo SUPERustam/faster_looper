@@ -17,8 +17,6 @@ Pool passes 2–4 within each layer. Diagonalize the uncentered FP32 moment $Z^T
 Find ranks reaching 90%, 95% and 99% energy. Compare held-out projection error at matched ranks. A fast energy rise can still hide a direction amplified by the weight matrix.
 
 ## Evidence
-Pending Kaggle measurements. Planned figure — Energy versus rank, per-layer effective rank and held-out error curves.
+Skipped before implementation. [SOURCE.md](SOURCE.md)
 
 [Study index](../../README.md) · [Shared protocol](../../protocol.md)
-
-This chapter was skipped before a branch existed. [SOURCE.md](SOURCE.md)

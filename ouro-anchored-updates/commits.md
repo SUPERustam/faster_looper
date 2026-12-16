@@ -1,6 +1,6 @@
 # Recorded commits
 
-Each `code/` directory is the project source at the commit that ran. The `orx/*` branches keep that history and are not changed by this record. Runs stay in one [runs](runs) directory when more than one chapter cites them.
+Each `code/` directory preserves the corresponding experiment commit. E01 has source only. The two-H100 study has a separate source revision recorded below. The `orx/*` branches keep that history and are not changed by this record. Runs stay in one [runs](runs) directory when more than one chapter cites them.
 
 | Experiment | Branch | Commit | Run |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Each `code/` directory is the project source at the commit that ran. The `orx/*`
 | [E09](experiments/E09/README.md) | `orx/e09-matched-budget-layer-allocation` | [`220e76e4d94ac40c0a01c9277b48b305c9d2b59e87f16c1b8c5b338535be32fd`](https://github.com/SUPERustam/faster_looper/tree/220e76e4d94ac40c0a01c9277b48b305c9d2b59e87f16c1b8c5b338535be32fd) | [ouro-decode-0627a8246b](runs/ouro-decode-0627a8246b) |
 | [E09b](experiments/E09b/README.md) | `orx/e09b-nonuniform-allocation-at-mean-rank-64` | [`a3e5d90e5d1e203c2e75708c7d29a88d8250af54bb5c7e60ee27cbefd5237fbf`](https://github.com/SUPERustam/faster_looper/tree/a3e5d90e5d1e203c2e75708c7d29a88d8250af54bb5c7e60ee27cbefd5237fbf) | [ouro-decode-00f1b51e68](runs/ouro-decode-00f1b51e68) |
 | [E10](experiments/E10/README.md) | `orx/e10-pass-two-end-to-end-confirmation` | [`93e2515967dc10ab0dff38257ee6a943a43abea12f08f7c1aa0d9d05f85450aa`](https://github.com/SUPERustam/faster_looper/tree/93e2515967dc10ab0dff38257ee6a943a43abea12f08f7c1aa0d9d05f85450aa) | [ouro-decode-f8ee713c46](runs/ouro-decode-f8ee713c46) |
+| E05–E10, two H100s | `orx/e05-e10-ouro-matched-inference-on-two-jh-h100s` | `826e24b7f6316896bbf7cc49726794ab6b50bf4cadb2cae229563da850276dce` | [e05-e10-d60g2mcf](runs/e05-e10-d60g2mcf) |
 
 The E06 chapter and the early comparison in the E07 chapter both cite `ouro-decode-0c32aac3ef`. That run compared anchored PCA, output-weighted factors, and the skeleton basis. `ouro-decode-9f4d22340a` is the separate direct-control run on the E07 branch.
 

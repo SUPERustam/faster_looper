@@ -16,11 +16,10 @@ Fit an input PCA basis per layer on uncentered calibration activations from pass
 
 Read the smallest rank that meets an error threshold. This control determines how much improvement could come from ordinary activation compression.
 
-## First Kaggle screen
+## Tesla T4 screen
 
-The first Kaggle screen uses model-dtype input PCA at ranks 32, 128 and 256. It modifies passes 2–4 and includes a dense control in every timing round. The shared screen uses 16 calibration, 8 validation and 8 test articles and times 32 decoded steps at batch one after 512 prompt tokens.
+The first T4 screen uses model-dtype input PCA at ranks 32, 128 and 256. It modifies passes 2–4 and includes a dense control in every timing round. The shared screen uses 16 calibration, 8 validation and 8 test articles and times 32 decoded steps at batch one after 512 prompt tokens.
 
-## Evidence
 All three direct PCA ranks were slower than dense Ouro on this Tesla T4 BF16 run. Lower local projection error at higher rank coincided with worse held-out perplexity when the approximation was applied across all 24 layers in passes 2–4.
 
 | Arm | Median decode (ms/token) | Change vs. dense (95% interval) | Median local relative RMS error | Held-out perplexity | Top-1 agreement |
@@ -38,6 +37,12 @@ The layer-local test starts each projection from a dense state. In the full deco
 
 [Figure PDF](../../runs/ouro-decode-08e5af800e/direct-comparison.pdf) · [Timing CSV](../../runs/ouro-decode-08e5af800e/timing.csv) · [Raw timing](../../runs/ouro-decode-08e5af800e/timing-raw.json) · [Held-out quality](../../runs/ouro-decode-08e5af800e/quality-pca.csv) · [Projection errors](../../runs/ouro-decode-08e5af800e/projection-pca.csv)
 
-[Study index](../../README.md) · [Shared protocol](../../protocol.md)
+## Evidence from two H100s on JH
 
-Code that ran is in [code/](code/). The recorded commit is in [SOURCE.md](SOURCE.md).
+Direct compression across passes 2–4 was inaccurate even at rank 1,024. Its validation perplexity was 983.19 against 8.60 for dense decoding. On the 512-token validation workload the median rose from 48.98 to 50.03 ms/token. The E10 direct control is a separate, narrower intervention on pass 2 only.
+
+[Local projection errors](../../runs/e05-e10-d60g2mcf/validation-local.csv) · [Validation quality](../../runs/e05-e10-d60g2mcf/validation-quality.csv) · [Validation timing](../../runs/e05-e10-d60g2mcf/validation-timing.csv) · [Held-out comparison](../E10/README.md)
+
+[T4 code](code/) · [T4 commit](SOURCE.md) · [Shared H100 commit and run](../../commits.md)
+
+[Study index](../../README.md) · [Shared protocol](../../protocol.md)

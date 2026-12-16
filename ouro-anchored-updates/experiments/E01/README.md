@@ -17,8 +17,8 @@ Capture post-attention normalized FFN inputs at each physical layer. For every t
 Read each heatmap column as one pass. A dark band across a layer suggests a repeatable change. Inspect the distribution across prompts to see whether a few outliers created it. Small magnitude alone says little about rank.
 
 ## Evidence
-Pending Kaggle measurements. The first run will report relative change and cosine similarity as layer-by-pass heatmaps, backed by per-article summaries. It samples 32 training, 16 validation and 16 test articles. Each article contributes 64 teacher-forced decode steps.
+Skipped. The planned analysis would report relative change and cosine similarity as layer-by-pass heatmaps, backed by per-article summaries. It samples 32 training, 16 validation and 16 test articles. Each article contributes 64 teacher-forced decode steps.
+
+[Code](code/) · [Commit](SOURCE.md)
 
 [Study index](../../README.md) · [Shared protocol](../../protocol.md)
-
-Code that ran is in [code/](code/). The recorded commit is in [SOURCE.md](SOURCE.md).

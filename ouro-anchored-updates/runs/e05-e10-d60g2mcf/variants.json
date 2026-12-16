@@ -1,0 +1,462 @@
+[
+  {
+    "name": "dense",
+    "method": "dense",
+    "rank": 0,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "anchor",
+    "method": "anchor",
+    "rank": 0,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "direct-16",
+    "method": "direct",
+    "rank": 16,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "direct-32",
+    "method": "direct",
+    "rank": 32,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "direct-64",
+    "method": "direct",
+    "rank": 64,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "direct-128",
+    "method": "direct",
+    "rank": 128,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "direct-256",
+    "method": "direct",
+    "rank": 256,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "direct-512",
+    "method": "direct",
+    "rank": 512,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "direct-1024",
+    "method": "direct",
+    "rank": 1024,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "pca-16",
+    "method": "pca",
+    "rank": 16,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "pca-32",
+    "method": "pca",
+    "rank": 32,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "pca-64",
+    "method": "pca",
+    "rank": 64,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "pca-128",
+    "method": "pca",
+    "rank": 128,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "pca-256",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "pca-512",
+    "method": "pca",
+    "rank": 512,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "pca-1024",
+    "method": "pca",
+    "rank": 1024,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "weighted-16",
+    "method": "weighted",
+    "rank": 16,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "weighted-32",
+    "method": "weighted",
+    "rank": 32,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "weighted-64",
+    "method": "weighted",
+    "rank": 64,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "weighted-128",
+    "method": "weighted",
+    "rank": 128,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "weighted-256",
+    "method": "weighted",
+    "rank": 256,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "weighted-512",
+    "method": "weighted",
+    "rank": 512,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "weighted-1024",
+    "method": "weighted",
+    "rank": 1024,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "skeleton-16",
+    "method": "skeleton",
+    "rank": 16,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "skeleton-32",
+    "method": "skeleton",
+    "rank": 32,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "skeleton-64",
+    "method": "skeleton",
+    "rank": 64,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "skeleton-128",
+    "method": "skeleton",
+    "rank": 128,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "skeleton-256",
+    "method": "skeleton",
+    "rank": 256,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "skeleton-512",
+    "method": "skeleton",
+    "rank": 512,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "skeleton-1024",
+    "method": "skeleton",
+    "rank": 1024,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "passes-2",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      2
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "passes-3",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      3
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "passes-4",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "passes-23",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      2,
+      3
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "passes-24",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      2,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "passes-34",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      3,
+      4
+    ],
+    "allocation": [],
+    "depth": 4
+  },
+  {
+    "name": "allocated",
+    "method": "pca",
+    "rank": 256,
+    "passes": [
+      2,
+      3,
+      4
+    ],
+    "allocation": [
+      96,
+      1024,
+      1024,
+      1024,
+      128,
+      128,
+      64,
+      64,
+      16,
+      80,
+      32,
+      16,
+      80,
+      64,
+      96,
+      128,
+      176,
+      160,
+      192,
+      128,
+      160,
+      224,
+      576,
+      464
+    ],
+    "depth": 4
+  }
+]

@@ -17,8 +17,6 @@ Reuse both preactivations for the same layer and batch row. Start with pass four
 Inspect the worst layers and top-1 disagreement. If adding a correction fails to improve on reuse, the factors have yet to justify their cost.
 
 ## Evidence
-Pending Kaggle measurements. Planned figure — Error heatmap, final-logit KL and latency against dense decoding.
+Skipped before implementation. [SOURCE.md](SOURCE.md)
 
 [Study index](../../README.md) · [Shared protocol](../../protocol.md)
-
-This chapter was skipped before a branch existed. [SOURCE.md](SOURCE.md)

@@ -16,11 +16,9 @@ Fit $B$ per layer on first-pass differences pooled across passes 2–4. Use bloc
 
 At the same projection error, divide the required direct rank by the anchored rank. Values above one indicate a rank advantage. Check that the saved work survives anchor traffic and extra launches.
 
-## First Kaggle screen
+## Tesla T4 screen
 
-The first Kaggle screen fits PCA to first-pass residuals at ranks 32, 128 and 256. The model-dtype fit and decode both zero entries with magnitude at most the dtype epsilon times the residual RMS. The shared screen uses 16 calibration, 8 validation and 8 test articles and times 32 decoded steps at batch one after 512 prompt tokens.
-
-## Evidence
+The first T4 screen fits PCA to first-pass residuals at ranks 32, 128 and 256. The model-dtype fit and decode both zero entries with magnitude at most the dtype epsilon times the residual RMS. The shared screen uses 16 calibration, 8 validation and 8 test articles and times 32 decoded steps at batch one after 512 prompt tokens.
 
 The first screen used one Tesla T4 in BF16. Dense median decode time was 125.95 ms/token at batch one after 512 cached tokens. Quality was evaluated on 128 held-out WikiText-2 tokens. Latency came from five matched 32-token rounds after two warm-ups.
 
@@ -40,6 +38,12 @@ Across ranks 32, 128 and 256, all nine corrections ran 17.2–18.6% slower than 
 
 [Raw timing](../../runs/ouro-decode-0c32aac3ef/timing-raw.json) · [Summary CSV](../../runs/ouro-decode-0c32aac3ef/timing.csv) · [PCA quality](../../runs/ouro-decode-0c32aac3ef/quality-pca.csv) · [Weighted quality](../../runs/ouro-decode-0c32aac3ef/quality-weighted.csv) · [Skeleton quality](../../runs/ouro-decode-0c32aac3ef/quality-skeleton.csv) · [PDF](../../runs/ouro-decode-0c32aac3ef/anchored-comparison.pdf)
 
-[Study index](../../README.md) · [Shared protocol](../../protocol.md)
+## Evidence from two H100s on JH
 
-Code that ran is in [code/](code/). The recorded commit is in [SOURCE.md](SOURCE.md).
+At rank 64, anchoring reduced the pooled validation projection error from 50.44% to 47.51%. At rank 1,024 the direction reversed, with 27.38% anchored versus 25.87% direct. At that rank, applying the correction on all three later passes yielded validation perplexity of 1,644.22. The local estimate holds the input fixed, while each later layer in a rollout receives the previous layer’s modified output.
+
+[Local projection errors](../../runs/e05-e10-d60g2mcf/validation-local.csv) · [Validation quality](../../runs/e05-e10-d60g2mcf/validation-quality.csv) · [Validation timing](../../runs/e05-e10-d60g2mcf/validation-timing.csv) · [Held-out comparison](../E10/README.md)
+
+[T4 code](code/) · [T4 commit](SOURCE.md) · [Shared H100 commit and run](../../commits.md)
+
+[Study index](../../README.md) · [Shared protocol](../../protocol.md)

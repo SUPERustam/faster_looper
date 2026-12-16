@@ -1,0 +1,26 @@
+{
+  "gpu": 0,
+  "name": "NVIDIA H100 80GB HBM3",
+  "dtype": "torch.bfloat16",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.1",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "data": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seed": 7,
+  "counts": {
+    "calibration": 160,
+    "validation": 48,
+    "test": 48
+  },
+  "context": 128,
+  "steps": 64,
+  "ranks": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ]
+}

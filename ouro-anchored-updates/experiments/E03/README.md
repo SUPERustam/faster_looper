@@ -17,8 +17,6 @@ Save the input and both preactivations per layer for this decode call. Apply the
 Check FP32 recovery, then measure rounding in deployment precision. Compare paired token times with dense computation. A slowdown quantifies overhead that a compressed correction must recover.
 
 ## Evidence
-Pending Kaggle measurements. Planned figure — Projection error distribution and paired latency differences.
+Skipped before implementation. [SOURCE.md](SOURCE.md)
 
 [Study index](../../README.md) · [Shared protocol](../../protocol.md)
-
-This chapter was skipped before a branch existed. [SOURCE.md](SOURCE.md)
