@@ -20,7 +20,7 @@ from pilot import (
 
 MODEL = Path("/tmp/Ouro-1.4B")
 DEVICE = "cuda:0"
-METHODS = ("pca",)
+METHODS = ("weighted",)
 ARM = "direct"
 TIMING_CONTEXT = 512
 TIMING_STEPS = 32
