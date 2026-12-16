@@ -1,4 +1,4 @@
-"""Isolate which recurrent passes tolerate an anchored PCA correction."""
+"""Confirm pass-two behavior on additional articles and decode workloads."""
 from argparse import Namespace
 from contextlib import nullcontext
 from copy import copy
@@ -20,49 +20,47 @@ from pilot import (
 
 MODEL = Path("/tmp/Ouro-1.4B")
 DEVICE = "cuda:0"
-SCHEDULES = (("pass-4", (4,)), ("pass-2", (2,)), ("pass-3", (3,)), ("passes-2-4", (2, 3, 4)))
+WORKLOADS = ((1, 512), (1, 8192), (4, 512))
 TIMING_CONTEXT = 512
 TIMING_STEPS = 32
 
 
 def timing(model, tokenizer, layers, variants):
     tokens = []
+    width = max(context + TIMING_STEPS for _, context in WORKLOADS)
     for article in data.articles(DATA_DIR, "test"):
         tokens.extend(tokenizer.encode(article, add_special_tokens=False, verbose=False))
-        if len(tokens) >= TIMING_CONTEXT + TIMING_STEPS:
+        if len(tokens) >= width:
             break
-    ids = torch.tensor([tokens[:TIMING_CONTEXT + TIMING_STEPS]], device=DEVICE)
-    raw = []
-    for repeat in range(-2, 5):
-        offset = (repeat + 2) % len(variants)
-        order = variants[offset:] + variants[:offset]
-        for name, arm, rank, factors in order:
-            intervention = (
-                nullcontext() if arm == "dense"
-                else DecodeIntervention(model, layers, arm, dict(SCHEDULES)[name], rank, factors, round_deltas=True)
-            )
-            with intervention as patch:
-                prefill_ms, times, peak = timed_replay(
-                    model, ids, TIMING_CONTEXT, TIMING_STEPS, 4, patch, DEVICE
+    raw, rows = [], []
+    for case, (batch, context) in enumerate(WORKLOADS):
+        length = context + TIMING_STEPS
+        ids = torch.tensor(tokens[:batch*length], device=DEVICE).reshape(batch, length)
+        for repeat in range(-2, 5):
+            offset = (repeat + 2) % len(variants)
+            for arm, rank, factors in variants[offset:] + variants[:offset]:
+                intervention = (
+                    nullcontext() if arm == "dense"
+                    else DecodeIntervention(model, layers, arm, (2,), rank, factors, round_deltas=True)
                 )
-            if repeat >= 0:
-                raw.append(dict(arm=name, rank=rank, repeat=repeat,
-                                prefill_ms=prefill_ms, token_ms=times, peak_mib=peak))
-        print(f"REPLAY {repeat + 3}", flush=True)
-
-    rows = []
-    for name, _, rank, _ in variants:
-        samples = [row for row in raw if (row["arm"], row["rank"]) == (name, rank)]
-        times = np.array([row["token_ms"] for row in samples])
-        rows.append(dict(
-            arm=name, rank=rank, batch=1, context=TIMING_CONTEXT,
-            median_ms_per_step=np.median(times), p95_ms_per_step=np.quantile(times, .95),
-            tokens_per_second=1000 / times.mean(),
-            median_prefill_ms=np.median([row["prefill_ms"] for row in samples]),
-            peak_mib=max(row["peak_mib"] for row in samples),
-        ))
-    write_csv(Path("timing.csv"), rows)
-    write_json(Path("timing-raw.json"), raw)
+                with intervention as patch:
+                    prefill_ms, times, peak = timed_replay(
+                        model, ids, context, TIMING_STEPS, 4, patch, DEVICE
+                    )
+                if repeat >= 0:
+                    raw.append(dict(arm=arm, rank=rank, repeat=repeat, batch=batch, context=context,
+                                    prefill_ms=prefill_ms, token_ms=times, peak_mib=peak))
+            print(f"REPLAY {case * 7 + repeat + 3}", flush=True)
+        for arm, rank, _ in variants:
+            samples = [row for row in raw if (row["arm"], row["batch"], row["context"]) == (arm,batch,context)]
+            times = np.array([row["token_ms"] for row in samples])
+            rows.append(dict(arm=arm, rank=rank, batch=batch, context=context,
+                             median_ms_per_step=np.median(times), p95_ms_per_step=np.quantile(times,.95),
+                             tokens_per_second=batch*1000/times.mean(),
+                             median_prefill_ms=np.median([row["prefill_ms"] for row in samples]),
+                             peak_mib=max(row["peak_mib"] for row in samples)))
+        write_csv(Path("timing.csv"), rows)
+        write_json(Path("timing-raw.json"),raw)
 
 
 def compare(model, tokenizer, dtype, run):
@@ -82,19 +80,18 @@ def compare(model, tokenizer, dtype, run):
     calibrate(args, model)
     copyfile(run / "pca" / "projection.csv", "projection-pca.csv")
     args.ranks = (32,)
-    variants = [("dense", "dense", 0, None)]
-    factors = next(f for arm, _, f in configurations(args, model, layers) if arm == "anchored")
-    for name, selected in SCHEDULES:
-        config = copy(args)
-        config.passes = selected
-        config.label = f"quality-{name}"
-        rollout(config, model)
-        for suffix in (".csv", "-paired.csv", ".json"):
-            filename = config.label + suffix
-            copyfile(run / filename, filename)
-        variants.append((name, "anchored", 32, factors))
+    args.passes = (2,)
+    args.split = "test"
+    args.label = "quality"
+    expanded = data.samples(DATA_DIR, tokenizer, dict(calibration=16,validation=8,test=40),
+                            args.context + args.steps + 1, args.seed)["test"]
+    args.eval_prompts = expanded[8:]
+    rollout(args, model)
+    for suffix in (".csv", "-paired.csv", ".json"):
+        filename = args.label + suffix
+        copyfile(run / filename, filename)
     copyfile(run / "traces.json", "traces.json")
-    timing(model, tokenizer, layers, variants)
+    timing(model, tokenizer, layers, list(configurations(args, model, layers)))
 
 
 @torch.inference_mode()
@@ -117,8 +114,8 @@ def main():
     model, tokenizer = load_model(MODEL, DEVICE, dtype)
     with TemporaryDirectory() as temp:
         compare(model, tokenizer, dtype, Path(temp) / "trace")
-    from charts import pass_comparison
-    pass_comparison([name for name, _ in SCHEDULES])
+    from charts import confirmation
+    confirmation()
 
 
 if __name__ == "__main__":

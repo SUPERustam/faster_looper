@@ -199,7 +199,9 @@ def rollout(args, model):
     layers = args.layers or meta["layers"]
     if not set(layers) <= set(meta["layers"]):
         raise ValueError("Rollout layers must have fitted factors")
-    prompts = read_json(args.run / "prompts.json")[args.split]
+    prompts = getattr(args, "eval_prompts", None)
+    if prompts is None:
+        prompts = read_json(args.run / "prompts.json")[args.split]
     if args.limit:
         prompts = prompts[:args.limit]
     context, steps = meta["context"], meta["steps"]

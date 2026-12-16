@@ -36,3 +36,12 @@ Keep the pooled residual PCA fit and its rank-32 prefix fixed. Apply it to
 pass 2, 3 or 4 individually and to all three together. Compare with dense
 decoding in the same timing rounds. Report validation perplexity because the
 test-panel result from the previous screen informed the choice of rank.
+
+## E10 pass-two confirmation
+
+Compare dense decoding, pass-two anchor reuse, and pass-two residual PCA at
+rank 32. Quality uses 32 additional test articles after the first eight in
+the seeded test ordering. Timing uses five measured 32-token rounds per
+workload after two warm-ups. Workloads are batch one with 512 and 8,192
+cached tokens and batch four with 512 cached tokens. All arms run four
+passes, with the same bounded prefill policy.

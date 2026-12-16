@@ -93,3 +93,25 @@ def pass_comparison(schedules):
     b.invert_yaxis()
     b.tick_params(labelleft=False)
     save(fig, "pass-comparison")
+
+
+def confirmation():
+    import csv
+    def read(name):
+        with Path(name).open(newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    use_style()
+    timing, quality = read("timing.csv"), read("quality.csv")
+    fig, (a,b) = plt.subplots(1,2,figsize=(TEXT,2.5),layout="constrained")
+    colors = ["0.45",PALETTE["green"],PALETTE["orange"]]
+    for index,(arm,label) in enumerate((("dense","Dense"),("anchor","Reuse"),("anchored","Correction"))):
+        ms = [float(row["median_ms_per_step"]) for row in timing if row["arm"]==arm]
+        a.plot(range(len(ms)),ms,"o-",color=colors[index],label=label)
+        score = next(float(row["perplexity"]) for row in quality if row["arm"]==arm)
+        b.bar(index,score,color=colors[index])
+    a.set(xticks=[0,1,2],xticklabels=["512 × 1","8192 × 1","512 × 4"],
+          xlabel="Cached tokens × batch",ylabel="Median decode time (ms/step)")
+    b.set(xticks=[0,1,2],xticklabels=["Dense","Reuse","Correction"],ylabel="Holdout perplexity")
+    a.legend()
+    save(fig,"confirmation")
