@@ -5,7 +5,7 @@ from contextlib import ExitStack, contextmanager
 
 import torch
 
-from projection import project
+from projection import project, rounded_delta
 
 MODEL_REVISION = "574fa66cb8bf5abdc979642d01cf2b79b16bfab1"
 WEIGHT_SHA256 = "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af"
@@ -72,7 +72,7 @@ def dense_depth(model, depth):
 class DecodeIntervention:
     """Hold only one decode call's anchors and traces, indexed by physical layer."""
 
-    def __init__(self, model, layers, arm="dense", passes=(), rank=0, factors=None, trace=False):
+    def __init__(self, model, layers, arm="dense", passes=(), rank=0, factors=None, trace=False, round_deltas=False):
         self.model = model
         self.layers = layers
         self.arm = arm
@@ -80,6 +80,7 @@ class DecodeIntervention:
         self.rank = rank
         self.factors = factors
         self.trace_enabled = trace
+        self.round_deltas = round_deltas
         self.restore = ExitStack()
 
     def __enter__(self):
@@ -141,7 +142,8 @@ class DecodeIntervention:
                 delta = x - anchor
                 gate, up = gate + mlp.gate_proj(delta), up + mlp.up_proj(delta)
             if self.arm == "anchored" and self.rank > 0:
-                delta_gate, delta_up = project(x - anchor, self.factors[layer], self.rank).chunk(2, dim=-1)
+                delta = rounded_delta(x, anchor) if self.round_deltas else x - anchor
+                delta_gate, delta_up = project(delta, self.factors[layer], self.rank).chunk(2, dim=-1)
                 gate, up = gate + delta_gate, up + delta_up
             if pass_number == self.passes[-1]:
                 del anchors[layer]
