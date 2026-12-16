@@ -101,7 +101,7 @@ def layer_allocation():
     fig, ax = plt.subplots(figsize=(TEXT,2.3),layout="constrained")
     ax.bar([int(row["layer"]) for row in rows], [int(row["selected_rank"]) for row in rows],
            color=PALETTE["blue"],label="Validation allocation")
-    ax.axhline(32,color="0.4",linestyle="--",label="Uniform allocation")
+    ax.axhline(int(rows[0]["uniform_rank"]),color="0.4",linestyle="--",label="Uniform allocation")
     ax.set(xlabel="Physical layer (zero-based)",ylabel="Correction rank")
     ax.legend()
     save(fig, "layer-ranks")

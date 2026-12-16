@@ -23,6 +23,7 @@ from pilot import (
 MODEL = Path("/tmp/Ouro-1.4B")
 DEVICE = "cuda:0"
 RANKS = tuple(range(32, 257, 32))
+UNIFORM_RANK = 64
 TIMING_CONTEXT = 512
 TIMING_STEPS = 32
 
@@ -89,13 +90,13 @@ def compare(model, tokenizer, dtype, run):
                  for row in csv.DictReader(handle)
                  if row["split"] == "validation" and row["pass"] == "4"
                  and row["arm"] in ("anchor", "anchored")}
-    selected = allocate(error, layers, increments=len(layers))
-    write_csv(Path("layer-ranks.csv"), [dict(layer=layer, uniform_rank=32, selected_rank=selected[layer])
+    selected = allocate(error, layers, increments=len(layers) * (UNIFORM_RANK // 32))
+    write_csv(Path("layer-ranks.csv"), [dict(layer=layer, uniform_rank=UNIFORM_RANK, selected_rank=selected[layer])
                                         for layer in layers])
     args.ranks = (256,)
     full = next(f for arm, _, f in configurations(args, model, layers) if arm == "anchored")
     variants = [("dense", "dense", 0, None)]
-    for name, ranks in (("uniform", dict.fromkeys(layers, 32)), ("selected", selected)):
+    for name, ranks in (("uniform", dict.fromkeys(layers, UNIFORM_RANK)), ("selected", selected)):
         compact = {layer: (left[:, :ranks[layer]].contiguous(), right[:ranks[layer]].contiguous())
                    for layer, (left, right) in full.items()}
         config = copy(args)

@@ -46,3 +46,9 @@ error, breaking ties by physical layer index. Rank zero uses anchor reuse
 for that layer. Evaluate on a separate test split and pair both timing arms
 with dense decoding. The rank column for allocated runs records the cap of
 256. The actual per-layer ranks are in the exported allocation CSV.
+
+## E09b nonuniform allocation
+
+Raise the mean rank to 64, the lowest budget in the saved validation sweep
+that selected different ranks across layers. Keep the same calibration,
+pass-four intervention, and timing protocol.
