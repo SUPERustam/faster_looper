@@ -6,26 +6,8 @@ The baseline uses a local submission controller and a private GPU script on Kagg
 
 Run `python check.py` with PyTorch and NumPy for the CPU algebra tests. The full checkpoint checks run on Kaggle before measurements. The inherited pilot utilities implement capture, fitting and rollout for subsequent experiments. The baseline does not execute those stages.
 
-## E06–E07 early first-pass comparison
+## Direct-input control
 
-The model computes pass one densely and caches each layer's gate and up
-projections. Passes 2–4 use a low-rank correction fitted on the difference
-from the first pass. The same per-token threshold applies during calibration
-and decode. Entries whose magnitude is at most the model dtype epsilon times
-the delta RMS become zero. The products still use dense low-rank factors.
+The factorized map consumes the current FFN input in recurrent passes 2–4. Pass one is dense. It applies the same calibration objective, article splits, factor dtype, rank grid, and schedule as the anchored comparison. The dense reference runs alongside the candidate in each timing round. GPU assignment and calibration dtype are recorded with each result.
 
-Compare input-side PCA via block power iteration (E06), output-side fitting via
-block power iteration on projected deltas (E07), and a skeleton basis built
-by pivoting among actual projected calibration columns. The first two fits
-approximate leading singular directions. Captured inputs, delta operations,
-calibration tensors, and saved factors use the model-weight dtype. Error and
-quality summaries can use FP32. The reduced-precision decomposition uses
-tensor operations in that dtype, with normal backend kernel accumulation.
-
-The early WikiText-2 panel uses 16 calibration, 8 validation, and 8 held-out
-test articles, with 128 prefix tokens and 16 replayed tokens per article.
-The ranks are 32, 128, and 256. Paired timing uses batch one at 512 cached
-tokens, with 32 decode steps, two warm-up rounds, and five measured rounds.
-Each arm receives a fresh cache. The run exports the validation and held-out
-projection errors, held-out next-token KL and perplexity, synchronized decode
-timing, and a paired quality and latency figure.
+The early screen uses 16 calibration, 8 validation and 8 held-out articles with 16 replayed tokens each, ranks 32, 128 and 256, and paired timing at batch one with 512 cached tokens. Save decode timings, next-token perplexity and KL, projection errors and a comparison figure.

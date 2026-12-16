@@ -34,7 +34,7 @@ if __name__=='__main__':
     baseline()
 
 
-def anchored_comparison(methods):
+def anchored_comparison(methods, arm="anchored"):
     import csv
 
     def read(path):
@@ -48,10 +48,10 @@ def anchored_comparison(methods):
     fig, (projection, rollout) = plt.subplots(1, 2, figsize=(TEXT, 2.65), layout="constrained")
     for method, color in zip(methods, (PALETTE["blue"], PALETTE["orange"], PALETTE["green"])):
         local = read(f"projection-{method}.csv")
-        quality = [row for row in read(f"quality-{method}.csv") if row["arm"] == "anchored"]
+        quality = [row for row in read(f"quality-{method}.csv") if row["arm"] == arm]
         ranks = [row["rank"] for row in quality]
         error = [np.median([float(row["relative_rms"]) for row in local
-                            if row["split"] == "test" and row["arm"] == "anchored"
+                            if row["split"] == "test" and row["arm"] == arm
                             and row["rank"] == rank]) for rank in ranks]
         projection.plot([int(rank) for rank in ranks], error, "o-", color=color,
                         label=labels[method])
@@ -62,4 +62,4 @@ def anchored_comparison(methods):
     rollout.set(xlabel="Median decode time (ms/token)", ylabel="Mean next-token KL")
     projection.legend()
     rollout.legend()
-    save(fig, "anchored-comparison")
+    save(fig, f"{arm}-comparison")
