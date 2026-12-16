@@ -1,4 +1,4 @@
-"""Early matched comparison of three first-pass-anchored factors on Kaggle."""
+"""Isolate which recurrent passes tolerate an anchored PCA correction."""
 from argparse import Namespace
 from contextlib import nullcontext
 from copy import copy
@@ -20,12 +20,12 @@ from pilot import (
 
 MODEL = Path("/tmp/Ouro-1.4B")
 DEVICE = "cuda:0"
-METHODS = ("pca", "weighted", "skeleton")
+SCHEDULES = (("pass-4", (4,)), ("pass-2", (2,)), ("pass-3", (3,)), ("passes-2-4", (2, 3, 4)))
 TIMING_CONTEXT = 512
 TIMING_STEPS = 32
 
 
-def timing(model, tokenizer, layers, passes, variants):
+def timing(model, tokenizer, layers, variants):
     tokens = []
     for article in data.articles(DATA_DIR, "test"):
         tokens.extend(tokenizer.encode(article, add_special_tokens=False, verbose=False))
@@ -39,7 +39,7 @@ def timing(model, tokenizer, layers, passes, variants):
         for name, arm, rank, factors in order:
             intervention = (
                 nullcontext() if arm == "dense"
-                else DecodeIntervention(model, layers, arm, passes, rank, factors, round_deltas=True)
+                else DecodeIntervention(model, layers, arm, dict(SCHEDULES)[name], rank, factors, round_deltas=True)
             )
             with intervention as patch:
                 prefill_ms, times, peak = timed_replay(
@@ -73,28 +73,28 @@ def compare(model, tokenizer, dtype, run):
         calibration=16, validation=8, test=8, steps=16, context=128,
         seed=7, shard=0, shards=1, fit_passes=passes, passes=passes,
         ranks=(32, 128, 256), rcond=1e-6, block_size=128, projection_arms=("anchored",),
-        limit=None, batch_size=1, split="test", model_dtype_calibration=True,
+        limit=None, batch_size=1, split="validation", model_dtype_calibration=True,
     )
     print("Tracing held-out and calibration prompts", flush=True)
     capture(args, model, tokenizer)
-    variants = [("dense", "dense", 0, None), ("anchor", "anchor", 0, None)]
-    for method in METHODS:
+    args.objective = args.fit_name = "pca"
+    args.ranks = (32, 128, 256)
+    calibrate(args, model)
+    copyfile(run / "pca" / "projection.csv", "projection-pca.csv")
+    args.ranks = (32,)
+    variants = [("dense", "dense", 0, None)]
+    factors = next(f for arm, _, f in configurations(args, model, layers) if arm == "anchored")
+    for name, selected in SCHEDULES:
         config = copy(args)
-        config.objective = config.fit_name = method
-        config.label = f"quality-{method}"
-        print(f"Fitting {method}", flush=True)
-        calibrate(config, model)
-        copyfile(run / method / "projection.csv", f"projection-{method}.csv")
-        print(f"Evaluating {method}", flush=True)
+        config.passes = selected
+        config.label = f"quality-{name}"
         rollout(config, model)
         for suffix in (".csv", "-paired.csv", ".json"):
             filename = config.label + suffix
             copyfile(run / filename, filename)
-        variants.extend((method, arm, rank, factors)
-                        for arm, rank, factors in configurations(config, model, layers)
-                        if arm == "anchored")
+        variants.append((name, "anchored", 32, factors))
     copyfile(run / "traces.json", "traces.json")
-    timing(model, tokenizer, layers, passes, variants)
+    timing(model, tokenizer, layers, variants)
 
 
 @torch.inference_mode()
@@ -117,8 +117,8 @@ def main():
     model, tokenizer = load_model(MODEL, DEVICE, dtype)
     with TemporaryDirectory() as temp:
         compare(model, tokenizer, dtype, Path(temp) / "trace")
-    from charts import anchored_comparison
-    anchored_comparison(METHODS)
+    from charts import pass_comparison
+    pass_comparison([name for name, _ in SCHEDULES])
 
 
 if __name__ == "__main__":
