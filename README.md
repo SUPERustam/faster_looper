@@ -16,7 +16,7 @@ The frozen [ByteDance/Ouro-1.4B checkpoint](https://huggingface.co/ByteDance/Our
 
 ## 2. Krylov prediction of the fourth pass (slides 5–7)
 
-Let $v=H_3-H_2$ and $J=DF(H_3)$, where $F$ is one pass through the shared stack. The first-order estimate is $H_4-H_3\approx Jv$. Build an orthonormal basis $Q_k$ of $\operatorname{span}\{v,Jv,\ldots,J^{k-1}v\}$ with Arnoldi and Jacobian-vector products (`torch.func.jvp`). The fitted predictor is $\widehat H_4=H_3+\|v\|Q_kc$. For $k=2$, the fitted coefficients are 0.04723 and 0.25785, estimated on 256 five-shot WinoGrande calibration questions. Build a fresh basis per candidate and use only each scored token's causal prefix.
+Let $v=H_3-H_2$ and $J=DF(H_3)$, where $F$ is one pass through the shared stack. The first-order estimate is $H_4-H_3\approx Jv$. Build an orthonormal basis $Q_k$ of $ \operatorname{span}\{v,Jv,\ldots,J^{k-1}v\} $ with Arnoldi and Jacobian-vector products (`torch.func.jvp`). The fitted predictor is $\widehat H_4=H_3+\|v\|Q_kc$. For $k=2$, the fitted coefficients are 0.04723 and 0.25785, estimated on 256 five-shot WinoGrande calibration questions. Build a fresh basis per candidate and use only each scored token's causal prefix.
 
 | Method | Correct / 1,011 | Update energy captured | Median time to first token |
 |---|---:|---:|---:|
